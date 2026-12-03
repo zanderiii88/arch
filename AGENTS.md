@@ -181,3 +181,17 @@ For unfinished rods, rod index0 remains a visible map find; missing1/2 are disti
 0.139: Euan’s clubhouse outing requires the wildlife wall and owned camera. Save a qualifying special-moment Pinewatch kingfisher photo taken after accepting, independently of album replacement. Persist his wall field note after the handoff. Preserve the original hide, collection and ferry routes. The journal friendship system is planned.
 
 0.140: friendship stars derive from completed story milestones and a one-time saved favourite gift. Keep hints hidden until the neighbour mentions them, and save the learned/gifted flags independently in each slot. Preserve inventories, the original People index, travel and departure behaviour.
+
+0.151 recovery: the verified source recovery baseline is 0.140.0. Obtain the user’s confirmation before selecting a deployment ZIP baseline. Keep Main and Story test storage keys and the existing import format. A conversation note must reflect a topic actually rendered for the active save, and the three-star story records after its final page. Keep project spends atomic, daily water capacity-checked, and notebook photos in the existing album. Preserve DEV travel, the native pixel assets and Stuart’s hooded reveal. Golf across multiple islands remains deferred. See RELEASE-NOTES.md and qa/check.cjs.
+
+0.152: The home-screen icon is derived from the first native island letter of the title. Use separate standard and maskable assets. Keep manifest identity and save keys stable, and preserve the single-row title, animated letter registration and reduced-motion behaviour. Confirm a deployment baseline before making a deployment ZIP.
+
+0.163: keep the clubhouse guestbook choice immutable. The Old Rayne closing scene is read-only until Continue; then commit the ending to the active slot using the existing save routine. The closing ferry is cinematic and separate from regular travel and developer shortcuts. Mature Reedhaven sedge and the dragonfly are a per-slot optional follow-up; use existing artwork, keep route unlocks independent and give no repeat reward.
+
+0.164: derive late story checklist cues from the existing save checkpoints. Never unlock a route just to show guidance. Restart the Old Rayne dock scene after both Stuart return paths, preserve sailing ticket and trial rules, and keep the group photo separate from wildlife wall slots.
+
+0.165: keep the original three-hole outing intact. New coastal golf hazards and ground art share the same native polygons. Verify tee-to-green ranges and safe alternatives in the real shot model. Full and short practice rounds keep independent session checkpoints, with no story or saved economy changes.
+
+0.167: golf is an optional clubhouse outing after Stuart’s ferry trial. Use the same course and green geometry as practice; keep clubhouse session checkpoints and completed bests separate from Developer shortcuts. No story, fare, inventory or reward gates.
+
+0.169: All Coastal Nine holes share the same physics; a putt retains its mode. Keep the app manifest identity and save keys stable. The crafted-rod receipt is queued at the real ownership transition, and checklist cues reflect committed facts. The one-time cleanup tip is per slot; only newly collected litter is binned. No ferry or story rules changed.

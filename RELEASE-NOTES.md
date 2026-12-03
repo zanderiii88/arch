@@ -1,3 +1,188 @@
+# Archipelago 0.169.0 - Small island signals
+
+The opening three golf holes use the Coastal Nine physics and shorter carries. Each now has room for a setup shot before the green. A missed putt keeps the putter selected, even if the ball rolls off the green.
+
+The title camera backs out to show the ferry pulling alongside the landing. The island A has refreshed home screen icon assets and a dedicated Apple touch icon. The app identity and saves are unchanged.
+
+Checklist tracking has a longer scribble. A partial find flashes the checklist; a completed objective adds star sparkles. The small kit chest uses the existing exclamation marker instead of a tool graphic. Crafting the starter rod plays the key-item celebration immediately, over the open Craft screen. The fishing target now speeds up, slows down and sometimes changes direction between its extremes.
+
+Beach and rock-pool storm wood are larger and marked. The bucket highlights on pickup. Useful finds are kept; newly collected bottle caps are discarded without taking up inventory space. The first cleanup explains the sorting. Matching outgoing parcels pulse the mailbox and its Outbox tab.
+
+Apply to the existing source tree. Phone testing remains for the installed icon, title framing, touch and sound.
+
+---
+
+# Archipelago 0.168.0 - A softer landing
+
+The Rowie Games splash starts without a tap, holds the logo longer and fades directly into the title. The shack exit is a small blue arrow anchored to its doorway.
+
+---
+
+# Archipelago 0.167.0 - Out on the skerries
+
+Once Nat’s regular crossing to Stuart’s island opens, Coastal golf appears on the clubhouse noticeboard. Choose the free three-hole outing or the full Coastal Nine with the varied greens from 0.166. Leave a round to return to the clubhouse. Completed holes can be resumed during the current session; an unfinished hole restarts at its tee.
+
+The clubhouse keeps a personal best for each format per save slot when a full round is completed. Developer practice has its own session progress and cannot affect those scores. Golf remains optional and does not change ferry rules, story progression, inventory or fares.
+
+This cumulative development recovery overlay applies over verified 0.140.0 source or an existing recovery build through 0.166.0. No deployment was performed.
+
+---
+
+# Archipelago 0.166.0 - Greens of all sizes
+
+The six newer Coastal Nine holes have individually sized and shaped greens. The Kelp Steps has the tightest target, Pine Hook has a narrow green with more depth, and Split Headland and Homeward Turn have broad landing surfaces. Gorse Pocket and Two Tidal Pools sit between them. The green boundaries used for drawing, shot selection and roll are the same.
+
+Gorse Pocket still offers a tee shot to the green. The five longer holes still require at least one setup shot. The original three-hole outing stays intact.
+
+This cumulative development recovery overlay applies over the verified 0.140.0 source or an existing recovery build through 0.165.0. It is not a standalone deployment ZIP.
+
+---
+
+# Archipelago 0.165.0 - Coastal nine
+
+The three-hole Coastal outing is now the opening stretch of the separate nine-hole practice course. Developer shortcuts offers the full Coastal nine, the original short outing and single-hole practice. The two rounds can resume independently until the game reloads. Leaving an unfinished hole restarts it at the tee.
+
+The Kelp Steps, Gorse Pocket, Split Headland, Pine Hook, Two Tidal Pools and Homeward Turn all use the hand-shaped coast renderer. Collision follows drawn water, sand and rock hazards. The six new holes have shorter carries and gentler putts. Gorse Pocket is reachable from the tee; the five longer greens need an approach shot. The first three holes retain their original controls and distances.
+
+No ferry, story or save progression changed. This is a cumulative development recovery overlay over verified 0.140.0 source or an existing recovery build through 0.164.0. It is not a standalone deployment ZIP.
+
+---
+
+# Archipelago 0.164.0 - The way across
+
+The main checklist carries on from cottage supper: it points to the next woodland visit, cove survey, soundings, spare boards, ferry trial and clubhouse noticeboard. The clues follow the progress already recorded in your save. After the credits, the checklist returns to island life.
+
+Returning from Stuart’s island by skiff or ferry restores the Old Rayne dock’s movement and tap controls. Reloading before a crossing arrives leaves you on the saved shore with no fare charged. The first trial and its return remain free; paid crossings settle on arrival.
+
+After the credits the group photo hangs below the clubhouse window, separate from the wildlife wall. Tap it or use Group photo to have a closer look. Nat and Stuart have new lines about it.
+
+This is a cumulative development recovery overlay, not a deployment ZIP. Apply it over the verified 0.140.0 source tree or an existing recovery build through 0.163.0. No deployment was performed.
+
+---
+
+# Archipelago 0.163.0 - A light in every window
+
+After choosing a guestbook entry at the clubhouse, take Nat’s ferry home. Watch it leave from the Old Rayne dock and continue through the credits into ordinary island life. If you close the scene or credits before continuing, open the gathering entry again at the clubhouse or in the journal on Old Rayne. Continue takes you to the dock and adds the group photograph to your journal and the clubhouse guestbook. The first guestbook choice, belongings and other story progress carry over.
+
+Two in-game days after reporting the finished reed bank to Euan, look for mature sedge and a returning dragonfly at the Reedhaven bank. You can note the sighting once and tell Euan about it. It is optional and does not gate any island or quest.
+
+This is a cumulative development recovery overlay over the verified 0.140.0 source tree. It also applies over a source tree that already includes the 0.162.0 overlay. No deployment was performed.
+
+---
+
+# Archipelago 0.162.0 - A place at the table
+
+Launch opens on a pixel-art shoreline with the approved Rowie Games logo. Tap to begin when surf audio is enabled. The shoreline and logo fade in, the fully visible logo holds for three seconds, then the whole scene fades to the Archipelago title. Skip intro goes straight to the title. Muted ambience stays muted, and reduced motion uses a still shoreline and a three-second card. The app icon and initial loading art still use the island A.
+
+After replying to Nat, choose **Join the gathering** from her invitation on the clubhouse noticeboard. Listen to Nat and Stuart, gather for Euan's photograph and choose an entry for the guestbook. The completed evening can be replayed from the invitation. The first guestbook choice is kept in the journal and clubhouse guestbook for that save. The Old Rayne epilogue and credits come next.
+
+# Archipelago 0.161.0 - Where the reeds meet
+
+New journal entries and meaningful discoveries give a short pencil-on-paper sound and a Journal Updated banner. Opening or rereading the journal and loading existing records stay quiet. The sound follows the sound effects settings.
+
+Euan now gives out field notes and handles wildlife research rewards. Existing discoveries and thank-you payments carry over. At the Reedhaven field hut, help him connect changes in animal behaviour to a blocked culvert and a bare stretch of bank. After the survey, clear the discarded net and help Mini and Mona prepare native sedge for the bare bank.
+
+The ending plan keeps credits to Stuart Bothwell and the soundtrack artists. The studio name is still open.
+
+---
+
+# Archipelago 0.160.0 - A light in every window
+
+After Stuart's ferry route opens, look for Nat's invitation on the clubhouse noticeboard. Read it and tell Nat you'll come to a gathering. The journal keeps the invitation and your reply per save slot. There is no deadline or item cost. This build introduces the invitation. The gathering and epilogue are planned in FUTURE-BUILDS.md.
+
+---
+
+# Archipelago 0.159.0 - A round to return to
+
+A three-hole Coastal outing can be left and resumed from Developer shortcuts after a completed hole. The round keeps completed scores and the next action, including the boat crossing. Leave after reaching a new tee and the round returns there, with an unfinished hole replayed from that tee. Progress lives in the current game session. Reloading clears it. The regular island save is independent of the outing.
+
+---
+
+# Archipelago 0.158.0 - Shaped by the sea
+
+The three-hole Coastal outing has hand-shaped headlands, beaches and island silhouettes, with fairways that curve and change width. The Sandspit has a hooked bunker. At Across the Sound the inlet opens directly to sea, with the same animated shallows, foam and ripples as the rest of the coast. Each hole has its own groves and groups of scrub. Shot penalties use the new shoreline and bunker outlines. Both tee routes on Across the Sound remain playable. The round is still in Developer shortcuts.
+
+---
+
+# Archipelago 0.157.0 - A breeze off the sea
+
+Coastal outing and Coastal Nine now have moving surf, sea ripples and swaying grass in the rough. Trees use the existing Archipelago timber art, with flying gulls and a crab along the shore. The boat crossing shares the animated water. Reduced motion and the ambient animation setting keep the scenery still. The wildlife and vegetation are decorative. Golf physics, scores and save slots are unchanged.
+
+---
+
+# Archipelago 0.156.0 - Coastal outing
+
+Developer shortcuts now includes a three-hole coastal outing alongside the original Coastal nine. Play the sheltered Landing Green, pick a line around the Sandspit bunker, then take a short boat crossing to Across the Sound. On the final hole you can chip across the inlet or play around its tip. The crossing can be skipped and offers a static transition when reduced motion is on. The outing ends with its own par and shot totals.
+
+The outing is a session-only DEV activity and uses the existing chip, putt and fading aim guide. Phone testing is pending for touch controls, hazard readability and how long the round feels.
+
+---
+
+# Archipelago 0.155.0 - Follow the arc
+
+In DEV coastal golf, the dotted aiming guide now fades along the first half of a shot. The bright chip dots rise into an arc above a faint ground line so you can judge loft and direction. The putt guide stays flat. There is no landing marker. Shot physics and scoring are carried forward from 0.154.
+
+---
+
+# Archipelago 0.154.0 - First chip
+
+In DEV coastal golf, switch between Chip and Putt below the course. Both use the same drag-back-and-release control. The dotted guide previews the shot and its square marks a chip's first contact. The ball lifts above its shadow. A chip clears water while airborne and clears rocks when it is high enough. Landing in water still adds one penalty stroke. The game suggests Putt near the green and Chip from farther away.
+
+This pass uses the existing DEV holes. The first place to try chipping over water in the round is hole four, Across the brook. Test the controls and the ball shadow on a phone.
+
+---
+
+# Archipelago 0.153.0 - The island A on launch
+
+The loading screen uses the same island A image as the home-screen icon, with a larger tile and the existing loading message. The image is cached with the app shell. Check the transition from an installed shortcut on a phone.
+
+---
+
+# Archipelago 0.152.0 - The island A
+
+The phone home-screen icon uses the opening title's first island letter, set against stepped blue water. The Android maskable icon has extra space around the trees and shoreline. The same artwork is used for the browser icon and Apple touch icon.
+
+The start-screen wordmark sits closer to the edges and is slightly taller. The curved single row and its existing motion preference are retained.
+
+This cumulative source recovery overlay applies to the verified 0.140.0 source and includes the 0.151 recovery. The deployment baseline still needs confirmation. The title and icons were compared at phone scale and for a circular mask. Check the live start screen on a short phone and whether an already-installed shortcut refreshes its icon.
+
+---
+
+# Archipelago 0.151.0 - Neighbour projects
+
+This recovery checkpoint rebuilds 0.141 through 0.151 from the verified 0.140.0 source snapshot. The standalone source checkpoint contains the playable game, its assets and the original 0.140 source. Historical release ZIPs are omitted. The small recovery overlay reconstructs the same game when applied over the verified 0.140.0 source tree. A deployment baseline still needs confirmation.
+
+## 0.141 to 0.143 - Friendships and conversations
+
+The journal tracks Stuart, Nat, Euan, Jamie, Ben, Mini and Mona after Hannah meets them. Choose **Stay for a chat** to hear about a neighbour’s likes and outlook. A subdued highlight picks out a phrase. At three stars, each neighbour has a personal story. Finish listening to add its memory to the journal. Open a favourite topic to hear what they like, then give one from the backpack for a friendship star. Saved 0.140 favourites and gifts still count.
+
+## 0.144 to 0.147 - Projects with the neighbours
+
+The projects open through conversations after hearing the relevant three-star story and reaching the location’s story milestone.
+
+- **Stuart.** Once the landing is repaired, bring one piece of sea glass to his cottage. A lantern goes beside the landing steps.
+- **Mona.** Once the spring runs, set aside a shelf at the cottage. Take one bottle a day from Mona’s shelf or the Garden basin panel if there’s room in the backpack.
+- **Mini.** After sharing a home-grown beetroot at cottage supper, learn wider spacing. It adds one beetroot per harvest to Hannah’s existing plot.
+- **Ben.** Once Hannah knows how to saw, fit a brace at the Pinewatch timber yard using one spare board. It takes fewer strokes per board. Each log still yields two boards.
+
+## 0.148 to 0.150 - Notes and kindling
+
+- **Nat.** Once Euan’s field hut reopens, ask Nat about a shared logbook. Read it at the hut as the crossings, clubhouse and field work progress.
+- **Jamie.** After bringing in the community timber, learn to make two firewood bundles from one piece of driftwood with the existing home crafting and chest controls.
+- **Euan.** With the field hut reopened and a camera of your own, start a sightings notebook. Read it at the hut or in the journal. It uses the island photos already in your album and updates as you take more.
+
+## 0.151 - Main and Story test backups
+
+Options offers **Download Main save** and **Download Story test save**. Each uses its own filename and the existing JSON format. Import restores a selected backup into the active slot, named on the Import button.
+
+## Verification and phone checks
+
+Run `node qa/check.cjs` from the recovered source folder. The automated harness loads the game scripts and exercises normal menu handlers using a simulated DOM, canvas and storage. It covers 0.140 save compatibility, conversation and story gates, project costs and outputs, photo capture, DEV travel, same-day water claims, both download payloads and Story test import without changing Main.
+
+A phone pass still needs to check short-screen dialogue, text contrast, journal and Options scrolling, room and map taps, the lantern and shelf at play scale, timber and camera gestures, plus downloading and importing in the installed app. Browser layout, live service-worker update and a continuous device playthrough remain unverified. Multi-island golf is deferred.
+
+---
+
 # Archipelago 0.140.0 — Familiar faces
 
 Open **Friendships** in the journal after meeting a tracked neighbour. Stuart, Nat and Euan each have five stars and a list of the moments that earned them. Existing milestones count, including meeting again, practical help, sharing the first clubhouse supper, and completing Euan’s kingfisher request.

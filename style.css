@@ -222,7 +222,7 @@ h1,h2,h3,.conversation-name15{font-weight:400;letter-spacing:0}
 .direction-exit36{min-width:54px;min-height:54px;padding:6px;display:flex;align-items:center;justify-content:center;background:#fff1d2e8;border-radius:19px;z-index:45}
 #dockBack15{position:absolute;right:8px;left:auto;top:66%;min-width:58px;width:58px;padding:5px;z-index:45}
 #woodsBack15{position:absolute;left:calc(50% - 29px);top:auto;bottom:90px;width:58px;min-width:58px;z-index:45}
-#houseExit,#workshopBack20,#cottageExit27{position:absolute;left:calc(50% - 29px);top:auto;bottom:90px;z-index:7}
+#workshopBack20,#cottageExit27{position:absolute;left:calc(50% - 29px);top:auto;bottom:90px;z-index:7}
 #workshopExitHit20,#cottageExitHit27{background:transparent!important;border:0;box-shadow:none;z-index:5}
 #workshopExitHit20 .exit-arrow36,#cottageExitHit27 .exit-arrow36{width:34px;height:34px}
 @media(max-width:370px){#creator h2{font-size:34px}.game-head h2{font-size:23px}}
@@ -885,13 +885,9 @@ svg[data-native-icon107],svg[data-native-icon107] image{image-rendering:pixelate
 #studio162{position:absolute;inset:0;z-index:95;isolation:isolate;overflow:hidden;background:#102631}
 #studioShore162{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;image-rendering:pixelated}
 #studioLogo162{width:min(79%,560px);height:auto;position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);image-rendering:pixelated;opacity:0}
-#studioControls162{position:absolute;inset:auto 0 max(24px, env(safe-area-inset-bottom));display:flex;justify-content:center;gap:9px;flex-wrap:wrap;padding:0 12px}
-#studioControls162 button{min-height:44px;padding:8px 15px}
-#studioControls162 button:not(.gold){background:#173440;color:#fff2d8;border:1px solid #ffffff4d}
 @media (orientation:landscape) and (max-height:480px){
  #studioShore162{object-fit:fill}
  #studioLogo162{width:min(56%,430px);top:58%}
- #studioControls162{justify-content:flex-end;bottom:max(8px, env(safe-area-inset-bottom))}
 }
 
 /* The closing scene uses the original pixel artwork, independent of gameplay. */
@@ -906,3 +902,47 @@ svg[data-native-icon107],svg[data-native-icon107] image{image-rendering:pixelate
 #clubhouseGroupPrint164{margin-inline-start:auto;min-width:80px}
 
 #golfHoleName165{text-align:right;flex:1}
+
+
+/* The shack exit follows the doorway on the fitted room canvas. */
+#houseExit{
+ position:absolute;bottom:auto;right:auto;z-index:5;transform:translate(-50%,-50%);
+ width:44px;height:44px;min-width:44px;min-height:44px;max-width:44px;
+ padding:0;border:0;border-radius:10px;background:transparent;box-shadow:none;
+}
+#houseExit .exit-arrow36{width:26px;height:26px;pointer-events:none;animation:door-pulse168 2.8s ease-in-out infinite}
+#house.decorating65 #houseExit,.speaking15 #houseExit{visibility:hidden}
+.motion-off38 #houseExit .exit-arrow36{animation:none}
+@media(prefers-reduced-motion:reduce){#houseExit .exit-arrow36{animation:none}}
+@keyframes door-pulse168{50%{opacity:.72}}
+
+
+/* Title framing and small status cues. */
+#menu{background:#086ca0}
+#titleCanvas15{object-fit:contain;background:#086ca0}
+#menu .menu-art{background:none}
+#menu .menu-shade{background:linear-gradient(#063c5480 0%,transparent 26%,transparent 60%,#063c54e6 100%)}
+#lifeHUD #checklistToggle{position:relative;overflow:visible}
+#lifeHUD #checklistToggle.check-part169{animation:check-glint169 .9s ease-out}
+#lifeHUD #checklistToggle.check-done169{animation:check-glint169 1.4s ease-out}
+#checklistToggle.check-done169:after{
+ content:'';position:absolute;pointer-events:none;top:0;left:8px;width:12px;height:12px;background:#ffeab1;
+ clip-path:polygon(41% 0,58% 0,58% 34%,100% 34%,100% 59%,58% 59%,58% 100%,41% 100%,41% 59%,0 59%,0 34%,41% 34%);
+ animation:check-stars169 1.35s ease-out both;
+}
+#checklistToggle.check-done169:before{
+ content:'';position:absolute;pointer-events:none;top:3px;right:4px;width:10px;height:10px;background:#ffedab;
+ clip-path:polygon(40% 0,60% 0,60% 40%,100% 40%,100% 60%,60% 60%,60% 100%,40% 100%,40% 60%,0 60%,0 40%,40% 40%);
+ animation:check-stars169 1.3s .14s ease-out both;
+}
+@keyframes check-glint169{0%,100%{outline:2px solid transparent}28%,55%{outline:2px solid #ffe4a0;background-color:#fff1c6}}
+@keyframes check-stars169{0%{opacity:0;transform:translateY(4px)}22%,63%{opacity:1}100%{opacity:0;transform:translateY(-12px)}}
+#mailOutbox.mail-pack169,#labels .activity99.mail-pack169{
+ outline:2px solid #b57937;outline-offset:2px;animation:mail-send169 2.2s ease-in-out infinite;
+}
+@keyframes mail-send169{50%{background:#ffe3a1;outline-color:#fff0b9;box-shadow:0 0 0 4px #f9d68566}}
+.motion-off38 #lifeHUD #checklistToggle:is(.check-part169,.check-done169),.motion-off38 #checklistToggle.check-done169:before,.motion-off38 #checklistToggle.check-done169:after,.motion-off38 .mail-pack169{animation:none!important}
+@media(prefers-reduced-motion:reduce){
+ #lifeHUD #checklistToggle:is(.check-part169,.check-done169),#checklistToggle.check-done169:before,#checklistToggle.check-done169:after,.mail-pack169{animation:none!important}
+ #lifeHUD #checklistToggle:is(.check-part169,.check-done169){outline:2px solid #ffe4a0}
+}
