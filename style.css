@@ -188,7 +188,6 @@ h1,h2,h3,.conversation-name15{font-weight:400;letter-spacing:0}
 
 /* The opening scene is visible before any scripts or large game assets load. */
 #loading{background:radial-gradient(ellipse at 50% 38%,#236d7b,#103e51 80%);padding:24px;color:#fff2d4;text-align:center;gap:2px}
-#loading .loading-island35{width:min(78vw,300px);margin-bottom:8px}
 #loading p{font-size:24px;line-height:1.25;margin:8px 0;color:#fff0cc}
 #loading small{font-size:16px;color:#c8e5dc;max-width:260px;line-height:1.4}
 .loader-palm35{transform-origin:119px 131px;animation:palm35 3.8s ease-in-out infinite alternate}
@@ -455,7 +454,7 @@ body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;overscroll-be
 #creator #name,#creator #islandName{background:#faeac8;border:1px solid #b69660;border-radius:7px;color:#574535}#creator .back{color:#695236;background:#f4d28c;border-radius:6px;border:1px solid #a77746}
 #creator #setSail{background:#e6bc73}#welcomeCaption:empty{display:none!important}.bin-item72{font-size:16px!important;min-height:40px!important;color:#79503e!important}
 
-.rod-repair73{padding:12px;border:1px solid #ad9466;border-radius:10px;margin:12px 0;background:#fff3d4}.rod-repair73 svg{width:32px;height:32px;vertical-align:middle}.rod-repair73 ul{padding-left:22px}.rod-repair73 p{margin:8px 0}#loading img.loading-island35{width:210px;height:210px;object-fit:contain;image-rendering:pixelated;animation:none}
+.rod-repair73{padding:12px;border:1px solid #ad9466;border-radius:10px;margin:12px 0;background:#fff3d4}.rod-repair73 svg{width:32px;height:32px;vertical-align:middle}.rod-repair73 ul{padding-left:22px}.rod-repair73 p{margin:8px 0}
 .sunset-modal74 #modalBody{padding-top:8px}.sunset-modal74 #sunsetCanvas74{display:block;width:100%;height:auto;max-height:42dvh;object-fit:contain;image-rendering:pixelated;border-radius:7px;background:#526f83}.sunset-modal74 #sunsetWords74{min-height:3em;margin:12px 0}.sunset-controls74{display:flex;gap:10px}.sunset-controls74 .action{margin:0;flex:1}#characterGate74{position:absolute;inset:0;z-index:1200;display:grid;place-items:center;background:#244d53;color:#fff0cc;text-align:center;padding:24px}#characterGate74>div{max-width:300px}#characterGate74.hidden{display:none}
 .panning-modal75 #modalBody{padding-top:8px}#panCanvas75{display:block;width:100%;height:auto;object-fit:contain;border-radius:8px;image-rendering:pixelated;touch-action:none;background:#548e8c}#panCanvas75:focus-visible{outline:3px solid #91774d;outline-offset:2px}#panProgress75{display:block;width:100%;height:12px;accent-color:#668a76;margin:8px 0 12px}#panMessage75{min-height:3em;margin:10px 0}.pan-actions75,.pan-footer75{display:flex;gap:8px}.pan-actions75 .action,.pan-footer75 .action{flex:1;margin:4px 0}.pan-footer75{margin-top:10px}.river-first75{padding:10px;background:#fff2d0;border-radius:6px}.river-grid75{display:grid;grid-template-columns:1fr 1fr;gap:10px}.river-grid75 section{padding:10px;border:1px solid #bba579;border-radius:8px}.river-grid75 b,.river-grid75 small{display:block}.river-grid75 p{font-size:.9em;margin:8px 0}.river-icon75{width:56px;height:56px;image-rendering:pixelated}.river-unknown75{display:block;height:56px;font-size:36px;color:#a48c62}
 .rune-icon76{width:64px;height:64px;image-rendering:pixelated}.rune-sockets76{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.rune-socket76{min-width:0;padding:8px;border:2px solid #b4a078;border-radius:10px;background:#ead7ad;color:#514b39}.rune-socket76.placed{border-color:#6e9a83;background:#dce2b9}.rune-socket76 b,.rune-socket76 small{display:block}.rune-unknown76{display:block;height:64px;font-size:42px;color:#928468}.rune-shrine76{text-align:center}.rune-shrine76 svg,.rune-shrine76 img{max-height:110px;width:auto}.rune-controls76{display:flex;gap:8px}.rune-controls76 .action{flex:1}#runeSceneCanvas76{width:100%;height:auto;display:block;image-rendering:pixelated;border-radius:8px}
@@ -523,7 +522,15 @@ body:has(#fishing:not(.hidden)) #devTravel49{display:none!important}
 #menu .brand{margin:0;flex:0 1 auto;padding:0 0 8px;background:none;min-height:0}
 #menu .island-logo15{margin:0;filter:drop-shadow(0 3px 0 #fff1ce) drop-shadow(0 5px 0 #163c5266)}
 #menu .island-logo15>svg.logo93{width:100%;height:clamp(168px,30dvh,230px);overflow:visible;image-rendering:pixelated}
-#loading svg.loading-shack93{width:min(210px,52vw,36dvh);height:auto;flex:none;image-rendering:pixelated;animation:none;overflow:visible;background:none;filter:drop-shadow(0 5px 0 #0e526166)}
+#loading .loading-icon153{
+ width:min(210px,52vw,36dvh);
+ height:auto;
+ flex:none;
+ margin-bottom:8px;
+ border-radius:22%;
+ image-rendering:pixelated;
+ filter:drop-shadow(0 5px 0 #0e526166);
+}
 @media(max-height:600px){#menu .island-logo15>svg.logo93{height:170px}#menu .brand{padding:0}#menu .menu-actions{gap:5px}}
 #menu .logo93>svg{width:800px;height:350px;overflow:hidden}
 #menu .logo93>svg+svg{width:974px}
@@ -634,8 +641,8 @@ body:has(#fishing:not(.hidden)) #devTravel49{display:none!important}
 @media(max-height:570px){#modal.find-card105 .modal-card{padding:12px 12px 10px!important}#modal.find-card105 #modalTitle{font-size:23px;margin-bottom:9px}.find-content105{row-gap:6px}.find-content105>p{font-size:17px}}
 
 /* One curved row, preserving the native proportions of every island-letter crop. */
-#menu .brand{padding:8px 0 12px;flex:0 0 auto}
-#menu .island-logo15>svg.logo106{display:block;width:100%;height:auto;aspect-ratio:1822/500;overflow:visible;image-rendering:pixelated}
+#menu .brand{margin-inline:-18px;padding:8px 0 12px;flex:0 0 auto}
+#menu .island-logo15>svg.logo106{display:block;width:100%;height:auto;aspect-ratio:1774/440;overflow:visible;image-rendering:pixelated}
 #menu .logo106 .float-letter106>svg{width:var(--tile-width106);height:350px;overflow:hidden}
 #menu .logo106 .float-letter106{animation:title-float106 5.6s steps(4,end) infinite;animation-delay:var(--delay106);will-change:transform}
 @keyframes title-float106{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
@@ -858,3 +865,44 @@ svg[data-native-icon107],svg[data-native-icon107] image{image-rendering:pixelate
 .wildlife-wall138{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px}.wildlife-wall138 article{margin:0}.wildlife-wall138 canvas{display:block;width:100%;height:auto;image-rendering:pixelated}.wildlife-wall138 small,.wildlife-wall138 b{display:block}.wildlife-wall138 button{min-height:44px}
 
 #stuartHome135 .game-foot{flex-wrap:wrap;justify-content:center}.friend-stars140{color:#855923;font-size:1.2rem;letter-spacing:.13em}
+
+.conversation-detail143{color:#465e38;font-weight:650}
+.topic-speaker143{font-weight:700}
+.friendship143 h4{margin:.85rem 0 .25rem}
+
+/* Keep the two shot controls in thumb reach below the course. */
+.golf-shot154{display:flex;gap:6px;flex:none}
+.golf-shot154 button{flex:1;min-height:44px}
+.golf-shot154 button[aria-pressed="true"]{background:#f2d28c;border-color:#746038;font-weight:bold}
+
+#journalUpdate161{position:absolute;top:calc(60px + env(safe-area-inset-top));left:50%;z-index:150;
+ transform:translateX(-50%);padding:7px 13px;border:1px solid #a37b4b;border-radius:7px;
+ background:#fff2d2;color:#443824;box-shadow:0 2px 6px #1f241f54;
+ font-size:15px;font-weight:700;white-space:nowrap;pointer-events:none;opacity:0}
+#journalUpdate161.visible{opacity:1}
+
+/* Rowie Games opens on the wash of the tide before the island title. */
+#studio162{position:absolute;inset:0;z-index:95;isolation:isolate;overflow:hidden;background:#102631}
+#studioShore162{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;image-rendering:pixelated}
+#studioLogo162{width:min(79%,560px);height:auto;position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);image-rendering:pixelated;opacity:0}
+#studioControls162{position:absolute;inset:auto 0 max(24px, env(safe-area-inset-bottom));display:flex;justify-content:center;gap:9px;flex-wrap:wrap;padding:0 12px}
+#studioControls162 button{min-height:44px;padding:8px 15px}
+#studioControls162 button:not(.gold){background:#173440;color:#fff2d8;border:1px solid #ffffff4d}
+@media (orientation:landscape) and (max-height:480px){
+ #studioShore162{object-fit:fill}
+ #studioLogo162{width:min(56%,430px);top:58%}
+ #studioControls162{justify-content:flex-end;bottom:max(8px, env(safe-area-inset-bottom))}
+}
+
+/* The closing scene uses the original pixel artwork, independent of gameplay. */
+.ending-art163{display:block;width:100%;height:auto;max-height:37dvh;object-fit:contain;image-rendering:pixelated;background:#245369;border:2px solid #77664d}
+.ending-print163{margin:.5rem 0 .75rem;padding:7px;background:#fff6dd;border:1px solid #bba482;text-align:center}
+.ending-print163 figcaption{margin:.35rem 0 .15rem;color:#614e3a;font-weight:700}
+.ending-credits163{text-align:center}
+.ending-credits163 ul{margin:.5rem 0;padding:0;list-style:none}
+.ending-credits163 li{padding:.35rem 0}
+.ending-credits163 li span{display:block}
+
+#clubhouseGroupPrint164{margin-inline-start:auto;min-width:80px}
+
+#golfHoleName165{text-align:right;flex:1}
