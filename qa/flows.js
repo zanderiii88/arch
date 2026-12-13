@@ -15,7 +15,7 @@
   click('returnTopic143');
  };
  buildGrid=()=>{for(const spot of spots)spot.dest={x:spot.x,y:spot.y};};
- assert.equal(window.archipelagoBuild,'0.169.0');
+ assert.equal(window.archipelagoBuild,'0.170.0');
  const studioFrame=window.RowieStudio162.studioFrame;
  assert.equal(studioFrame(650,false).logo,0);
  assert.equal(studioFrame(1200,false).logo,1);

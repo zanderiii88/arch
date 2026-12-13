@@ -1,3 +1,14 @@
+# Archipelago 0.170.0 - First crossings
+
+Extract this update into an existing v0.169.0 game folder. Keep the assets, older scripts and other files already there. This is a source overlay, not a standalone deployment ZIP.
+
+- Fixed an exception when the first driftwood was gathered on the Woodland or fishing path.
+- Four pieces on the beach and three larger pieces at the rock pools. Tap or drag them to clear each shore separately. Useful wood stays in beach finds. Clearing a shore in an older save is still honoured.
+- The mailbox stays quiet when the only thing inside is a sealed parcel awaiting collection. Unread post, claimable gifts and matching, sendable items still call for attention.
+- The first two fish are usually carried for the Pinewatch neighbours. If a new catch also fits a posted request, its catch card lets you keep it for the Outbox instead. Later catches no longer take fish from your fridge or reclaim the fish you set aside for post.
+- Nat, Jamie and Ben have short exchanges with the player. Nat offers two responses, the visitor who stocked the fridge remains unnamed, and dialogue uses your chosen name. No development shortcuts or changed fares are needed.
+
+Run from the game directory: node qa/check.cjs . qa/opening-170.js. The test runs actual game rules and pathfinding with simulated controls, storage, frames and renderer. The optional mail branch uses a predictable catch species and size. This is not a physical phone or rendered browser test.
 # Archipelago 0.169.0 - Small island signals
 
 The opening three golf holes use the Coastal Nine physics and shorter carries. Each now has room for a setup shot before the green. A missed putt keeps the putter selected, even if the ball rolls off the green.
