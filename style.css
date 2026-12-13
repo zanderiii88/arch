@@ -946,3 +946,5 @@ svg[data-native-icon107],svg[data-native-icon107] image{image-rendering:pixelate
  #lifeHUD #checklistToggle:is(.check-part169,.check-done169),#checklistToggle.check-done169:before,#checklistToggle.check-done169:after,.mail-pack169{animation:none!important}
  #lifeHUD #checklistToggle:is(.check-part169,.check-done169){outline:2px solid #ffe4a0}
 }
+
+.catch171{position:relative;overflow:hidden;padding:.55rem .8rem;border:2px solid #a3b698;border-radius:16px;background:#e4ecd6;color:#345144;text-align:center}.catch171 small{display:block}.catch171 i{pointer-events:none;position:absolute;top:-9px;width:5px;height:9px;animation:tape171 1.2s ease-out 1 both}@keyframes tape171{from{transform:translateY(0) rotate(-25deg)}to{transform:translate(8px,80px) rotate(115deg);opacity:0}}@media(prefers-reduced-motion:reduce){.catch171 i{display:none}}

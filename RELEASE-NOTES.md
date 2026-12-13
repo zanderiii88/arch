@@ -1,3 +1,11 @@
+# Archipelago 0.171.0 - After the storm
+
+Extract the update over an existing 0.170.0 source folder and replace matching files.
+
+Old Rayne's beach has a one-time introduction, an open rubbish bag and four pieces of storm litter: a battered drum, plastic netting, tangled rope and a broken buoy. Tap a piece or drag it to the bag. Each pickup saves separately, takes no inventory space, and preserves any cleanup done in an older save. On the last piece the bag ties shut, the bucket returns and beachcombing opens. Pools are unchanged.
+
+Landing a mackerel of at least 25 cm for an outstanding fish request shows a catch-card notice, pixel ticker tape and a soft chime. The request is still yours to pack and post. A separate cue marks catching both neighbour fish. Each milestone is announced once per save. Reduced motion keeps the notice without the tape; effects use the existing FX controls.
+
 # Archipelago 0.170.0 - First crossings
 
 Extract this update into an existing v0.169.0 game folder. Keep the assets, older scripts and other files already there. This is a source overlay, not a standalone deployment ZIP.

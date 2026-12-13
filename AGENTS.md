@@ -197,3 +197,5 @@ For unfinished rods, rod index0 remains a visible map find; missing1/2 are disti
 0.169: All Coastal Nine holes share the same physics; a putt retains its mode. Keep the app manifest identity and save keys stable. The crafted-rod receipt is queued at the real ownership transition, and checklist cues reflect committed facts. The one-time cleanup tip is per slot; only newly collected litter is binned. No ferry or story rules changed.
 
 0.170: First outdoor wood must complete its receipt without stopping the frame. Save each shoreline piece independently; preserve already-cleared shores. A waiting parcel is passive. The two-fish gift must not reclaim Outbox fish or refrigerator stock. Run qa/opening-170.js alongside the existing regression checks.
+
+0.171: preserve shore bit indices and completed shore flags. Beach rubbish never enters stock. Fish request celebrations do not pack or complete parcels. Run the opening regression before packaging.
