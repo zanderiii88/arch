@@ -1,3 +1,7 @@
+# Archipelago 0.172.0 - The woodland path
+
+Extract over an existing 0.169.0, 0.170.0 or 0.171.0 game folder and keep all other files. The woodland entrance consumes its arrival once. The first woodland driftwood receipt offers Enter the clearing or Stay on the island. If the clearing encounters a frame error, navigation returns to the island instead of stopping the animation loop. No changes to save keys, inventory rules or progression.
+
 # Archipelago 0.171.0 - After the storm
 
 Extract the update over an existing 0.170.0 source folder and replace matching files.

@@ -199,3 +199,5 @@ For unfinished rods, rod index0 remains a visible map find; missing1/2 are disti
 0.170: First outdoor wood must complete its receipt without stopping the frame. Save each shoreline piece independently; preserve already-cleared shores. A waiting parcel is passive. The two-fish gift must not reclaim Outbox fish or refrigerator stock. Run qa/opening-170.js alongside the existing regression checks.
 
 0.171: preserve shore bit indices and completed shore flags. Beach rubbish never enters stock. Fish request celebrations do not pack or complete parcels. Run the opening regression before packaging.
+
+0.172: qa/woods-172.js exercises the clearing itself, the return arrow, interrupted travel and save/reload after collecting the wood. Keep the woodland arrival single-use.

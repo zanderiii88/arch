@@ -32,7 +32,7 @@ function makeNode(tag='div'){
    contains:k=>classes.has(k),toggle:(k,on=!classes.has(k))=>{if(on)classes.add(k);else classes.delete(k);return on;}},
   appendChild(child){child.parentElement=node;children.add(child.id);return child;},append:noop,replaceChildren:noop,
   getContext:()=>ctx,toDataURL:()=>'',getBoundingClientRect:()=>({x:0,y:0,left:0,top:0,right:400,bottom:700,width:400,height:700}),
-  addEventListener:noop,removeEventListener:noop,setAttribute:noop,removeAttribute:noop,focus:noop,remove:noop,
+  addEventListener:noop,removeEventListener:noop,setAttribute(k,v){(this.attrs??={})[k]=String(v);},getAttribute(k){return this.attrs?.[k]??null;},removeAttribute(k){if(this.attrs)delete this.attrs[k];},focus:noop,remove:noop,
   querySelector:sel=>sel.startsWith('#')?nodes.get(sel.slice(1))||null:null,querySelectorAll:()=>[],closest:()=>null,
   insertAdjacentHTML(pos,html){content+=html;addHTML(html);},
   click(){if(node.disabled)return;if(tag==='a'){clicks.push([node.download,files.get(node.href)]);return;}return node.onclick?.({target:node,stopPropagation:noop,preventDefault:noop});},
