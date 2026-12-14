@@ -1,3 +1,45 @@
+# Playthrough priorities
+
+1. Back up Main. Use Story test with DEV off and a custom name. Check arrival, shack, beach kit, rod, two catches, sleep and the first ferry. Try Woodland early; no visitor.
+2. Follow the timber project to Reedhaven. Check the three doubloons, shop supplies, ten boards and fare are attainable without confusing time gates.
+3. Restore the waterway and boardwalk. Accept Euan's carving, craft a landing kit, give it to Nat at home, then visit Emberstone. Restore the spring and share supper.
+4. Return to the home clearing. Check the hood and name reveal, leave and resume, then visit again on two later days. Check the cove survey, soundings, two spare boards and ferry trial.
+5. On the clubhouse noticeboard, accept Nat's invitation, choose a guestbook memory, follow the petals into the woods, watch the credits and reload at home. Verify photograph, journal and free play.
+6. Prioritise any blocked steps, save loss, mobile controls and offline update issues over new features. Keep optional memories optional.
+
+# Ending plan - A light in every window
+
+The ending should answer the question raised by the opening. Hannah begins by getting one house habitable. By the end she has a place among the people across the water, and they have a place with each other.
+
+## 1. Nat’s invitation
+
+Implemented in 0.160. Once the ferry route to Stuart's island opens, Nat leaves an invitation on the clubhouse noticeboard. Read it to add it to the journal. Say you'll come when you're ready. The reply has no deadline and costs no items.
+
+## 2. One last evening at the clubhouse
+
+Implemented in 0.162. After accepting Nat's invitation, start the gathering from the clubhouse noticeboard. Nat's ferry horn recalls the opening. Stuart shares an old picture of Hannah's grandparents, and Euan gathers everyone for a new photograph. Completed neighbour projects can add a line to the evening.
+
+The final guestbook choice records the gathering in the current save and unlocks the entry in both the journal and clubhouse. Replaying the evening keeps the first choice. The photograph appears as a journal and clubhouse keepsake after the epilogue.
+
+## 3. Back on Old Rayne
+
+Implemented in 0.163. After choosing a guestbook entry, watch Nat leave from the Old Rayne dock. Continue after the credits to save the completed ending and return to everyday play with all existing progress. Reopen the guestbook entry in the journal on Old Rayne or in the clubhouse to finish if the closing scene or credits were dismissed. The gallery print uses the original sprite and furniture art. Closing credits name Stuart Bothwell and the existing soundtrack artists.
+
+## After the ending
+
+1. Play the whole story on a phone, from the first arrival through the credits and back into island life. Prioritise navigation, touch clarity, save and load edge cases, and any moments where the player loses track of what comes next.
+2. Implemented in 0.164: the group photograph hangs in the clubhouse after the credits, with comments from Nat and Stuart. The checklist covers the late crossings and return to island life.
+3. Implemented in 0.163: return to the Reedhaven bank two in-game days after finishing the field study to see settled sedge and note a returning dragonfly. Further habitat visits can remain optional.
+4. Implemented in 0.167: the optional clubhouse noticeboard opens a three-hole outing or the full Coastal Nine after Stuart’s regular ferry route opens. Personal bests are per save slot; developer practice stays separate. Phone-test the shorter carries, putting and round pacing.
+
+---
+
+# Current recovery checkpoint — 0.151.0
+
+The 0.141 through 0.151 features have been rebuilt from the verified 0.140.0 snapshot in the original feature order. See RELEASE-NOTES.md for the implemented friendship, neighbour projects and save backups. The next pass is phone review. Multi-island golf remains deferred. Confirm the installed deployment baseline before preparing a deployment ZIP.
+
+---
+
 # 0.140 — Familiar faces
 
 The journal now tracks five friendship stars, earned memories and discovered favourites for Stuart, Nat and Euan. Saved story milestones count, including Euan’s kingfisher request. A favourite gift supplies a one-time star. Future passes can expand the cast and give other authored requests and gifts relationship consequences. Golf across small islands remains deferred. Installed update baseline stays 0.127.

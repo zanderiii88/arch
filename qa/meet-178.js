@@ -1,0 +1,20 @@
+(()=>{
+ load(fixture);applyIsland13('home');close();show('dock');intro=null;
+ const service=boatState;boatState=id=>id==='trader'?{active:true}:service(id);presentNPCs15=()=>['mara'];
+ routine.npcMet.mara=false;project47().briefed=false;
+ const next=()=>$('conversationNext15').click();
+ assert.ok(talkNpc('mara'));assert.ok($('conversationName15').classList.contains('welcome178'));
+ next();assert.equal(dialogue15.speaker,'self');assert.ok(!$('conversationName15').classList.contains('welcome178'));
+ next();next();next();assert.equal(dialogue15.choices.length,3);
+ $('conversationChoice15-0').click();assert.match(dialogue15.lines[0],/mare/);
+ next();next();next();assert.ok(!dialogue15);
+ persist();load(JSON.parse(localStorage.getItem(KEY)));close();show('dock');assert.ok(routine.npcMet.mara);
+ talkNpc('mara');assert.ok(!dialogue15?.meeting178);endDialogue15(false);
+ routine.npcMet.mara=false;Object.assign(project47(),{briefed:true,driveWheel:false});
+ talkNpc('mara');next();next();next();next();assert.equal(dialogue15.choices.length,4);
+ $('conversationChoice15-1').click();assert.ok($('swapWheel47'));
+ close();visitorScene80={phase:'intro',visit128:1,line:6};const lines=stuartPassages128();
+ assert.ok(!stuartFace128(visitorScene80));visitorScene80.line++;assert.ok(stuartFace128(visitorScene80));assert.ok(!stuartNamed128(visitorScene80));assert.match(lines[7].text,/thirty-eight/);
+ visitorScene80.line++;assert.ok(stuartNamed128(visitorScene80));assert.match(lines[8].text,/Stuart/);
+ console.log('Bruce introduction, reply, saved meeting, wheel branch and Stuart reveal passed.');
+})();

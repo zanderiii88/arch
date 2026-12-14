@@ -15,7 +15,7 @@
   click('returnTopic143');
  };
  buildGrid=()=>{for(const spot of spots)spot.dest={x:spot.x,y:spot.y};};
- assert.equal(window.archipelagoBuild,'0.172.0');
+ assert.equal(window.archipelagoBuild,'0.197.0');
  const studioFrame=window.RowieStudio162.studioFrame;
  assert.equal(studioFrame(650,false).logo,0);
  assert.equal(studioFrame(1200,false).logo,1);
@@ -257,7 +257,7 @@
  visitorScene80={visit128:1,phase:'intro',line:6};
  const reveal=stuartPassages128();
  assert.ok(!stuartFace128(visitorScene80));
- assert.match(reveal[7].text,/I’m thirty-eight\. C’mon that’s just harsh!/);
+ assert.match(reveal[7].text,/I’m only thirty-eight!/);
  assert.match(reveal[8].text,/Your grandparents talked about you/);
  visitorScene80=woodVisit;
  talkStuartHome140();
@@ -385,6 +385,9 @@
  assert.equal(openGatheringMemory162(false),true);
  assert.equal(click('startClosing163'),true);
  assert.equal(click('closingCredits163'),true);
+ const oldMorning=$('next195').onclick;close();assert.equal(oldMorning(),false);assert.equal(homecomingEnded163(),false);
+ openGatheringMemory162(false);click('startClosing163');click('closingCredits163');
+ for(let i=0;i<4;i++){assert.equal(closing163.beat,i);click('next195');}
  const oldContinue=$('closingContinue163').onclick;
  close();
  assert.equal(oldContinue(),false);
@@ -393,7 +396,7 @@
  assert.equal(homecomingMemory162(),'table');
  assert.equal(homecomingEnded163(),false);
  const finishBefore=JSON.stringify([economy.stock,economy.coins,bucket,routine.chest,routine.friendship143,routine.project47]);
- openGatheringMemory162(false);click('startClosing163');click('closingCredits163');
+ openGatheringMemory162(false);click('startClosing163');click('closingCredits163');for(let i=0;i<4;i++)click('next195');
  assert.equal(click('closingContinue163'),true);
  assert.equal(screen,'game');
  assert.equal(homecomingEnded163(),true);

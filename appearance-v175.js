@@ -1,0 +1,151 @@
+/* Appearance layers share native sprite coordinates. Face and tools are excluded from dye masks. */
+(function(root){'use strict';
+const hair=[['#211e22','#373039','#51464a','#6a5859'],['#775532','#aa8148','#d5b66b','#efcf88'],['#422b23','#68412d','#925c3c','#b97e50'],['#582d26','#8e402d','#bc6038','#e08d52']],tops=[['#422b25','#68442f','#865b3e','#a87950'],['#602b30','#94434a','#b9615b','#d58473'],['#283e58','#3e607f','#5c84a0','#81a8bd']],bottoms=[['#8d7351','#bea374','#dfc697','#f5dfb4'],['#443128','#684c37','#8c694b','#b28d62'],['#25262b','#393a40','#55545a','#727078']];
+const cache=new WeakMap();
+function norm(a={}){return {...extra175(a),hairStyle45:[0,1,2,3,4,5].includes(a.hairStyle45)?a.hairStyle45:0,hairColour45:[0,1,2,3].includes(a.hairColour45)?a.hairColour45:2,topColour45:[0,1,2].includes(a.topColour45)?a.topColour45:0,bottomColour45:[0,1,2].includes(a.bottomColour45)?a.bottomColour45:0};}
+function key(a){const n=norm(a);return Object.values(n).join(':')+':'+(a.bottom||0);}
+function polygon(g,points,fill){g.fillStyle=fill;const ys=points.map(p=>p[1]);for(let y=Math.floor(Math.min(...ys)/2)*2;y<Math.max(...ys);y+=2){const spans=[];for(let i=0,j=points.length-1;i<points.length;j=i++){const a=points[j],b=points[i];if((a[1]>y+1)!==(b[1]>y+1))spans.push(a[0]+(y+1-a[1])*(b[0]-a[0])/(b[1]-a[1]));}spans.sort((a,b)=>a-b);for(let i=0;i+1<spans.length;i+=2)g.fillRect(Math.round(spans[i]/2)*2,y,Math.max(2,Math.round((spans[i+1]-spans[i])/2)*2),2);}}
+function dye(source,a={},context={}){
+ const n={...norm(a),hairStyle45:0},signature=key(a)+':'+(context.kind||'actions')+':'+(context.frame||0);let entries=cache.get(source);if(!entries){entries=new Map();cache.set(source,entries)}if(entries.has(signature))return entries.get(signature);
+ const c=document.createElement('canvas');c.width=source.width;c.height=source.height;const g=c.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(source,0,0);
+ const tool=context.kind==='tool',walk=context.kind==='walk',dx=tool?(context.tool==="saw"?6:8):walk?2:0,dy=tool?-4:walk?-(context.frame%2)*2-4:0,face=[[96+dx,63+dy],[114+dx,48+dy],[128+dx,58+dy],[133+dx,82+dy],[121+dx,94+dy],[98+dx,99+dy],[80+dx,87+dy],[69+dx,73+dy]],inside=(x,y)=>{let v=false;for(let i=0,j=face.length-1;i<face.length;j=i++){const A=face[i],B=face[j];if((A[1]>y)!==(B[1]>y)&&x<(B[0]-A[0])*(y-A[1])/(B[1]-A[1])+A[0])v=!v}return v};
+ const im=g.getImageData(0,0,c.width,c.height),data=im.data,original=new Uint8ClampedArray(im.data),limbMask=new Uint8Array(c.width*c.height),hex=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)),hp=hair[n.hairColour45].map(hex),tp=tops[n.topColour45].map(hex),bp=bottoms[n.bottomColour45].map(hex),trousers=a.bottom===2;
+ for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++){
+  const i=(y*c.width+x)*4;if(!data[i+3])continue;const R=data[i],G=data[i+1],B=data[i+2],brown=R>G*1.14&&G>B*1.07,shade=Math.max(0,Math.min(3,Math.floor((R-40)/40)));let p=null;
+  // Tools have their own head bounds; no face pixels or hands are in the hair mask.
+  const nearHand=(x<80||x>118)&&y>110&&y<164&&(()=>{for(let yy=Math.max(0,y-2);yy<=Math.min(c.height-1,y+2);yy++)for(let xx=Math.max(0,x-2);xx<=Math.min(c.width-1,x+2);xx++){const j=(yy*c.width+xx)*4;if(original[j+3]&&original[j]>190&&original[j+1]>105&&original[j+1]<195&&original[j+2]<140&&original[j]-original[j+1]>40)return true;}return false;})();
+  const headZone=y>=22+dy&&y<104+dy&&x>=40+dx&&x<148+dx&&!inside(x,y),shoulderHair=y>=94+dy&&y<108+dy&&(x<75+dx||x>121+dx)&&x>=43+dx&&x<146+dx;
+  const limb51=(x<82+dx||x>124+dx)&&y>68+dy&&y<124&&(()=>{const skin=(j)=>original[j+3]&&original[j]>190&&original[j+1]>95&&original[j+1]<215&&original[j+2]<165&&original[j]-original[j+1]>75;if(skin(i))return true;if(R>80)return false;for(let yy=Math.max(0,y-2);yy<=Math.min(c.height-1,y+2);yy++)for(let xx=Math.max(0,x-2);xx<=Math.min(c.width-1,x+2);xx++)if(skin((yy*c.width+xx)*4))return true;return false;})();const metal51=tool&&y<124&&(()=>{const metal=j=>original[j+3]&&original[j]>70&&Math.abs(original[j]-original[j+1])<12&&Math.abs(original[j+1]-original[j+2])<15;if(metal(i))return true;const radius=R>110?8:3;for(let yy=Math.max(0,y-radius);yy<=Math.min(c.height-1,y+radius);yy++)for(let xx=Math.max(0,x-radius);xx<=Math.min(c.width-1,x+radius);xx++)if(metal((yy*c.width+xx)*4))return true;return false;})();if(limb51||metal51)limbMask[y*c.width+x]=1;
+  const isHair=!limb51&&!metal51&&y>=24+dy&&y<103+dy&&(y<94+dy||x<65+dx||x>131+dx)&&x>=43+dx&&x<146+dx&&!inside(x,y)&&brown&&R<195;
+  if(n.hairStyle45&&!limb51&&!metal51&&((headZone&&y<102+dy)||(shoulderHair&&y<106+dy))){data[i+3]=0;continue;}
+  if(isHair){if(n.hairStyle45){data[i+3]=0;continue;}p=hp;}
+  else if(y>=94&&y<128&&x>59&&x<135&&!nearHand&&brown&&R>55&&R<185&&G<125)p=tp;
+  else if(y>=(a.bottom===1?122:128)&&y<(trousers?174:a.bottom===1?160:148)&&x>=(a.bottom===1?48:60)&&x<(a.bottom===1?146:134)&&(a.bottom===1?!(nearHand&&R>190&&R-G>65):!nearHand)&&R>65&&((brown&&R<(trousers?205:250)&&G<(trousers?155:215)&&R-G<85)||(!trousers&&R>125&&G>100&&Math.abs(R-G)<58&&G-B<85)))p=bp;
+  if(p){const s=p===bp&&!trousers?Math.max(0,Math.min(3,Math.floor((G-85)/40))):shade;[data[i],data[i+1],data[i+2]]=p[s];}
+ }
+ g.putImageData(im,0,0);
+ if(entries.size>60)entries.clear();entries.set(signature,c);return c;
+}
+function hands(target,reference){if(target.finished175)return target;const g=target.getContext('2d'),r=reference.getContext('2d').getImageData(0,0,reference.width,reference.height),im=g.getImageData(0,0,target.width,target.height),a=r.data,d=im.data,w=target.width;
+ for(const [x0,x1]of [[48,74],[122,146]])for(let y=112;y<151;y++)for(let x=x0;x<x1;x++){const i=(y*w+x)*4;let near=false;for(let yy=Math.max(112,y-2);yy<=Math.min(150,y+2);yy++)for(let xx=Math.max(x0,x-2);xx<=Math.min(x1-1,x+2);xx++){const j=(yy*w+xx)*4;if(a[j+3]&&a[j]>190&&a[j+1]>105&&a[j+1]<195&&a[j+2]<140&&a[j]-a[j+1]>40)near=true;}if(near&&a[i+3])for(let k=0;k<4;k++)d[i+k]=a[i+k];}g.putImageData(im,0,0);return target;}
+function extra175(a){
+ const pick=(k,n)=>Number.isInteger(a[k])&&a[k]>=0&&a[k]<n?a[k]:0;
+ return {face175:pick('face175',3),beard175:pick('beard175',5),skin:pick('skin',5),build175:pick('build175',3),plain175:pick('plain175',2)};
+}
+const skins175=[['#ac5030','#e37f48','#fcb174','#ffc587'],['#8c4028','#bc6339','#df935e','#f8af76'],['#74371f','#96512f','#b9764e','#d88f59'],['#51281d','#713921','#905137','#b46c45'],['#361d19','#4b281b','#663824','#905335']];
+function apply(source,a={},q={}){
+ const n=norm(a),c=dye(source,a,q);if(c.finished175)return c;
+ const g=c.getContext('2d'),w=c.width,H=c.height,raw=source.getContext('2d').getImageData(0,0,w,H).data,im=g.getImageData(0,0,w,H),d=im.data;
+ const walk=q.kind==='walk',tool=q.kind==='tool',dx=tool?(q.tool==="saw"?6:8):walk?2:0,dy=tool?-4:walk?-4-2*(q.frame%2):0;
+ const h=hair[n.hairColour45],s=skins175[n.skin],ink='#321b18',cut=n.hairStyle45,b=n.beard175,f=n.face175;
+ const skin=i=>raw[i+3]&&raw[i]>184&&raw[i+1]>84&&raw[i]-raw[i+1]>58&&raw[i+1]-raw[i+2]>18&&raw[i+2]>46;
+ const tone=s.map(v=>[1,3,5].map(i=>parseInt(v.slice(i,i+2),16)));
+ const fore=[];
+ const ref=idle175;
+ for(let y=0;y<188;y++)for(let x=0;x<w;x++){
+  const i=4*(y*w+x);if(!raw[i+3])continue;
+  const u=x-dx,v=y-dy;
+  if(skin(i)&&!(y>=121&&y<=129&&x>=90&&x<=112)&&!(y>124&&y<149&&x>83&&x<114&&a.bottom!==2)){
+   if(n.skin)d.set(tone[raw[i+1]<112?0:raw[i+1]<153?1:raw[i+1]<185?2:3],i);
+   else d.set(raw.subarray(i,i+3),i);
+  }
+  if(n.plain175&&x>=90+dx&&x<114+dx&&y>=100+dy&&y<114+dy&&raw[i]>165&&raw[i+1]>110&&raw[i]-raw[i+2]>65&&(!tool||!skin(i)))d.set(tops[n.topColour45][1].slice(1).match(/../g).map(t=>parseInt(t,16)),i);
+  if(!cut||v<24||v>=100||u<44||u>146)continue;
+  if(v>=96&&u>=72&&u<=122)continue;
+  const k=(192*v+u)*4;
+  const outside=tool ? q.tool!=='saw'&&(
+    q.frame===1&&((x<72&&y<77&&x+y<132)||(x<104&&y>=66&&y>x-16&&y<x+44))||
+    q.frame===2&&((x+y<135&&x<82&&y<60)||(x>=52&&x<110&&y>=48&&y>x-24&&y<x+42&&x<y+24))
+   ) : u<86&&v>=64;
+  if(ref&&outside&&!walk&&(tool||q.frame>=4)&&(tool||!ref[k+3]||Math.abs(raw[i]-ref[k])+Math.abs(raw[i+1]-ref[k+1])+Math.abs(raw[i+2]-ref[k+2])>38)){
+   fore.push([x,y,...(tool&&!skin(i)?raw:d).slice(i,i+4)]);
+  }
+  d[i+3]=0;
+ }
+ // Remap the shoulders smoothly back to fixed wrists and belt.
+ if(n.build175){
+  const base=d.slice();
+  for(let y=98+dy;y<136;y++){
+   const magnitude=(n.build175===2?6:-4)*Math.min(1,(y-96-dy)/8,(136-y)/22);
+   for(let x=44;x<150;x++){
+    const distance=Math.abs(x-98),weight=Math.max(0,Math.min(distance/20,1,(48-distance)/20));
+    const sx=x-Math.sign(x-98)*2*Math.round(magnitude*weight/2);
+    const i=4*(y*w+x),j=4*(y*w+sx);
+    if((tool||q.frame>=9)&&y>=108)continue;
+    for(let k=0;k<4;k++)d[i+k]=base[j+k];
+   }
+  }
+ }
+ g.putImageData(im,0,0);
+ g.save();g.translate(dx,dy);
+ const P=(col,...v)=>polygon(g,Array.from({length:v.length/2},(_,i)=>v.slice(2*i,2*i+2)),col);
+ const R=(col,x,y,l,m)=>{g.fillStyle=col;g.fillRect(x,y,l,m)};
+ if(cut){
+  if(cut===2){
+   P(ink,76,44,56,38,42,48,40,64,46,82,36,104,42,120,58,116,68,102,64,80,78,62);
+   P(h[1],70,48,54,44,44,54,50,82,40,104,46,114,60,104,58,82);
+   P(h[2],58,46,48,54,54,78,48,96,56,86,58,64,66,56);R('#e8b652',60,52,8,12);
+  }
+  P(ink,62,70,64,52,78,38,98,34,116,36,132,50,134,68,128,84,112,96,106,102,90,100,88,94,74,90);
+  R(s[1],94,88,12,14);
+  P(s[1],70,80,72,62,92,44,116,46,126,58,126,82,114,90,98,92,82,86);
+  P(s[2],76,78,82,58,108,46,122,54,126,64,126,80,116,88,96,90,84,84);
+  R(ink,68,72,16,14);R(s[2],70,74,12,10);R(s[1],74,78,6,4);
+  if(cut===3){
+   P(ink,64,76,60,58,64,44,76,36,104,32,120,36,132,46,132,58,120,54,100,52,90,58,84,74,80,74,76,70);
+   P(h[1],66,68,64,52,72,42,98,36,116,38,128,48,110,46,92,50,82,60,76,68);
+   for(let i=0;i<7;i++)R(h[2],72+i*6,46-(i%3)*2,4,4);
+  }else if(cut===4){
+   for(const [x,y,r] of [[62,72,12],[66,56,16],[78,44,14],[92,38,14],[108,38,16],[122,44,12],[132,52,10],[80,56,14],[96,50,12],[112,46,10]]){
+    for(const [k,col] of [[0,ink],[4,h[1]]]){const z=r-k;P(col,x-z,y-4,x-z+6,y-z,x+4,y-z,x+z,y-4,x+z,y+6,x+4,y+z,x-6,y+z,x-z,y+4);}
+    R(h[2],x-6,y-6,8,4);R(h[3],x-6,y-4,4,4);
+   }
+  }else{
+   P(ink,62,78,58,60,64,48,78,38,98,30,116,34,130,44,136,58,130,68,118,52,98,60,82,72,72,70);
+   P(h[1],64,70,64,56,74,46,100,34,114,38,124,44,130,58,118,48,98,56,76,68);
+   P(h[2],66,62,76,48,94,40,110,38,94,50,80,58);
+   P(h[3],72,54,84,44,100,40,92,46);
+   P(h[2],78,66,94,54,114,40,108,50,94,58);
+   if(cut===5){
+    P(ink,60,62,48,56,66,50,58,40,82,42,100,26,108,34,126,28,122,40,142,44,132,52,120,48,100,58,86,66,92,54,66,70);
+    P(h[2],60,56,78,50,68,44,84,46,98,34,104,40,118,34,112,44,130,46,106,48,94,58,98,48,70,62);
+    R(h[3],82,46,12,4);R(h[3],100,40,8,4);
+   }
+  }
+ }
+ if(f||b){
+  if(f===1){P(ink,80,82,94,90,122,84,128,76,128,86,116,96,94,96,82,90);P(s[2],82,80,124,76,124,86,114,92,94,92,84,86);}
+  if(f===2){P(ink,82,78,128,72,126,92,118,98,98,98,84,90);P(s[2],84,74,124,70,122,90,116,94,98,94,86,88);}
+ }
+ // Preserve the atlas eyes, blink and mouth, including the open talking frames.
+ function expression(y0,y1,x0,x1){
+  for(let y=y0;y<y1;y+=2)for(let x=x0;x<x1;x+=2){
+   const i=4*((y+dy)*w+x+dx);
+   if(raw[i+3]&&raw[i]<146)R('rgb('+raw[i]+','+raw[i+1]+','+raw[i+2]+')',x,y,2,2);
+  }
+ }
+ if(cut||f||b){if(tool){R('#21100c',96,68,6,10);R('#21100c',116,68,6,10);}else expression(68,78,96,122);R(ink,114,60,10,2);if(f===2)R(ink,94,62,10,4);}
+ if(b===1)for(const [x,y] of [[86,82],[90,86],[94,88],[100,90],[106,90],[112,90],[118,88],[122,84],[98,82],[116,82]])R(h[1],x,y,2,2);
+ if(b>=3){
+  const z=b===4?6:0;
+  P(ink,80,74,86,76,92,84,100,86,110,88,120,84,126,76,128,88,120,96+z,106,100+z,92,96+z,82,88);
+  P(h[1],84,80,94,88,108,90,120,88,124,82,124,88,116,94+z,104,96+z,92,92+z);
+  R(h[2],96,92,6,2);R(h[2],112,92,6,2);
+ }
+ if(b===2||b===4){
+  P(ink,108,80,102,78,96,82,b===4?88:94,88,102,86,108,82,114,86,b===4?126:122,88,118,80,112,78);if(b===4){R(h[1],96,80,24,4);R(h[1],92,84,8,6);R(h[1],116,84,8,6);}
+  R(h[1],100,80,6,2);R(h[1],112,80,6,2);
+ }
+ if(cut||f||b){if(b===4)R(s[2],102,84,12,4);if(tool){R(ink,102,82,10,2);R(ink,104,84,6,2);}else expression(82,88,102,114);}
+ g.restore();
+ for(const [x,y,r,v,t,alpha] of fore)R('rgba('+r+','+v+','+t+','+alpha/255+')',x,y,1,1);
+ c.finished175=true;return c;
+}
+let idle175;
+function register175(image){
+ if(!image||idle175)return;
+ const c=document.createElement('canvas');c.width=192;c.height=208;
+ const g=c.getContext('2d');g.drawImage(image,0,0);idle175=g.getImageData(0,0,192,208).data;
+}
+root.Appearance45={register175,hands,apply,key,norm,palettes:{hair,tops,bottoms}};
+})(typeof window!=='undefined'?window:globalThis);

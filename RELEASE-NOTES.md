@@ -1,3 +1,204 @@
+# Archipelago 0.197.0 - In focus
+
+Extract over 0.169.0 through 0.196.0. Keep all other files.
+
+New copper skillet and ingredient layering. Camera focus meter with ready tick. Crab pot warning for a fast approach to the seabed and movement bubbles. Check touch positioning and timing on a phone.
+
+# Archipelago 0.196.0 - River days
+
+Extract over 0.169.0 through 0.195.0. Keep all other files.
+
+Reedhaven river panning: shallows, reeds and a copper rim; scattered gravel clears with each swish. No changes to costs, saves, routes or reward odds. On a phone, try short alternating strokes and check the stone reveal with ambient motion off and on.
+
+# Archipelago 0.195.0 - Among the blossoms
+
+Extract over 0.169.0 through 0.194.0. Keep all other files.
+
+- An old bench replaces the stone podium. Visit the bench for quiet moments and Stuart. The two stones stay at the roots of the old tree.
+- Beach and pool cleanup brings flowers; the timber project repairs the bench; Reedhaven brings a bird; the cottage spring restores water; the outer ferry brings fireflies at night.
+- From the clubhouse guestbook, return home and follow the petals through a morning vignette. Continue after credits for lasting blossoms. Existing completed saves also see them.
+- QA uses staged progress. On phone check dialogue, woodland navigation, ending pacing and loading the same save after credits.
+
+# Archipelago 0.194.0 - The long way home
+
+Extract over 0.169.0 through 0.193.0. Keep all other files.
+
+- Euan explains the Emberstone crossing. The first supper gives a reason to return to the woodland. New first meetings with Stuart wait for the timber project and supper; older completed meetings remain valid.
+- Nat's invitation addresses the chosen player. The clubhouse conversation recalls the kitchen light if discovered, with an alternative for players who never watched the sunset.
+- QA: opening-170, route-177, meet-178, flows, story-194 and journey-164. Simulated controls and staged milestones, not a continuous device playthrough.
+
+# Archipelago 0.193.0 - The kitchen light
+
+Extract over 0.169.0 through 0.192.0. Keep all other files.
+
+- Journal > Gran & Grandad appears after a successful meal at home, returning from fishing at home with a catch recorded, or finishing the beach sunset.
+- Each memory is saved once. A final reflection waits for all three and a shrine visit. No new task, item cost or shrine progress.
+- Check sunset caption timing and journal discoverability on mobile.
+
+# Archipelago 0.192.0 - Life returns
+
+Extract over 0.169.0 through 0.191.0. Keep all other files.
+
+- Home: clearing the beach and pools brings flowers. After visiting the shack and reopening Pinewatch, washing appears on dry days from 8am until 6pm.
+- Pinewatch: repaired fencing after the timber project; bunting at three stars with both brothers.
+- Reedhaven: flowers after boardwalk repair; a nesting box at three stars with Euan.
+- Emberstone: blooms after spring restoration; a drying rack at three stars with both Mini and Mona.
+- Visual only. No new save fields or interaction markers. Check readability with full map labels and on small screens.
+
+# Archipelago 0.191.0 - Before the storm
+
+Extract over 0.169.0 through 0.190.0. Keep all other files.
+
+- Four little objects on the island maps. The first appears after visiting the shack and clearing the beach. Other memories depend on meeting the locals on their respective islands.
+- Tap an object while stopped. Read to the end to save it under Journal > Before the storm. Leaving early keeps it available. No inventory, checklist or shrine changes.
+- Phone checks: can you spot the objects without prompts? Are full labels getting in the way?
+
+# Archipelago 0.190.0 - Island moments
+
+Extract over 0.169.0 through 0.189.0. Keep all other files.
+
+- Stay for a chat at three friendship stars with Jamie on Pinewatch (after meeting Ben) or Mini on Emberstone (after meeting Mona). Accept to see the illustrated outing. Choices change the scene. No travel, inventory cost or quest.
+- Optional motion follows the ambient setting and reduced motion. Journal > Days out keeps the conversation.
+- Phone checks: visibility above reply buttons, exit and resumption, animation pacing.
+
+# Archipelago 0.189.0 - Days out
+
+Extract over 0.169.0 through 0.188.0. Keep all other files.
+
+- At three friendship stars, choose Stay for a chat with Jamie on Pinewatch after meeting Ben, or Mini on Emberstone after meeting Mona. Each has a short interactive story with two endings.
+- Decline freely. Accepted invitations resume from the last decision through the same chat menu. Completed stories appear in Journal > Days out. No travel, inventory cost or quest requirements added.
+- QA: days-189 stages friendships, decisions and save reloads.
+
+# Archipelago 0.188.0 - Little kindnesses
+
+Extract over 0.169.0 through 0.187.0. Keep all other files.
+
+- Seven one-off friendship notes arrive with the normal ferry post after the first day. Requires a meeting and at least two friendship stars. At least three days between notes.
+- Food or water goes directly to the fridge. If there is no room the gift waits for another eligible delivery. Read again in the inbox. No task or repayment.
+- QA: kindness-188 stages the ferry and friendship states. Check handwritten notes and inbox scrolling on a phone.
+
+# Archipelago 0.187.0 - Overheard
+
+Extract over 0.169.0 through 0.186.0. Retain all other files.
+
+- Six optional exchanges. Look for dot bubbles when both people are nearby and idle. Tap either bubble, then join in or smile and move on. Closing early leaves the conversation available. Read completed scenes in Journal > Overheard.
+- Jamie and Ben on Pinewatch, Mini and Mona on Emberstone, Katie and Bruce at the home dock. After both merchants have been introduced, Katie also calls on Sunday mornings. Follow-ups wait for a later day and story progress.
+- QA: listen-187 uses staged meetings, clock and boat states. Also social-186, opening-170, flows, first-day-173. Check bubble placement, dialogue zoom and natural encounter frequency on mobile.
+
+# Archipelago 0.186.0 - Out and about
+
+Extract over 0.169.0 through 0.185.0. Retain all other files.
+
+- Stay for a chat > How’s your day going? Short exchanges for Jamie, Ben, Mini, Mona, Nat, Stuart and Euan. Weather and time affect the replies. The brothers and cottage residents linger indoors during showers.
+- After Euan's heron introduction look for him at home (09:00-13:00), Pinewatch (13:00-17:00), Emberstone (10:00-14:00) and then away on a four-day rotation. Visits depend on existing route and neighbour introductions. Tap him for a chat. Lessons and research stay at their usual locations.
+- Simulated browser checks: social-186, opening-170, flows, land-181 and first-day-173. Phone checks: guest sprite placement, touch size, conversation length.
+
+# Archipelago 0.185.0 - Sounds of the islands
+
+Extract over an existing 0.169.0 through 0.184.0 game. Retain all other files.
+
+- Sound & Music > Island ambience controls the sea, rainfall, foliage and bird calls independently of music and effects. Existing ambience preferences carry forward.
+- Quieter indoors and in conversation. Listen at the dock in the first shower around 14:00 on day one, then head inside. No new media downloads.
+- QA: sound-185 uses simulated Web Audio nodes and generated sample checks. Also sky-184, flows and opening-170. On a phone check relative volume with music, transitions indoors, and background/resume.
+
+# Archipelago 0.184.0 - Passing showers
+
+Extract over an existing 0.169.0 through 0.183.0 game. Keep all other files.
+
+- Saved time sets the local sky. Watch for soft morning and evening light, cloud shadows, rain, puddles and windblown leaves. Reedhaven has patches of mist and Emberstone has rising steam. Day one at home: a breeze after noon and showers from 14:00.
+- Land animals stay closer to cover in showers; the frog becomes livelier. Wildlife availability and story gates stay the same. Turning off ambient animation or enabling reduced motion keeps new effects still.
+- Automated checks: sky-184, land-181, opening-170, woods-172 and flows. Simulated drawing calls, not a live phone preview. Check visibility of fishing targets, puddle placement and performance on a phone.
+
+# Archipelago 0.183.0 - Prints and postcards
+
+Extract over an existing 0.169.0 through 0.182.0 game. Retain other files.
+
+- Your album now includes all four island sightings, four field birds and hide photos. Your prints cost 8 coins, Euan's 20. Switch or update purchased prints for free. The single movable shack frame keeps its own copy. At home use More > Wildlife album to hang it.
+- With your own camera after the heron introduction, look in the album for four optional requests, one per field bird. A fresh photo after acceptance counts even when your previous album shot was better. Share a copy for 30 coins. No deadline. Two game days between commissions, subject to island unlocks.
+- Simulated browser checks: prints-183, wild-179, flows and book-182. Check touch navigation, frame placement and photo crops on a phone.
+
+# Archipelago 0.182.0 - Island fieldbook
+
+Extract over an existing 0.169.0 through 0.181.0 game. Keep other files.
+
+- Journal > Collection opens on the current main island. Tap arrows or choose from the island list. Each page shows wildlife found anywhere that occurs on that island. Shared species count only once in the overall total. Browsing never changes ferry unlocks.
+- Silhouettes show activity clues. Tap to see the details and return to the same page. Fish, Animals and unlocked Herbs remain available.
+- Simulated browser checks: book-182, land-181, shore-180 and flows. Check phone scroll position, illustration crops and legibility with long island names.
+
+# Archipelago 0.181.0 - Daylight and dusk
+
+Extract over an existing 0.169.0 through 0.180.0 game. Keep other files.
+
+- Pause on the map and tap a visitor to record it without using the camera or inventory. At 19:00 the evening visitors replace daytime animals. Check the Animals collection for hints and field notes.
+- At home look west of the shack, at Pinewatch west of the yard, at Reedhaven in the northern reeds, at Emberstone above the cottage to the east.
+- Daylight wanderers: 65 coins. After sunset: 90 coins. Claim through Euan.
+- Simulated browser checks: land-181, shore-180, flows and opening-170. Time boundaries tested with controlled clock and island states; check actual phone touch spacing, dark backgrounds and movement.
+
+# Archipelago 0.180.0 - Shoreline visitors
+
+Extract over an existing 0.169.0 through 0.179.0 game. Keep other files. Includes Wings and shallows.
+
+- Four coastal visitors appear intermittently in daylight when you stand still. Tap the animal to observe it without a camera. Look north-east at home and Reedhaven, north-west on Pinewatch and Emberstone.
+- Journal: select an animal or fish for a field note once discovered. Unseen coastal entries offer a clue. Completing Watching the shoreline earns 75 coins through Euan's research.
+- Checks: shore-180, wild-179, flows, opening-170 and first-day-173 in the simulated browser. New sightings tested with controlled island and clock states. Verify touch targets, water placement and card readability on a phone.
+
+# Archipelago 0.179.0 - Wings and shallows
+
+Extract over an existing 0.169.0 through 0.178.0 game. Retain all other files.
+
+- Look for the sea lemon and squat lobster under spare stones at the home pools. Under the stones: 35 coins.
+- With the field camera at a wildlife sighting, look beyond the first subject. Atlantic puffin at home, European robin at Pinewatch, mallard at Reedhaven and grey wagtail at Emberstone. Birds of four islands: 100 coins.
+- Best shots saved by species in the album. Original featured sightings remain separate for story and clubhouse use. The new shots are album-only, not offered as prints.
+- qa/wild-179.js uses a prepared camera and island sessions to test both subjects, separate records, bucket drops, reward transactions and persistence. Check contrast against actual scenery and touch targets on a phone.
+
+# Archipelago 0.178.0 - First impressions
+
+Extract into an existing 0.169.0 through 0.177.0 installation. Keep other files. Includes Across the sound.
+
+Nat, Katie, Bruce, Jamie, Ben, Euan, Mini and Mona get a gold nameplate glint and a short musical greeting on their first exchanges. Stuart's cue waits until he gives his name. Effects respect FX settings. Bruce has a new introduction with an optional story, stock and a contextual wheel trade. Stuart's reveal no longer quotes a line Nat didn't say. No new story gates.
+
+Phone review: pace on arrival, FX volume, readability of Bruce's four responses with the timber quest active. QA scripts run in a simulated browser without audio playback.
+
+# Archipelago 0.177.0 - Across the sound
+
+Merge over 0.169.0 through 0.176.0. Retain all other files. Earlier updates in that range are included.
+
+- Nat introduces herself; Jamie explains who Ben is and why boards matter. Ben points towards Reedhaven. Euan introduces the loan camera and heron. Mini and Mona let the player introduce themselves.
+- After the Reedhaven field hut, use Home > More > Make something. Make one kit from three timber and one driftwood. At your home dock choose Ferry > Emberstone landing. Handing it over does not buy a crossing. Existing kits count. Old Pinewatch deliveries no longer cap this recipe.
+- Review on phone: dialogue wrapping, visibility of the landing action with other destinations, story markers at home. Ferry timing unchanged. Stuart's earliest meeting after the timber project and Bruce's trade introduction merit a separate review.
+- Logic checks in qa: opening-170 covers a fresh opening and a detour. route-177 starts from a constructed late checkpoint, checks locked route, crafting, saving, cancelling, stale/double input and reopening the ferry menu. No complete campaign or phone playthrough.
+
+# Archipelago 0.176.0 - Shore to table
+
+Merge the extracted contents over an existing 0.169.0 through 0.175.0 game. Keep other files in place. Includes Island faces and Along the tideline.
+
+- Four island waters: haddock (home), sea trout (Pinewatch), European smelt (Reedhaven) and red mullet (Emberstone). Observe or catch all four for a new one-off 95-coin field notes reward via Euan. Existing milestone requirements are unchanged.
+- Open Cookbook in the kitchen for known recipes, quantities and missing ingredients. Try ingredients to discover 29 additional combinations, including 12 new pan-fried fish. At home the shelf includes carried ingredients, pantry and fridge. Guest cooking uses what you bring. Spoiled fish and catches set aside for Bruce are excluded.
+- Unmatched experiments with two or three ingredients and a food base can make Soggy surprise or Crispy mishap. Risk it spends ingredients; neither is recorded as a successful recipe. Finished meals go to the backpack.
+- Shared artwork for groceries, bait, prepared meals and the four new fish. Check journal contrast, cooking controls and recipe names on a phone.
+- Automated checks: table-176 (ingredient matching, commits, persistence, collection and payouts), creator-175, coast-174, opening-170, woods-172, first-day-173, polish-169 and flows. Run node qa/check.cjs . qa/table-176.js from the game folder. Canvas atlas inspected separately. No live phone playtest.
+
+# Archipelago 0.175.0 - Island faces
+
+Extract over an existing 0.169.0 to 0.174.0 installation. Merge the folders and replace files. No save reset. The coastal and first-day updates are included.
+
+Features: six haircuts, four hair colours, three face shapes, three builds, five skin tones and five facial hair choices including a connected full beard. Clothes: choose a top colour, bottoms, their colour and whether to wear the gold necklace. Tap the character to preview movement. The shack wardrobe also uses these controls. Names and dialogue do not require a gender selection.
+
+Tests: node qa/check.cjs . qa/creator-175.js checks edits, saved appearance, legacy defaults and cache keys. qa/look-175.cjs uses @napi-rs/canvas from the game root to render comparison frames. Device review still needed for short screens, animation transitions and the smallest overworld size.
+
+# 0.174.0 - Along the tideline
+
+Six beach objects and four pool objects now use the same small pixel-art salvage set, with different layouts and sizes. Both sites use the rubbish bag during cleanup. The catch card distinguishes kitchen use, research, gifts and fish set aside for Bruce; payment happens at his boat. Fishing can show two ripples, quiet water between visits and an occasional passing gull.
+
+# Archipelago 0.173.0 - A first day ashore
+
+Extract over 0.169.0 through 0.172.0, keeping the rest of the game. No save reset.
+First visits introduce available map names for five seconds; tap a marker to name it and tap again to travel. Settings can keep the names visible. The loading island now has shoreline surf and continuous water. Story goals use a pixel exclamation mark.
+
+At Woodland, walk up to the fallen branch and tap it or Lift branch; walking away leaves the path untouched. The first clearing no longer offers Stuart after a single cleanup. Ben mentions the visitor after the timber project; returning visitors retain their history. Stuart has separate hooded and revealed sprites and the conversation uses the clearing as its backdrop.
+
+Katie introduces herself, hears your character's name and offers a social or shop conversation. Dialogue replies have larger targets and the advance arrow disappears at a choice. Docking plays the existing FX-controlled horn without the extra bell; it is quieter in the shack. No new activity, changed ferry schedules or changes to the item catalogue.
+
 # Archipelago 0.172.0 - The woodland path
 
 Extract over an existing 0.169.0, 0.170.0 or 0.171.0 game folder and keep all other files. The woodland entrance consumes its arrival once. The first woodland driftwood receipt offers Enter the clearing or Stay on the island. If the clearing encounters a frame error, navigation returns to the island instead of stopping the animation loop. No changes to save keys, inventory rules or progression.

@@ -201,3 +201,9 @@ For unfinished rods, rod index0 remains a visible map find; missing1/2 are disti
 0.171: preserve shore bit indices and completed shore flags. Beach rubbish never enters stock. Fish request celebrations do not pack or complete parcels. Run the opening regression before packaging.
 
 0.172: qa/woods-172.js exercises the clearing itself, the return arrow, interrupted travel and save/reload after collecting the wood. Keep the woodland arrival single-use.
+
+0.173: first-day route tests include qa/first-day-173.js. Preserve completed visitor history and per-slot island label introductions. The shop shelf is an art preview only.
+
+0.175: appearance-v175.js, player-v175.js and construction-v175.js share the active character layers. Preserve original style indices, fixed hand positions, independent colour choices and non-gendered dialogue. Check qa/creator-175.js and actual canvas output before changing sprites.
+
+0.176: Keep four-waters reward independent of existing habitat targets. Reserved trade fish cannot be cooked. Test discovery and mishaps via qa/table-176.js. Regenerate native atlas via qa/shore-art-176.cjs with pngjs.
