@@ -31,7 +31,14 @@
  hear(2,true);economy.time+=7*1440;hear(5,false);economy.time+=7*1440;hear(8,true);
  show('game');routine.activeIsland='pinewatch';actor(residents20.jamie,200);actor(residents20.ben,280);hear(3,false);economy.time+=1440;assert.ok(!pair187());reedChapter125().repaired=true;hear(6,true);
  routine.activeIsland='emberstone';actor(witches27.mini,260);actor(witches27.mona,200);hear(4,true);economy.time+=1440;springChapter127().restored=true;hear(7,true);
- routine.activeIsland='home';persist();load(JSON.parse(localStorage.getItem(KEY)));close();show('game');assert.equal(heard187().length,9);
+ routine.seat226={accepted:true,day:0,thanks:true};routine.replies225={mini:{read:true,pick:1,day:0}};
+ economy.time+=1440;hear(10,true);
+ routine.activeIsland='pinewatch';actor(residents20.jamie,200);actor(residents20.ben,280);hear(9,true);
+ routine.activeIsland='home';show('dock');dockCamera26=220;economy.time=34*1440+60;
+ for(const k of ['shop','trader'])Object.assign(motions[k],{phase:'docked',progress:1});
+ hear(11,true);show('game');
+ routine.activeIsland='home';persist();load(JSON.parse(localStorage.getItem(KEY)));close();show('game');assert.equal(heard187().length,12);
+ assert.equal(tales187.length,12);
  openFieldJournal13();$('journal77-heard187').click();assert.ok($('modalBody').innerHTML.includes('The good hammer'));$('journalBack187').click();
- console.log('Nine scenes, interrupted exchange, missing or moving actors, daily limits and journal reload passed.');
+ console.log('Twelve scenes, interrupted exchange, missing or moving actors, daily limits and journal reload passed.');
 })();

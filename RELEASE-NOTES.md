@@ -1,3 +1,29 @@
+# Archipelago 0.226.0 - A seat by the ferry
+
+Extract over 0.222 through 0.225, keeping other files. Includes all music and story changes since 0.222.
+After the timber project, Stay for a chat with Jamie or Ben at Pinewatch. Ask about a seat by the ferry, then give either brother one spare board. Check the home dock the following day and chat to Nat. Three new optional overheard conversations appear as neighbours respond to progress.
+Keep screen awake defaults on during play where supported. Hidden pages and the title menu release the lock. Rowie surf attempts to start automatically; browser autoplay policy, system power settings and sound preferences still apply.
+Phone checks: test a cold launch, idle on the island past your screen timeout, switch away and return, and check bench placement.
+
+# Archipelago 0.225.0 - Across the water
+
+Extract over 0.222 through 0.224. Keep all other files. Includes Yellow wellies and Return visits.
+In Stay for a chat, try Jamie's younger pines, Ben's pencil marks, Mini's dotted lines, Mona's doorstep or Stuart's coat. Reply, sleep, and ask the other member of the pair (or Stuart himself) for a chat. No deadlines. Read follow-ups appear in Friendships.
+Music: 10 additions to the original three. Old Rayne, Pinewatch, Reedhaven, Emberstone, Stuart's island, woodland, nights and golf use different pools. The numbered MP3 names retain the Pixabay IDs. Credits and audio settings list artists. Keep source licences separately.
+Phone checks: launch online first, check music changes between islands, background and resume during a fade, then test offline after the installation finishes.
+
+# Archipelago 0.224.0 - Yellow wellies
+
+Extract over 0.222 or 0.223. Keep other files. Includes Return visits.
+Fresh arrival: Nat recognises the player through a childhood memory. A reply changes the ferry bulletin, a friendship note and an optional conversation. Existing saves: ask Nat about yellow wellies through Stay for a chat. No mandatory restart or change to the two-fish gate.
+Phone check: try the arrival in Story test with your own name. Check expression, choice sizing and return to the dock.
+
+# Archipelago 0.223.0 - Return visits
+
+Extract over 0.197.0 through 0.222.0. Keep other files.
+Nat mentions Euan’s photograph once per save after the credits. Installed game assets use this build’s cache; failed home page loads fall back to the installed page. Update checks stay live.
+Tests use simulated game state and a simulated service worker. Check offline launch and audio on a phone after one full online launch.
+
 # Archipelago 0.222.0 - An ordinary morning
 
 Extract over 0.197.0 through 0.221.0. Keep other files.

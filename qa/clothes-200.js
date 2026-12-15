@@ -1,0 +1,21 @@
+(()=>{
+ buildGrid();ready=true;load(fixture);close();applyIsland13('home');show('game');intro=null;
+ Object.assign(profile.appearance,{topColour45:1,bottom:1,bottomColour45:2,hairStyle45:4,beard175:3,build175:1,plain175:1});
+ const originalStock={...economy.stock};for(const k of supplyKeys.slice(0,12))economy.stock[k]=1;
+ assert.ok(packUsed()>=12);const stock=JSON.stringify(economy.stock);
+ assert.ok(inventoryEntries('pack').some(e=>e.key==='outfit201'));assert.ok(outfits200());const expected={...clothes200().set};const stale=$('swap200').onclick;stale();assert.equal(stale(),false);
+ assert.equal(profile.appearance.topColour45,expected.topColour45);assert.equal(profile.appearance.bottom,expected.bottom);
+ assert.equal(profile.appearance.beard175,3);assert.equal(profile.appearance.build175,1);assert.equal(profile.appearance.plain175,1);
+ assert.equal(JSON.stringify(economy.stock),stock);
+ economy.stock=originalStock;close();show('house');assert.ok(outfits200());$('store200').click();assert.ok(routine.chest.items.outfit201);
+ persist();const save=JSON.parse(localStorage.getItem(KEY));close();load(save);show('game');assert.ok(routine.chest.items.outfit201);
+ assert.ok(!outfits200());close();
+ show('house');assert.ok(outfits200());$('store200').click();$('swap200').click();
+ assert.equal(profile.appearance.topColour45,1);assert.equal(profile.appearance.bottomColour45,2);
+ assert.equal(category200({kind:'fish',key:'mackerel'}),'cook');
+ assert.equal(category200({kind:'fish',key:'mackerel',ref:{spoiled:true}}),'waste');
+ assert.equal(category200({kind:'creature',key:'octopus'}),'study');
+ routine.beachBucket=[{type:'coin'},{type:'spiral'}];
+ for(const type of ['coin','spiral'])assert.ok(shelfChoices82().some(x=>x.key==='beach-'+type));
+ console.log('Full bag, stale swap, home storage, reload, retrieval, appearance, tags and shelf choices passed.');
+})();

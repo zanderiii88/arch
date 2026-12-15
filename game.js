@@ -60,7 +60,7 @@ function load(data){if(data.version!==1||typeof data.name!=='string'||!data.name
 function modal(title,body,kicker='ARCHIPELAGO'){ $('modal').classList.remove('inventory-full','inventory-fridge','inventory-chest','inventory-bag','inventory-delivery','inventory-freezer','mail-reading','paper-article','paper-letter'); $('modalTitle').textContent=title;$('modalBody').innerHTML=body;$('modalKicker').textContent=kicker;$('modal').classList.remove('hidden');$('closeModal').focus();}
 function close(){ $('modal').classList.add('hidden');leavingRecap=false;if(screen==='fishing'&&fishState==='caught')fishMode('idle'); }
 $('closeModal').onclick=close;$('modal').onclick=e=>{if(e.target===$('modal'))close();};document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
-function settingsPanel(){modal('A moment ashore',`<label class="setting">Scene animation<input id="ambientToggle" type="checkbox" ${settings.ambient?'checked':''}></label><label class="setting">Interaction markers<input id="labelToggle" type="checkbox" ${settings.labels?'checked':''}></label><label class="setting">Always show place names<input id="names173" type="checkbox" ${settings.fullNames173?'checked':''}></label><label class="setting">Bite & sleep sounds<input id="soundToggle" type="checkbox" ${settings.sound?'checked':''}></label><label class="setting">Bite vibration<input id="vibrationToggle" type="checkbox" ${settings.vibration?'checked':''}></label><button class="action" id="testBiteCue">Try bite alert</button><p class="mini-note">Vibration and audio depend on your phone and browser.</p><div class="save-downloads151">${saveDownloadSlots151.map(slot=>'<button class="action" id="'+slot.id+'" '+((slot.key===KEY&&profile||localStorage.getItem(slot.key))?'':'disabled')+'>'+slot.label+'</button>').join('')}</div><button class="action" id="importSave">Import into ${KEY==='archipelago-story-test-v45'?'Story test':'Main save'}</button>${screen==='game'?'<button class="action" id="returnMenu">Save & return to title</button>':''}<p class="mini-note">Progress is saved on this device. Export a backup before clearing browser data or changing phones.</p><p class="mini-note">v0.222.0 · Small island signals</p>`,'SETTINGS');$('names173').onchange=e=>{settings.fullNames173=e.target.checked;persist();};$('ambientToggle').onchange=e=>{settings.ambient=e.target.checked;persist();};$('labelToggle').onchange=e=>{settings.labels=e.target.checked;renderLabels();persist();};$('soundToggle').onchange=e=>{settings.sound=e.target.checked;if(settings.sound)unlockBiteAudio();persist();};$('vibrationToggle').onchange=e=>{settings.vibration=e.target.checked;persist();};$('testBiteCue').onclick=()=>{Promise.resolve(unlockBiteAudio()).then(biteAlert);};for(const slot of saveDownloadSlots151)bindNeighbour143(slot.id,()=>true,()=>downloadSlot151(slot));$('importSave').onclick=()=>$('importFile').click();if($('returnMenu'))$('returnMenu').onclick=()=>{persist();path=[];close();show('menu');};}
+function settingsPanel(){modal('A moment ashore',`<label class="setting">Scene animation<input id="ambientToggle" type="checkbox" ${settings.ambient?'checked':''}></label><label class="setting">Interaction markers<input id="labelToggle" type="checkbox" ${settings.labels?'checked':''}></label><label class="setting">Always show place names<input id="names173" type="checkbox" ${settings.fullNames173?'checked':''}></label><label class="setting">Bite & sleep sounds<input id="soundToggle" type="checkbox" ${settings.sound?'checked':''}></label><label class="setting">Bite vibration<input id="vibrationToggle" type="checkbox" ${settings.vibration?'checked':''}></label><button class="action" id="testBiteCue">Try bite alert</button><p class="mini-note">Vibration and audio depend on your phone and browser.</p><div class="save-downloads151">${saveDownloadSlots151.map(slot=>'<button class="action" id="'+slot.id+'" '+((slot.key===KEY&&profile||localStorage.getItem(slot.key))?'':'disabled')+'>'+slot.label+'</button>').join('')}</div><button class="action" id="importSave">Import into ${KEY==='archipelago-story-test-v45'?'Story test':'Main save'}</button>${screen==='game'?'<button class="action" id="returnMenu">Save & return to title</button>':''}<p class="mini-note">Progress is saved on this device. Export a backup before clearing browser data or changing phones.</p><p class="mini-note">v0.226.0 · Small island signals</p>`,'SETTINGS');$('names173').onchange=e=>{settings.fullNames173=e.target.checked;persist();};$('ambientToggle').onchange=e=>{settings.ambient=e.target.checked;persist();};$('labelToggle').onchange=e=>{settings.labels=e.target.checked;renderLabels();persist();};$('soundToggle').onchange=e=>{settings.sound=e.target.checked;if(settings.sound)unlockBiteAudio();persist();};$('vibrationToggle').onchange=e=>{settings.vibration=e.target.checked;persist();};$('testBiteCue').onclick=()=>{Promise.resolve(unlockBiteAudio()).then(biteAlert);};for(const slot of saveDownloadSlots151)bindNeighbour143(slot.id,()=>true,()=>downloadSlot151(slot));$('importSave').onclick=()=>$('importFile').click();if($('returnMenu'))$('returnMenu').onclick=()=>{persist();path=[];close();show('menu');};}
 $('menuSettings').onclick=settingsPanel;$('pause').onclick=settingsPanel;
 $('importFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>2000000)throw Error('Too large');const data=JSON.parse(await file.text());load(data);persist();close();renderLabels();show('game');notify('Your island save is ready.');}catch(err){modal('Could not load that save','<p>Please choose a valid Archipelago save exported from Settings.</p>');}e.target.value='';};
 $('newGame').onclick=()=>{if(profile){modal('Start a new island story?','<p>This replaces the save on this device. You can export your current save in Settings first.</p><button class="action" id="confirmNew">Create a new character</button>');$('confirmNew').onclick=()=>{close();openCreator();};}else openCreator();};
@@ -504,15 +504,15 @@ const loadInterfaceV7=load;load=function(d){loadInterfaceV7(d);routine.guides=d.
 function tickInterface(dt){if(gestureUntil&&clock>=gestureUntil){$('gestureGuide').classList.add('hidden');gestureUntil=0;}for(const [id,t]of Object.entries(hintExpiry))if(clock>t)$(id).classList.add('hint-muted');if(screen!==({pools:'pools',beach:'beach',detector:'beach',fishing:'fishing'}[activeGuide]))$('gestureGuide').classList.add('hidden');if(profile&&!sleeping&&$('modal').classList.contains('hidden')){if(screen==='game'&&walking)playFX(docks.some(d=>inside(player.x,player.y,d))?'wood':'step');if(screen==='house'&&roomWalking)playFX('wood');}}
 
 // Audio is separate from the character save, so the title screen remembers it too.
-const MUSIC=[{name:'Beach Bum Boogie',artist:'Dream Protocol',src:'assets/music/beach-bum-boogie.mp3'},{name:'Bossa Nova',artist:'Alana Jordan',src:'assets/music/bossa-nova.mp3'},{name:'Playful Summer Ukulele',artist:'VJ Galaxy',src:'assets/music/playful-summer.mp3'}];
+const MUSIC=[{name:'Beach Bum Boogie',artist:'Dream Protocol',src:'assets/music/beach-bum-boogie.mp3'},{name:'Bossa Nova',artist:'Alana Jordan',src:'assets/music/bossa-nova.mp3'},{name:'Playful Summer Ukulele',artist:'VJ Galaxy',src:'assets/music/playful-summer.mp3'},{"name": "Beach House Tune", "artist": "apoprtv", "src": "assets/music/144457.mp3"}, {"name": "Beach", "artist": "VelarioMusic", "src": "assets/music/587540.mp3"}, {"name": "The Beat of Nature", "artist": "Folk_Acoustic", "src": "assets/music/122841.mp3"}, {"name": "Indie Folk Instrumental 15", "artist": "Alana Jordan", "src": "assets/music/461460.mp3"}, {"name": "Dreamy Whimsy", "artist": "Mohamed Hassan", "src": "assets/music/338480.mp3"}, {"name": "Whimsical Wanderings", "artist": "AlexGrohl", "src": "assets/music/260073.mp3"}, {"name": "Henshin", "artist": "Music_Unlimited", "src": "assets/music/324253.mp3"}, {"name": "Night Quiet Music", "artist": "AndriiG", "src": "assets/music/572286.mp3"}, {"name": "Quiet Background Music", "artist": "AndriiG", "src": "assets/music/568198.mp3"}, {"name": "Quiet Documentary", "artist": "The Mountain", "src": "assets/music/380678.mp3"}];
 let studioIntro162=null;
-const AUDIO_KEY='archipelago-audio-v1';let audioPrefs={music:true,fx:true,ambience:true,musicVolume:.32,fxVolume:.35,ambienceVolume:.22,tracks:[true,true,true]},audioUnlocked=false,musicCurrent=null,musicIncoming=null,musicFade=0,musicBusy=false,musicToken=0,musicBag=[],previewAudio=null,previewUntil=0,fxMaster=null,ambienceGain=null,ambienceSource=null,fxTimes={};
-try{const d=JSON.parse(localStorage.getItem(AUDIO_KEY)||'null');if(d){for(const k of ['music','fx','ambience'])if(typeof d[k]==='boolean')audioPrefs[k]=d[k];for(const k of ['musicVolume','fxVolume','ambienceVolume'])if(Number.isFinite(d[k]))audioPrefs[k]=Math.max(0,Math.min(1,d[k]));if(Array.isArray(d.tracks))audioPrefs.tracks=MUSIC.map((_,i)=>d.tracks[i]!==false);}}catch(e){}settings.sound=audioPrefs.fx;
-function saveAudioPrefs(){try{localStorage.setItem(AUDIO_KEY,JSON.stringify(audioPrefs));}catch(e){}settings.sound=audioPrefs.fx;applyAudioLevels();}
+const AUDIO_KEY='archipelago-audio-v1';let audioPrefs={music:true,fx:true,ambience:true,musicVolume:.32,fxVolume:.35,ambienceVolume:.22,tracks:MUSIC.map(()=>true)},audioUnlocked=false,musicCurrent=null,musicIncoming=null,musicFade=0,musicBusy=false,musicToken=0,musicBag=[],previewAudio=null,previewUntil=0,fxMaster=null,ambienceGain=null,ambienceSource=null,fxTimes={};
+try{const d=JSON.parse(localStorage.getItem(AUDIO_KEY)||'null');if(d){for(const k of ['music','fx','ambience'])if(typeof d[k]==='boolean')audioPrefs[k]=d[k];for(const k of ['musicVolume','fxVolume','ambienceVolume'])if(Number.isFinite(d[k]))audioPrefs[k]=Math.max(0,Math.min(1,d[k]));if(Array.isArray(d.tracks))audioPrefs.tracks=MUSIC.map((_,i)=>d.tracks[i]===undefined?d.tracks.some(Boolean):d.tracks[i]!==false);}}catch(e){}settings.sound=audioPrefs.fx;
+function saveAudioPrefs(){quiet225=0;try{localStorage.setItem(AUDIO_KEY,JSON.stringify(audioPrefs));}catch(e){}settings.sound=audioPrefs.fx;applyAudioLevels();}
 function activeTracks(){return MUSIC.map((_,i)=>i).filter(i=>audioPrefs.tracks[i]);}
 function nextMusicIndex(){const active=activeTracks();musicBag=musicBag.filter(i=>active.includes(i));if(!musicBag.length){musicBag=active.slice();for(let i=musicBag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[musicBag[i],musicBag[j]]=[musicBag[j],musicBag[i]];}if(musicBag.length>1&&musicBag[musicBag.length-1]===musicCurrent?.index)[musicBag[0],musicBag[musicBag.length-1]]=[musicBag[musicBag.length-1],musicBag[0]];}return musicBag.pop();}
 function stopMusic(){musicToken++;musicBusy=false;musicCurrent?.el.pause();musicIncoming?.el.pause();musicCurrent=null;musicIncoming=null;musicFade=0;}
-async function playNextMusic(crossfade=false){if(studioIntro162||!audioUnlocked||document.hidden||!audioPrefs.music||previewAudio||!activeTracks().length||musicBusy)return;const index=nextMusicIndex();if(index===undefined)return;const token=++musicToken;musicBusy=true;try{const el=new Audio(MUSIC[index].src);el.preload='auto';el.volume=0;el.addEventListener('ended',()=>{if(musicCurrent?.el===el&&!musicIncoming)playNextMusic(true);});el.addEventListener('timeupdate',()=>{if(musicCurrent?.el===el&&Number.isFinite(el.duration)&&el.duration-el.currentTime<3&&!musicIncoming)playNextMusic(true);});await el.play();if(token!==musicToken||document.hidden||!audioPrefs.music){el.pause();return;}if(crossfade&&musicCurrent){musicIncoming={el,index};musicFade=0;}else{musicCurrent?.el.pause();musicCurrent={el,index};musicFade=0;}}catch(e){/* Playback may be blocked until the next deliberate tap. */}finally{if(token===musicToken)musicBusy=false;}}
+async function playNextMusic(crossfade=false){if(studioIntro162||!audioUnlocked||document.hidden||!audioPrefs.music||previewAudio||!activeTracks().length||musicBusy)return;const index=nextMusicIndex();if(index===undefined)return;const token=++musicToken;musicBusy=true;try{const el=new Audio(MUSIC[index].src);el.preload='auto';el.volume=0;el.addEventListener('ended',()=>{if(musicCurrent?.el===el&&!musicIncoming)playNextMusic(true);});el.addEventListener('timeupdate',()=>{if(musicCurrent?.el===el&&Number.isFinite(el.duration)&&el.duration-el.currentTime<3&&!musicIncoming)playNextMusic(true);});await el.play();if(token!==musicToken||document.hidden||!audioPrefs.music||!audioPrefs.tracks[index]){el.pause();return;}if(crossfade&&musicCurrent){musicIncoming={el,index};musicFade=0;}else{musicCurrent?.el.pause();musicCurrent={el,index};musicFade=0;}}catch(e){/* Playback may be blocked until the next deliberate tap. */}finally{if(token===musicToken)musicBusy=false;}}
 function applyAudioLevels(){if(fxMaster)fxMaster.gain.value=audioPrefs.fx?audioPrefs.fxVolume:0;if(ambienceGain)ambience185(true);if(previewAudio)previewAudio.volume=audioPrefs.musicVolume;if(!audioPrefs.music||!activeTracks().length)stopMusic();else if(musicIncoming&&!audioPrefs.tracks[musicIncoming.index]){musicIncoming.el.pause();musicIncoming=null;musicFade=1;}else if(musicCurrent&&!audioPrefs.tracks[musicCurrent.index]){stopMusic();playNextMusic();}}
 function fxOutput(){if(!fxMaster&&biteAudio){fxMaster=biteAudio.createGain();fxMaster.gain.value=audioPrefs.fx?audioPrefs.fxVolume:0;fxMaster.connect(biteAudio.destination);}return fxMaster||biteAudio.destination;}
 // A single ambience bus. Use a private noise sequence so sound cannot change catches.
@@ -1769,14 +1769,38 @@ function enterGame24(action){
 }
 const setSailBefore24=$('setSail').onclick;$('setSail').onclick=()=>{if(editingCharacter||!$('name').value.trim())return setSailBefore24();enterGame24(setSailBefore24);};
 const continueBefore24=$('continueGame').onclick;$('continueGame').onclick=()=>{if(profile)enterGame24(continueBefore24);};
-const nextMusicBefore24=nextMusicIndex;nextMusicIndex=function(){
- const active=activeTracks();if(!active.length)return undefined;
- if(['menu','creator'].includes(screen)&&!transition24){const title=active.includes(0)?0:active[0];return title;}
- if(lastTitleTrack24!==null&&active.length>1){const choices=active.filter(i=>i!==lastTitleTrack24);lastTitleTrack24=null;musicBag=choices.slice();return musicBag.pop();}
- return nextMusicBefore24();
+const themes225={menu:[0],home:[3,4,2],pinewatch:[5,6],reedhaven:[12],emberstone:[7,8],stuart:[9],woods:[11],night:[10],golf:[1]};
+let quiet225=0,lastZone225='',stable225=0,retry225=0;
+function zone225(){
+ if(!profile||['menu','creator'].includes(screen))return 'menu';
+ if(golfSession86)return 'golf';
+ if(screen==='woods')return 'woods';
+ if(screen.startsWith('stuart'))return 'stuart';
+ const hour=calendar().hour;
+ return hour>=20||hour<6?'night':island99();
+}
+function playlist225(zone=zone225()){
+ const pool=(themes225[zone]||themes225.home).filter(i=>audioPrefs.tracks[i]);
+ return pool.length?pool:activeTracks();
+}
+nextMusicIndex=function(){
+ const pool=playlist225(),other=pool.filter(i=>i!==musicCurrent?.index&&i!==lastTitleTrack24);
+ lastTitleTrack24=null;
+ const list=other.length?other:pool;
+ return list[Math.floor(Math.random()*list.length)];
 };
+function score225(dt){
+ if(document.hidden||studioIntro162||!audioUnlocked||previewAudio||transition24||!audioPrefs.music)return;
+ const zone=zone225();
+ if(zone!==lastZone225){stable225=0;quiet225=0;lastZone225=zone;}
+ stable225+=dt;quiet225=Math.max(0,quiet225-dt);retry225=Math.max(0,retry225-dt);
+ if(stable225<1.2||musicBusy||musicIncoming||quiet225||retry225)return;
+ if(!musicCurrent||!playlist225(zone).includes(musicCurrent.index)){
+  retry225=4;playNextMusic(!!musicCurrent);
+ }
+}
 const tickAudioBefore24=tickAudio;tickAudio=function(dt){
- tickAudioBefore24(dt);if(!transition24)return;
+ tickAudioBefore24(dt);score225(dt);if(!transition24)return;
  const q=transition24;q.age+=dt;
  if(q.phase==='out'){
   const v=Math.min(1,q.age/.85);curtain24.style.opacity=String(v);
@@ -2245,7 +2269,7 @@ let merchants31=null,merchantReady31=false,merchantError31=false,merchantLine31=
 const merchantImage31=new Image();merchantImage31.onload=()=>{merchants31=createMerchants31({image:merchantImage31,createCanvas:()=>document.createElement('canvas')});merchantReady31=true;for(const c of document.querySelectorAll('canvas[data-npc18]'))c.dataset.frame18='';paintNpcPortraits18();};merchantImage31.onerror=()=>{merchantError31=true;console.warn('Merchant sprites could not load.');};merchantImage31.src='assets/merchants-v32.png';
 function isMerchant31(id){return ['nell','pip','mara'].includes(id);}
 function speakingMerchant31(id){if(dialogue15?.speaker!==id)return false;const line=dialogue15.lines[dialogue15.index]||'',key=id+':'+dialogue15.index+':'+line;if(merchantLine31.key!==key)merchantLine31={key,start:clock};return clock-merchantLine31.start<Math.min(3.6,.5+line.length/18);}
-function merchantOptions31(id,t=clock,{wave=false,talk=false,height=78}={}){const remaining=(dockScene26?.greetings[id]||0)-(dockScene26?.time||0);return {id,time:t,height,ambient:settings.ambient,wave,talk:talk&&speakingMerchant31(id),waveAge:Math.max(0,4.5-remaining)};}
+function merchantOptions31(id,t=clock,{wave=false,talk=false,height=78}={}){const remaining=(dockScene26?.greetings[id]||0)-(dockScene26?.time||0);return {id,time:t,height,surprised:id==='nell'&&dialogue15?.speaker==='nell'&&dialogue15.surprise224===dialogue15.index,ambient:settings.ambient,wave,talk:talk&&speakingMerchant31(id),waveAge:Math.max(0,4.5-remaining)};}
 const crewBefore31=drawCrew26;drawCrew26=function(g,id,x,waist,t,o={}){if(!merchantReady31||!isMerchant31(id))return crewBefore31(g,id,x,waist,t,o);return merchants31.draw(g,x,waist,merchantOptions31(id,t,o));};
 const portraitBefore31=paintPortrait18;paintPortrait18=function(g,a,world=false){if(!merchantReady31||!isMerchant31(a.npc18))return portraitBefore31(g,a,world);return merchants31.portrait(g,a.npc18,{...merchantOptions31(a.npc18,clock,{talk:dialogue15?.speaker===a.npc18}),world});};
 const dialogueBefore31=paintDialogue15;paintDialogue15=function(){merchantLine31={key:'',start:clock};dialogueBefore31();if(dialogue15&&isMerchant31(dialogue15.speaker)){speakingMerchant31(dialogue15.speaker);for(const c of document.querySelectorAll('canvas[data-npc18]'))c.dataset.frame18='';paintNpcPortraits18();}};
@@ -3587,7 +3611,7 @@ drawBeachTool=function(){if(!beachCursor||beachHeld)return;const {x,y}=beachCurs
 const propDrawBefore62=drawProp34;drawProp34=function(g,k,x,bottom,w,frame=propFrame34(k)){if(['mailbox','freezer'].includes(k)){const r=coastFrame62(k,frame),h=r?w*r[3]/r[2]:0;if(drawCoast62(g,k,x,bottom-h/2,w,h,frame))return true;}return propDrawBefore62(g,k,x,bottom,w,frame);};
 const islandDrawBefore62=islandObject11;islandObject11=function(g,k,x,y,w,h){if(k==='freezer'&&drawProp34(g,k,x,y,w))return;if(k==='crabpot'&&drawCoast62(g,'trap',x,y-h/2,w,h))return;return islandDrawBefore62(g,k,x,y,w,h);};
 // Separate shared props at the established front/back harbour origins.
-const decorBefore62=drawDecor37;drawDecor37=function(g,a){if(!coastArt62.ready15)return decorBefore62(g,a);const w=a.size,b=a.y,put=(k,x,bottom,width)=>{const r=coastFrame62(k),h=width*r[3]/r[2];drawCoast62(g,k,x,bottom-h/2,width,h);};
+const decorBefore62=drawDecor37;drawDecor37=function(g,a){if(a.k===2&&island99()==='home'&&seatReady226()&&furnitureReady)return drawFurniture55(g,'bench',{x:a.x,y:a.y,w:94,h:44});if(!coastArt62.ready15)return decorBefore62(g,a);const w=a.size,b=a.y,put=(k,x,bottom,width)=>{const r=coastFrame62(k),h=width*r[3]/r[2];drawCoast62(g,k,x,bottom-h/2,width,h);};
  if(a.k===0){put('crate',a.x-w*.24,b,w*.54);put('crate',a.x+w*.24,b,w*.54);put('crate',a.x,b-w*.46,w*.54);}
  else if(a.k===1){put('crate',a.x-w*.17,b-w*.49,w*.6);put('crate',a.x-w*.17,b,w*.6);put('crate',a.x+w*.29,b,w*.42);}
  else if(a.k===2)put('crate',a.x,b,w);
@@ -3721,7 +3745,10 @@ const inventoryBefore65=openInventory;openInventory=function(mode='bag',message=
 // Audible first playback and a click/touch-end retry for browsers that reject pointerdown.
 let musicPending65=null;
 const stopMusicBefore65=stopMusic;stopMusic=function(){musicPending65?.el.pause();musicPending65=null;return stopMusicBefore65();};
-playNextMusic=async function(crossfade=false){if(studioIntro162||!audioUnlocked||document.hidden||!audioPrefs.music||previewAudio||!activeTracks().length||musicBusy)return;const index=nextMusicIndex();if(index===undefined)return;const token=++musicToken;musicBusy=true;const el=new Audio(MUSIC[index].src);musicPending65={el,token};el.preload='auto';el.volume=crossfade&&musicCurrent?0:audioPrefs.musicVolume*.3;el.addEventListener('ended',()=>{if(musicCurrent?.el===el&&!musicIncoming)playNextMusic(true);});el.addEventListener('timeupdate',()=>{if(musicCurrent?.el===el&&Number.isFinite(el.duration)&&el.duration-el.currentTime<3&&!musicIncoming)playNextMusic(true);});try{await el.play();if(token!==musicToken||document.hidden||!audioPrefs.music){el.pause();return;}if(crossfade&&musicCurrent){musicIncoming={el,index};musicFade=0;}else{musicCurrent?.el.pause();musicCurrent={el,index};musicFade=.3;}}catch(e){el.pause();}finally{if(musicPending65?.token===token)musicPending65=null;if(token===musicToken)musicBusy=false;}};
+playNextMusic=async function(crossfade=false){if(quiet225>0||studioIntro162||!audioUnlocked||document.hidden||!audioPrefs.music||previewAudio||!activeTracks().length||musicBusy)return;const index=nextMusicIndex();if(index===undefined)return;const token=++musicToken;musicBusy=true;const el=new Audio(MUSIC[index].src);musicPending65={el,token};el.preload='auto';el.volume=crossfade&&musicCurrent?0:audioPrefs.musicVolume*.3;el.addEventListener('ended',()=>{
+ if(musicCurrent?.el!==el||musicIncoming)return;
+ musicCurrent=null;quiet225=zone225()==='menu'?0:10+Math.random()*12;
+});try{await el.play();if(token!==musicToken||document.hidden||!audioPrefs.music||!audioPrefs.tracks[index]){el.pause();return;}if(crossfade&&musicCurrent){musicIncoming={el,index};musicFade=0;}else{musicCurrent?.el.pause();musicCurrent={el,index};musicFade=.3;}}catch(e){el.pause();}finally{if(musicPending65?.token===token)musicPending65=null;if(token===musicToken)musicBusy=false;}};
 function activateAudio65(){unlockGameAudio();if(musicPending65&&musicPending65.token===musicToken&&audioPrefs.music&&!document.hidden&&!previewAudio)musicPending65.el.play().catch(()=>{});else if(musicCurrent?.el.paused&&audioPrefs.music&&!document.hidden&&!previewAudio)musicCurrent.el.play().catch(()=>{});}
 document.addEventListener('click',activateAudio65,{capture:true});document.addEventListener('touchend',activateAudio65,{capture:true,passive:true});document.addEventListener('pointerup',activateAudio65,{capture:true});
 
@@ -3893,8 +3920,8 @@ function openBin72(e){if(!canBin72(e))return false;const mode=inventoryMode,slot
 const inventoryBefore72=openInventory;openInventory=function(...args){const result=inventoryBefore72(...args);document.querySelectorAll('[data-entry]').forEach(b=>b.addEventListener('click',()=>{const e=inventorySelected,box=$('inventoryDetail');if(!e||!box||box.querySelector('#binItem72'))return;box.querySelector('#inventoryDiscard')?.remove();if(canBin72(e)){box.insertAdjacentHTML('beforeend','<button id="binItem72" class="bin-item72">Bin…</button>');$('binItem72').onclick=()=>openBin72(e);}else if(e.source==='parcel'||['key','doubloon'].includes(e.key))box.insertAdjacentHTML('beforeend','<small>Kept safe for an important delivery or trade.</small>');}));return result;};
 // Nat steps through the same cabin doorway; her lower body stays behind the near gunwale.
 const natLines72=[
- 'Still your favourite spot, then. You always made straight for that rail. It’s good to have you back.',
- 'Your grandparents’ shack weathered the storm. Some of the other landings took a proper battering, though.',
+ 'Best view on the boat, that rail. I’m Nat, by the way. Give me a shout if you need anything.',
+ 'That little shack by the trees weathered the storm. Some of the other landings took a proper battering, though.',
  'We’ll open the crossings as the landings are repaired. For now, get settled. The clearing up can wait until you’re ready.'
 ];
 function natWords72(){$('dialogueName').textContent='Nat';$('welcomeText').textContent=natLines72[intro.natLine72||0];if(merchants31)merchants31.portrait($('dialoguePortrait').getContext('2d'),'nell',{ambient:settings.ambient,time:clock,talk:true});}
@@ -4656,7 +4683,8 @@ openMailbox=function(){
 readOpeningNews45=function(){
  if(!profile||!routeOpen13())return false;const owner=routine,slot=KEY;opening45().newsRead=true;routeProject().letterRead=true;persist();
  const neighbours=pine46().jamieMet?'Jamie and Ben are hard at work providing timber to help reopen the other islands, and could use all the help they can get.':'Work is continuing to reopen the other islands. There will be neighbours to meet when you visit.';
- modal('Ferry news','<article class="opening-letter45"><small>ISLAND FERRY BULLETIN</small><h3>Pinewatch route reopens</h3><p>The landing at Pinewatch is safe again. '+neighbours+'</p><p>Nat calls on Monday, Wednesday, Friday and Sunday mornings. The dock phone can arrange another pickup before 9pm.</p><p>A couple of fish will make a lovely hello.</p></article><button id="backNatInbox53" class="action">Inbox</button>','NEWS FROM NAT');
+ const ps=routine.natMemory224==='tea'?'P.S. I’ll bring the biscuits. You get the handle.':routine.natMemory224==='visitor'?'P.S. I asked about that wee boat. Come and have a chat when you see me.':'';
+ modal('Ferry news','<article class="opening-letter45"><small>ISLAND FERRY BULLETIN</small><h3>Pinewatch route reopens</h3><p>The landing at Pinewatch is safe again. '+neighbours+'</p><p>Nat calls on Monday, Wednesday, Friday and Sunday mornings. The dock phone can arrange another pickup before 9pm.</p><p>A couple of fish will make a lovely hello.</p>'+(ps?'<p>'+ps+'</p>':'')+'</article><button id="backNatInbox53" class="action">Inbox</button>','NEWS FROM NAT');
  $('modal').classList.add('mail-reading','paper-letter');$('backNatInbox53').onclick=()=>{if(KEY===slot&&routine===owner)openMailbox();};return true;
 };
 // The shore thought is Hannah's, after Nat has returned to the cabin.
@@ -8395,6 +8423,8 @@ const friends143={
   story:['What Gran said','When the storm hit, I thought I ought to leave you to settle in. Then I remembered your gran talking about the time you got a stuck gate open and went back to fix the latch so it wouldn’t happen again.','went back to fix the latch','Gran told Stuart how you went back to fix a stuck gate. It made him want to lend a hand when you arrived.','I thought I could give you a hand with the same sort of thing. I’m glad we’ve had time for a few cups of tea since.']
  }},
  nell:{name:'Nat',gift:'bread',topics:{
+  visitor:['The little boat','I asked at the harbour. Nobody got his name, but the baker knew the boat. He used to bring your gran a loaf every Friday.','a loaf','The stranger used to bring Gran bread on Fridays.'],
+  tea:['The blue cup','Your grandad offered us another cup once. We said no. If we shared, we could take twice as long over tea and stay out later.','twice as long','We used to share a cup to make summer evenings last longer.'],
   lunch:['Lunch at sea','A heel of bread fits in my coat pocket. On the long crossing I eat it just as the Old Rayne headland comes into view.','heel of bread','Likes bread for long crossings.'],
   weather:['Reading the water','I used to watch the clouds first. Now I look for the dark line on the water. Gives you a fair bit of warning before a squall.','dark line on the water','Watches the water for the first signs of a squall.'],
   story:['A light on shore','My first solo crossing came in thick with rain. Your grandparents walked to the end of the pier with the kitchen lamp between them. I could just make it out.','kitchen lamp','Your grandparents guided Nat in with their kitchen lamp on her first solo crossing.','I still stand on the pier till the last person’s off. It matters knowing somebody’s there.']
@@ -8462,6 +8492,13 @@ function friendStars140(id){
 const beforeFriendsLoad143=loadRoutine;
 loadRoutine=function(data){
  beforeFriendsLoad143(data);
+ routine.replies225={};
+ for(const from of Object.keys(replies225)){
+  const r=data?.replies225?.[from];
+  if(r&&[0,1].includes(r.pick)&&Number.isSafeInteger(r.day)&&r.day>=0&&r.day<=calendar().day)
+   routine.replies225[from]={day:r.day,pick:r.pick,read:r.read===true};
+ }
+ routine.natMemory224=['visitor','tea'].includes(data?.natMemory224)?data.natMemory224:null;
  routine.friendship143={};
  for(const [id,friend] of Object.entries(friends143)){
   if(!knownFriend140(id))continue;
@@ -8477,6 +8514,13 @@ function writeFriendPage140(){
  const cards=Object.entries(friends143).filter(([id])=>knownFriend140(id)).map(([id,friend])=>{
   const stars=friendStars140(id),state=friendState143(id);
   const memories=friendHistory140(id).filter(([,earned])=>earned).map(([label])=>'<li>'+htmlText(label)+'</li>');
+  if(id==='nell'&&routine.natMemory224)memories.push('<li>'+ (routine.natMemory224==='tea'?'Invited Nat back for tea.':'Nat offered to ask about the visitor.')+'</li>');
+  const own=routine.replies225?.[id];
+  if(own)memories.push('<li>'+htmlText('I said: '+replies225[id][3][own.pick][0])+'</li>');
+  for(const [from,[,to,title,options]] of Object.entries(replies225)){
+   const r=routine.replies225?.[from];
+   if(to===id&&r?.read)memories.push('<li>'+htmlText(title+': '+options[r.pick][2])+'</li>');
+  }
   if(state.gifted)memories.push('<li>Gave a favourite gift</li>');
   const notes=state.heard.map(key=>'<li>'+htmlText(friend.topics[key][3])+'</li>');
   return '<section class="memory-card78 friendship143"><h3>'+htmlText(friend.name)+'</h3>'+
@@ -8508,19 +8552,76 @@ function bindNeighbour143(id,here,action){
  };
 }
 
+// The second half of each conversation belongs to the person who heard about it.
+const replies225={
+ jamie:['trees','ben','The crooked pine',[
+  ['Could you make a swing for it?','There’s a good strong one beside the yard. I’ll ask Ben.','Jamie asked for a swing seat. He’s been out testing it for half an hour.'],
+  ['I’d draw it just as it is.','Dad used to do that on the backs of his orders.','Jamie dug out Dad’s drawings after you spoke. We found the same tree in six different winters.']]],
+ ben:['repairs','jamie','Under the bench',[
+  ['You should add your initials.','Just a little B, maybe.','Ben put a B underneath our bench. Then he handed me the pencil.'],
+  ['Any old marks on your bench?','I’ve never actually looked. Give me a minute.','Ben had me crawling under the bench. Found the height marks Dad made when we were wee.']]],
+ mini:['maps','mona','Mini’s map',[
+  ['Draw a path home for your gran.','She’ll say she knows the way. I’ll put it in anyway.','Mini drew me a route home. From my own doorstep. I’ve pinned it up beside the kettle.'],
+  ['Where’s the best picnic spot?','Wherever Gran’s packed lunch runs out.','I marked a picnic spot on Mini’s map. She says my kitchen doesn’t count. We’re still discussing it.']]],
+ mona:['doorstep','mini','The doorstep',[
+  ['Does Mini ever sit still?','Once. I’ve got a photograph somewhere.','Gran says you asked if I ever sit still. That photo is misleading. I was tying my shoe.'],
+  ['Room for a second chair?','If someone would move her muddy boots.','Gran wants another chair. I’ve moved my boots. Apparently the windowsill wasn’t what she had in mind.']]],
+ stuart:['hood','stuart','About that coat',[
+  ['It was quite an entrance.','You think so? I’d been practising.','I tried the entrance again. A gull landed on my hood. I think I’ll retire it.'],
+  ['Thanks for looking out for me.','Oh, thanks {name}!','I was going to leave your tea on the step. Then I thought I’d rather sit and have one with you.']]]
+};
+function later225(id){
+ return Object.entries(replies225).filter(([from,[,to]])=>{
+  const r=routine.replies225?.[from];
+  return to===id&&r&&!r.read&&calendar().day>r.day;
+ });
+}
 function showFriendTalk143(id,here,back){
  if(!knownFriend140(id)||!here())return false;
  const friend=friends143[id],state=friendState143(id),pack=inventoryStock('pack');
- const available=Object.entries(friend.topics).filter(([key])=>key!=='story'||friendStars140(id)>=3);
+ const available=Object.entries(friend.topics).filter(([key])=>id!=='nell'||!['visitor','tea'].includes(key)||key===routine.natMemory224).filter(([key])=>key!=='story'||friendStars140(id)>=3);
  const canGift=state.heard.includes(favouriteTopics143[id])&&!state.gifted&&pack[friend.gift]>0;
  modal('A chat with '+friend.name,
+  (seatOffer226(id)?coveButton129('seat226',id==='nell'?'How’s the new bench?':'A seat by the ferry'):'')+
+  later225(id).map(([from,[,,title]])=>coveButton129('later225-'+from,title)).join('')+
+  (id==='nell'&&!routine.natMemory224?coveButton129('wellies224','Those yellow wellies…'):'')+
   available.map(([key,[title]])=>coveButton129('friendTopic143-'+key,title)).join('')+
   (canGift?coveButton129('giveFriend143','Give '+foodTypes[friend.gift].name.toLowerCase()):''),'NEIGHBOURS');
+ if(seatOffer226(id))bindNeighbour143('seat226',here,()=>seatChat226(id,here,back));
+ for(const [from,[,,title,options]] of later225(id)){
+  bindNeighbour143('later225-'+from,here,()=>{
+   const r=routine.replies225[from];if(r.read)return false;
+   r.read=true;persist();
+   modal(title,'<p class="topic-speaker143">'+htmlText(friend.name)+'</p><p>'+htmlText(options[r.pick][2])+'</p>'+coveButton129('returnTopic143','Back to topics'),'NEIGHBOURS');
+   bindNeighbour143('returnTopic143',here,()=>showFriendTalk143(id,here,back));
+   return true;
+  });
+ }
+ if(id==='nell'&&!routine.natMemory224)bindNeighbour143('wellies224',here,()=>{
+  const owner=routine,slot=KEY;
+  const reply=key=>()=>{
+   if(owner!==routine||slot!==KEY||routine.natMemory224||!here())return false;
+   routine.natMemory224=key;persist();
+   startDialogue15('nell',[key==='tea'?'I’ll bring biscuits. Do you still have that blue enamel cup?':'I’ll ask around. The harbour baker knows every boat that comes through.']);
+  };
+  startDialogue15('self',['Nat, did you ever have a pair of yellow wellies?'],null,[
+   {label:'Tea together sometime?',action:reply('tea')},
+   ...(!routine.visitor83?.seen?[{label:'Could you ask about the man who stocked my fridge?',action:reply('visitor')}]:[]),
+   {label:'I’d better get going.',action:()=>{}}
+  ]);
+  dialogue15.surprise224=3;
+  exchange170([['self','Nat, did you ever have a pair of yellow wellies?'],['nell','Yes. I found a crab in one once.'],['self','A hermit crab. You left your boot in its pool.'],['nell','That was YOU, '+profile.name+'?!'],['self','I wondered when you’d twig.'],['nell','All this time I’ve been telling you stories about yourself!']]);
+  return true;
+ });
  for(const [key,[title,line,phrase,,ending]] of available){
   bindNeighbour143('friendTopic143-'+key,here,()=>{
    const finishTopic=()=>{
     if(!state.heard.includes(key)){state.heard.push(key);persist();}
    };
+   if(id==='nell'&&['visitor','tea'].includes(key)){
+    finishTopic();startDialogue15('nell',[line]);
+    exchange170([['nell',line],['self',key==='tea'?'And Gran would top it up every time we got near the bottom.':'Friday was toast for supper. I never knew where the bread came from.'],['nell',key==='tea'?'I think she was in on it.':'Funny what you remember, isn’t it?']]);return true;
+   }
    const returnToTopics=()=>showFriendTalk143(id,here,back);
    const showPage=(text,next)=>{
     modal(title,'<p class="topic-speaker143">'+htmlText(friend.name)+'</p><p>'+text+'</p>'+
@@ -8529,6 +8630,19 @@ function showFriendTalk143(id,here,back){
     if(next)bindNeighbour143('nextTopic143',here,next);
     bindNeighbour143('returnTopic143',here,returnToTopics);
    };
+   if(replies225[id]?.[0]===key&&!routine.replies225?.[id]){
+    const options=replies225[id][3];
+    finishTopic();
+    modal(title,'<p class="topic-speaker143">'+htmlText(friend.name)+'</p><p>'+highlightFriend143(line,phrase)+'</p>'+
+     options.map(([label],i)=>coveButton129('reply225-'+i,label)).join('')+coveButton129('returnTopic143','Back to topics'),'NEIGHBOURS');
+    bindNeighbour143('returnTopic143',here,returnToTopics);
+    options.forEach(([,answer],pick)=>bindNeighbour143('reply225-'+pick,here,()=>{
+     routine.replies225||={};if(routine.replies225[id])return false;
+     routine.replies225[id]={day:calendar().day,pick,read:false};persist();
+     showPage(htmlText(answer.replace('{name}',()=>profile.name)));return true;
+    }));
+    return true;
+   }
    showPage(highlightFriend143(line,phrase),ending&&(()=>{
     showPage(htmlText(ending));
     finishTopic();
@@ -9214,6 +9328,7 @@ function openStudio162(){
  if(musicCurrent||musicPending65)stopMusic();
  if(ambienceGain)ambienceGain.gain.value=0;
  studioIntro162={age:0,last:null,reduced:!!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches};
+ studioAudio226();
  const panel=$('studio162');
  panel.classList.remove('hidden');
  panel.style.opacity=1;
@@ -9364,6 +9479,7 @@ const beforeEndingLoad163=loadRoutine;
 loadRoutine=function(data){
  beforeEndingLoad163(data);
  if(homecomingMemory162()&&data?.homecomingEnded163===true)routine.homecomingEnded163=true;
+ if(homecomingEnded163()&&data?.natPhoto223===true)routine.natPhoto223=true;
  const h=habitat161();
  if(h.complete){
   const day=calendar().day,planted=data?.habitat161?.settleFrom163;
@@ -9711,9 +9827,10 @@ show=function(id){
 const beforeNatAfter164=talkNpc;
 talkNpc=function(id,after=null){
  const wasDock=screen==='dock',opened=beforeNatAfter164(id,after);
- if(id==='nell'&&wasDock&&opened!==false&&dialogue15?.speaker==='nell'&&homecomingEnded163()){
-  dialogue15.lines.push('I took the long way past the clubhouse yesterday. Saw the photo through the window. Euan did catch me smiling, after all.');
-  paintDialogue15();
+ if(id==='nell'&&wasDock&&opened!==false&&dialogue15?.speaker==='nell'&&homecomingEnded163()&&!routine.natPhoto223){
+  dialogue15.voices170?.unshift('nell');
+  dialogue15.lines.unshift('I took the long way past the clubhouse yesterday. Saw the photo through the window. Euan did catch me smiling, after all.');
+  paintDialogue15();routine.natPhoto223=true;persist();
  }
  return opened;
 };
@@ -9950,8 +10067,28 @@ const load170=loadRoutine;loadRoutine=function(d){drag170=null;load170(d);routin
 const dialoguePaint170=paintDialogue15;paintDialogue15=function(...args){if(dialogue15?.voices170)dialogue15.speaker=dialogue15.voices170[dialogue15.index];return dialoguePaint170(...args);};
 function exchange170(lines){const d=dialogue15;if(!d)return;d.lines=lines.map(r=>r[1]);d.voices170=lines.map(r=>r[0]);d.index=0;paintDialogue15();}
 const arrive170=finishArrival;finishArrival=function(){if(!intro)return false;const out=arrive170();if(dialogue15?.speaker==='nell'){
- dialogue15.choices=[{label:'Did he leave a name?',action:()=>startDialogue15('nell',['No. Said he knew your grandparents. I turned to tie up and he was halfway up the steps.'])},{label:'I’ll go put the kettle on.',action:()=>startDialogue15('nell',['Enjoy the quiet. I’ll leave any news about Pinewatch in the mailbox.'])}];
- meeting178([['nell','Mind the step! I’m Nat. I’d shake your hand, but that would mean letting go of your suitcase.'],['self','I’m '+profile.name+'. I’ll take that. Funny, I remember this dock being enormous.'],['nell','You were probably a bit smaller. What did you get up to here?'],['self','Rock pools, mostly. And fishing off the pier until someone called me in for tea.'],['nell','Well, the pier’s still here. Pinewatch is the first route back. I’ll pop a note in your mailbox when it opens.'],['self','I could take a couple of fish over for the neighbours.'],['nell','You’ve time. Oh, and someone brought a few things for the fridge. Came in his own wee boat.'],['self','That was kind. I hadn’t even thought about supper.']]);}return out;};$('skipWelcome').onclick=finishArrival;
+ const owner=routine,slot=KEY;
+ const remember=(key,reply,answer)=>()=>{
+  if(owner!==routine||slot!==KEY||routine.natMemory224)return false;
+  routine.natMemory224=key;persist();
+  startDialogue15('self',[reply]);
+  exchange170([['self',reply],['nell',answer],['self','I’m glad it was you on the ferry, Nat.'],['nell','Me too. I’ll pop a note in your mailbox when Pinewatch opens.']]);
+ };
+ dialogue15.choices=[
+  {label:'Did he leave a name?',action:remember('visitor','Did he leave a name?','No. Said he knew your grandparents. I’ll ask around on my rounds.')},
+  {label:'Tea together sometime?',action:remember('tea','You could come up for tea sometime. I’ll even find us two cups.','We used to share that blue enamel one. You always got the bit with the handle.')}
+ ];
+ dialogue15.surprise224=2;
+ meeting178([['nell','Mind the step! We used to sit right there as kids. Until somebody put a crab in my shoe.'],
+ ['self','It was a hermit crab. And you’d left your shoe in its pool.'],
+ ['nell',profile.name+'?!'],
+ ['self','Nat? Hang on. You had those yellow wellies!'],
+ ['nell','And now I check my boots every morning. You’ve a lot to answer for.'],
+ ['self','I’ve missed this place. The rock pools, combing the beach, checking the pots…'],
+ ['nell','Fishing till your gran called you in. You could take a couple of fish over to the neighbours when Pinewatch opens.'],
+ ['self','That’s a nice idea. I’d better see what’s left in the kitchen first.'],
+ ['nell','Oh! A fellow came over in a wee boat with some groceries for your fridge.'],
+ ['self','That was kind of him.']]);}return out;};$('skipWelcome').onclick=finishArrival;
 const jamie170=meetJamie46;meetJamie46=function(){const first=!pine46().jamieMet,out=jamie170();if(first&&out)meeting178([['jamie','Hello! Could you put a foot on that board? It’s trying to go to sea. I’m Jamie, by the way.'],['self','Got it! I’m '+profile.name+'. What are all these boards for?'],['jamie','A roof, then someone’s front steps. We keep prices low so folk can afford the repairs.'],['self','Do you remember every order?'],['jamie','I remember the first two. My brother Ben remembers the rest. He’s in the orange-roofed workshop.'],['self','I’ll say hello. I’d quite like to see what you’re making.']]);return out;};
 const ben170=meetBen46;meetBen46=function(){const first=!pine46().benMet,out=ben170();if(out&&dialogue15?.speaker==='ben')(first?meeting178:exchange170)(first?[['ben','Hello! I’m Ben. Would you hold that end of the tape a second?'],['self','Here? I’m '+profile.name+', by the way. Jamie sent me.'],['ben',pine46().giftGiven?'Perfect. And thanks for the fish. We were down to toast.':'Perfect. That’s the first straight measurement I’ve had today.'],['self','Is that for one of the roofs?'],['ben','A doorstep. Come by the yard sometime and I’ll show you how we cut it to fit.']]:[['ben','Hello again. There’s always something on the bench.'],['self','I’ll leave you a bit of elbow room.']]);return out;};
 
@@ -11035,7 +11172,10 @@ const tales187=[
  ['A little extra','mara','pip',['I didn’t order a second loaf.','That’s for the next person who asks you to put something on their tab.','Do I tell them it’s from you?','Absolutely not. I have a reputation for being difficult.'],'Your secret’s safe with me.','Good. I’ve hidden the butter in there too.'],
  ['The offcuts','jamie','ben',['That crate of offcuts still going to Reedhaven?','Aye. Euan’s making a little hide.','Has he measured it?','He says it’s exactly one Euan wide.'],'Best leave room for his camera.','I’ll put another plank in.'],
  ['Ten minutes each','mini','mona',['Gran, I thought you didn’t like going for walks.','I don’t.','Then why were you up at the spring?','You’d been gone ten minutes.','I was only looking at butterflies.'],'Did you find any?','Two. Gran spotted the second one.'],
- ['The passenger','pip','mara',['Bruce, there’s a robin on that crate.','Aye. Came aboard at Pinewatch.','Have you charged him for the crossing?','He’s paid in song.'],'Does that work for the rest of us?','I’ve heard Bruce sing. I’d rather have the coins.']
+ ['The passenger','pip','mara',['Bruce, there’s a robin on that crate.','Aye. Came aboard at Pinewatch.','Have you charged him for the crossing?','He’s paid in song.'],'Does that work for the rest of us?','I’ve heard Bruce sing. I’d rather have the coins.'],
+ ['The tallest passenger','jamie','ben',['Nat sent the measurements.','For another bench?','No, for the gull.','I am not making him a cushion.'],'He might settle for a towel.','Don’t encourage him.'],
+ ['The long way home','mini','mona',['Gran, there’s a path right round the spring now.','I know.','You went all the way round?','No. I sat at the start and watched you come round twice.'],'You could meet halfway.','She’d still get there first.'],
+ ['A seat on the crossing','pip','mara',['Your passenger was on the little bench this morning.','The robin?','He was sitting beside a gull.','Good. He’s making friends.'],'Does he still travel free?','Only if he helps with the crumbs.'],
 ];
 const heard187=()=>routine.heard187||=[];
 const loadBefore187=loadRoutine;
@@ -11066,7 +11206,9 @@ function pair187(){
  if(actors.some(p=>p.x-offset<15||p.x-offset>W-15)||Math.hypot(a.x-b.x,a.y-b.y)>(group===2?365:screen==='game'?148:190))return null;
  const day=calendar().day,heard=heard187();
  if(heard.some(r=>r.id%3===group&&r.day===day))return null;
- const id=[group,group+3,group+6].find(i=>!heard.some(r=>r.id===i));
+ const extra=group+9;
+ const readyExtra=group===1?springChapter127().restored&&!!routine.replies225?.mini?.read:routine.seat226?.thanks&&(group===0||heard.some(r=>r.id===8));
+ const id=readyExtra&&!heard.some(r=>r.id===extra)?extra:[group,group+3,group+6].find(i=>!heard.some(r=>r.id===i));
  if(id===undefined||id===6&&!reedChapter125().repaired||id===7&&!springChapter127().restored||id===8&&!project47().complete)return null;
  if(heard.some(r=>r.id===id)||id===3&&!project47().complete||id===4&&!springChapter127().supper||id===5&&!opening45().pineOpen)return null;
  elevation=screen==='game'?58:group===2?123:132;
@@ -11111,7 +11253,7 @@ function listen187(p){
  };
  hide187();
  startDialogue15(a,[lines[0]],null,[
-  {label:reply,action:()=>{startDialogue15('self',[reply],()=>finish(true));exchange170([['self',reply],[[1,4,5].includes(p.id)?b:a,answer]]);}},
+  {label:reply,action:()=>{startDialogue15('self',[reply],()=>finish(true));exchange170([['self',reply],[[1,4,5,11].includes(p.id)?b:a,answer]]);}},
   {label:'Smile and carry on',action:()=>finish(false)}
  ]);
  exchange170(lines.map((text,i)=>[i%2?b:a,text]));
@@ -11128,7 +11270,7 @@ function memories187(){
  const entries=heard187();
  modal('Overheard',entries.map(r=>{
   const [title,a,b,lines,reply,answer]=tales187[r.id],talk=lines.map((line,i)=>[NPCS[i%2?b:a].name,line]);
-  if(r.joined)talk.push([profile.name,reply],[NPCS[[1,4,5].includes(r.id)?b:a].name,answer]);
+  if(r.joined)talk.push([profile.name,reply],[NPCS[[1,4,5,11].includes(r.id)?b:a].name,answer]);
   return '<details class="field180"><summary>'+htmlText(title)+'</summary>'+talk.map(([name,line])=>'<p><b>'+htmlText(name)+'</b> '+htmlText(line)+'</p>').join('')+'</details>';
  }).join('')+'<button class="action" id="journalBack187">Back to journal</button>','ISLAND VOICES');
  $('journalBack187').onclick=openFieldJournal13;
@@ -11670,12 +11812,115 @@ function frame(ts){
 }
 function advanceFrame172(ts){const dt=document.hidden||checklistOpen||keyScene101||sofaReading109?0:Math.min((ts-last)/1000,.1)||0;last=ts;clock+=dt;if(canSurvey130()||clubhouseFree134()||stuartHomeFree135())updateLocal15(dt);if(!studioIntro162)tickAudio(dt);tickInterface(dt);if(intro&&screen==='game')updateArrival(dt);else if(!sofaReading109){if(!tickLife(dt))update(dt);updateBoatMotions(dt);tickV7(dt);}if(ready&&ts-lastPaint>=1000/30){if(closing163)paintClosing163(ts);if(homecomingEnded163()&&!$('modal').classList.contains('hidden'))paintGatheringPhoto163();if(inClubhouse134())paintClubhouse134(clock);if(activeStuartHome135())paintStuartHome135(clock);
  if(onStuartIsland130())paintStuartIsland130(clock);if(screen==='creator')renderPortrait();if(screen==='menu'){drawTitle15(clock);paintStudio162(ts);}if(screen==='dock'||screen==='woods')drawLocal15(clock);if(screen==='game'){draw(clock);drawWelcomeSmile();}if(screen==='fishing')drawFishing(clock);if(screen==='house')drawHouse(clock);if(screen==='pools')drawPools(clock);if(screen==='beach')drawBeach(clock);if(screen==='forage')drawForage13(clock);if(screen==='photo19')drawPhoto19(clock);if(screen==='workshop20')drawWorkshop20(clock);if(screen==='pots25')drawPots25(clock);if(screen==='cottage27')drawCottage27(clock);if(screen==='minerals27')drawMinerals27(clock);outside184(clock);lastPaint=ts;}requestAnimationFrame(frame);}
+// Only hold a screen lock while the game is visible. Never prevent manual locking.
+let awake226=true,lock226=null,waiting226=false,retryAt226=0;
+try{awake226=localStorage.getItem('archipelago-awake')!=='off';}catch{}
+function wants226(){return awake226&&!document.hidden&&screen!=='menu'&&!!navigator.wakeLock?.request;}
+async function syncWake226(){
+ if(!wants226()){
+  const previous=lock226;lock226=null;
+  try{await previous?.release();}catch{}
+  return;
+ }
+ if(waiting226||lock226||Date.now()<retryAt226)return;
+ waiting226=true;
+ try{
+  const token=await navigator.wakeLock.request('screen');
+  if(!wants226()){await token.release();return;}
+  lock226=token;
+  token.addEventListener('release',()=>{if(lock226===token){lock226=null;retryAt226=Date.now()+5000;}});
+ }catch{retryAt226=Date.now()+15000;}finally{waiting226=false;}
+}
+const beforeShow226=show;
+show=function(...args){const result=beforeShow226(...args);syncWake226();return result;};
+document.addEventListener('visibilitychange',()=>{retryAt226=0;syncWake226();});
+document.addEventListener('pointerdown',()=>{if(!lock226)syncWake226();},{passive:true});
+const beforeOptions226=settingsPanel;
+settingsPanel=function(){
+ beforeOptions226();
+ if(!navigator.wakeLock?.request)return;
+ $('modalBody').insertAdjacentHTML('afterbegin','<label class="setting">Keep screen awake<input type="checkbox" id="awake226" '+(awake226?'checked':'')+'></label>');
+ $('awake226').onchange=e=>{
+  awake226=e.target.checked;retryAt226=0;
+  try{localStorage.setItem('archipelago-awake',awake226?'on':'off');}catch{}
+  syncWake226();
+ };
+};
+function studioAudio226(){
+ if(document.hidden||!studioIntro162||!audioPrefs.ambience||!audioPrefs.ambienceVolume)return;
+ const C=window.AudioContext||window.webkitAudioContext;
+ if(!C)return;
+ try{
+  const ac=biteAudio||=new C();
+  const started=()=>{if(biteAudio===ac&&ac.state==='running'&&!document.hidden){
+   audioUnlocked=true;if(!studioIntro162)unlockGameAudio();
+  }};
+  if(ac.state==='running')started();else Promise.resolve(ac.resume()).then(started).catch(()=>{});
+ }catch{}
+}
+// A voluntary job after the timber yard reopens. A board is spent only at the yard.
+const beforeLoad226=loadRoutine;
+loadRoutine=function(data){
+ beforeLoad226(data);
+ const b=data?.seat226;
+ if(!project47().complete||!b?.accepted)return;
+ const day=Number.isSafeInteger(b.day)&&b.day>=0&&b.day<=calendar().day?b.day:null;
+ routine.seat226={accepted:true,day,thanks:day!==null&&b.thanks===true};
+};
+function seatReady226(){
+ const b=routine.seat226;
+ return !!b&&b.day!==null&&calendar().day>b.day;
+}
+function seatOffer226(id){
+ if(!project47().complete)return false;
+ const b=routine.seat226;
+ if(id==='nell')return screen==='dock'&&island99()==='home'&&seatReady226()&&!b.thanks;
+ return (id==='jamie'||id==='ben')&&island99()==='pinewatch'&&(!b||b.day===null);
+}
+function seatChat226(id,here,back){
+ const valid=()=>here()&&seatOffer226(id);
+ if(!valid())return;
+ const again=()=>showFriendTalk143(id,here,back);
+ if(id==='nell'){
+  routine.seat226.thanks=true;persist();
+  startDialogue15('nell',['The new bench has a regular already.']);
+  exchange170([['nell','The new bench has a regular already.'],['self','One of the children?'],['nell','A gull. He moves along when someone wants to sit.'],['self','More manners than the ones we grew up with.']]);
+  return;
+ }
+ const accepted=!!routine.seat226;
+ const label=!accepted?'I’ll find a spare board.':'Give one board';
+ const words=!accepted?'Little legs get tired waiting for the ferry. We’ve got two short ends for the legs of a bench. Could you spare a board for the seat?':
+ 'One sound board will do. We’ll round the corners and send it over to '+islandLabel()+' in the morning.';
+ const can=!accepted||timber43().boards>=1;
+ modal('A seat by the ferry','<p>'+htmlText(words)+'</p>'+(can?coveButton129('seatCommit226',label):'<p>Saw a spare board in the work yard.</p>')+coveButton129('seatBack226','Back to topics'),'PINEWATCH');
+ bindNeighbour143('seatBack226',valid,again);
+ if(can)bindNeighbour143('seatCommit226',valid,()=>{
+  if(accepted!==!!routine.seat226)return false;
+  if(!accepted){routine.seat226={accepted:true,day:null,thanks:false};}
+  else{
+   if(timber43().boards<1)return false;
+   timber43().boards--;routine.seat226.day=calendar().day;
+  }
+  persist();updateChecklist(true);
+  startDialogue15(id,[accepted?'That’s just right. Look out for it at your dock tomorrow.':'Thanks. Either of us can take it when you’re ready.']);
+  return true;
+ });
+}
+
+const tasks226=sideQuests97;
+sideQuests97=function(){
+ const rows=tasks226(),b=routine.seat226;
+ if(b&&!b.thanks)rows.push({id:'seat226',title:'A seat by the ferry',where:b.day===null?'Pinewatch':islandLabel(),
+ next:b.day===null?(timber43().boards?'Give a board to Jamie or Ben in Stay for a chat.':'Saw one spare board in the work yard.'):seatReady226()?'Stay for a chat with Nat at your home dock.':'The bench arrives tomorrow.',counts:'',hint:''});
+ return rows;
+};
+
 art.onload=()=>{scratch.width=W;scratch.height=H;const g=scratch.getContext('2d',{willReadFrequently:true});g.imageSmoothingEnabled=false;g.drawImage(art,0,0,W,H);pixels=g.getImageData(0,0,W,H).data;buildGrid();makeFoam();buildSeaLayers();buildCoastalDetail();try{const data=localStorage.getItem(KEY);if(data)load(JSON.parse(data));}catch(e){console.warn('Saved game unavailable:',e.message);}if(settings.ambient)prepareWaterFrames(scratch,seaMask,0);ready=true;$('loading').classList.add('hidden');show('menu');openStudio162();renderLabels();requestAnimationFrame(frame);};
 art.onerror=()=>{$('loadDetail').textContent='The island image could not load. Check assets/island.png was uploaded.';};art.src='assets/island-v34.png';
 document.addEventListener('visibilitychange',()=>{if(document.hidden){reeling=false;persist();}});window.addEventListener('pagehide',persist);window.addEventListener('blur',()=>{reeling=false;});
-if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js?v=0.222.0').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js?v=0.226.0').catch(()=>{});
 // The displayed build is set by the executing code, never by a potentially newer HTML shell.
-const BUILD_VERSION='0.222.0';
+const BUILD_VERSION='0.226.0';
 window.archipelagoBuild=BUILD_VERSION;
 $('buildVersion').textContent='Island prototype · v'+BUILD_VERSION;
 $('checkUpdates').onclick=async()=>{const b=$('checkUpdates');b.disabled=true;b.textContent='Checking…';try{const r=await fetch('./version.json?check='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('Update check unavailable');const v=await r.json();if(!/^\d+\.\d+\.\d+$/.test(v.version))throw Error('Invalid version');const registration=await navigator.serviceWorker?.getRegistration?.();if(registration)await registration.update();if(v.version!==BUILD_VERSION){const u=new URL('./',location.href);u.searchParams.set('update',v.version);u.searchParams.set('refresh',Date.now());location.replace(u.href);return;}b.textContent='You’re up to date';$('buildVersion').textContent='Island prototype · v'+BUILD_VERSION+' · up to date';}catch(e){b.textContent='Could not check · try again';}finally{b.disabled=false;}};

@@ -1,7 +1,7 @@
 (()=>{
  buildGrid();ready=true;load(fixture);close();applyIsland13('home');show('house');intro=null;
  assert.ok(!journalRows116().some(r=>r[0]==='family193'));
- for(const k of supplyKeys)economy.stock[k]=0;
+ const originalStock={...economy.stock};for(const k of supplyKeys)economy.stock[k]=0;
  routine.fridge={egg:2};economy.stock.bread=2;kitchenState38().pantry.carrot=2;
  function cook(key){
   assert.ok(openCooking38());cooking38.experiment118=true;
@@ -21,6 +21,6 @@
  persist();load(JSON.parse(localStorage.getItem(KEY)));assert.equal(routine.family193.length,3);
  const read=()=>{journalRows116().find(r=>r[0]==='family193')[3]();return $('modalBody').innerHTML;};
  routine.shrineSeen=false;assert.ok(!read().includes('spoon tap twice'));routine.shrineSeen=true;assert.ok(read().includes('spoon tap twice'));
- for(const [title] of Object.values(family193))assert.ok(read().includes(title));
+ for(const [id,[title]] of Object.entries(family193))assert.equal(read().includes(title),routine.family193.includes(id));
  console.log('Meals, failed recipe, fishing recap, skip, sunset, reload and shrine reveal passed');
 })();

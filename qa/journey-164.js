@@ -176,6 +176,9 @@
  talkNpc('nell');
  assert.ok(dialogue15?.lines.some(line=>line.includes('Euan did catch me smiling')));
  dismiss();
+ assert.ok(routine.natPhoto223);
+ load(JSON.parse(localStorage.getItem(KEY)));close();show('game');openDock15();dismiss();motions.ferry={phase:'docked',progress:1};
+ assert.ok(routine.natPhoto223);talkNpc('nell');assert.ok(dialogue15&&!dialogue15.lines.some(line=>line.includes('Euan did catch me smiling')));dismiss();
  assert.equal(devVisit49,false);
  console.log('Passed fresh-save gates, free first crossing, settled fare on reload, partial soundings, single-use boards, trial, both dock returns, clubhouse entrance, credits and Nat’s post-story dialogue.');
 })()
