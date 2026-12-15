@@ -2,6 +2,10 @@
  buildGrid();ready=true;load(fixture);close();show('game');intro=null;
  window.Audio=class{constructor(src){this.src=src}addEventListener(k,f){this[k]=f}async play(){this.paused=false}pause(){this.paused=true}};
  audioUnlocked=true;studioIntro162=null;audioPrefs.music=true;economy.time=0;
+ intro={stage:'sea68'};lastTitleTrack24=0;assert.equal(nextMusicIndex(),2);
+ intro=null;dialogue15={landing228:true};assert.equal(nextMusicIndex(),2);
+ audioPrefs.tracks[2]=false;assert.equal(nextMusicIndex(),1);
+ audioPrefs.tracks[2]=true;dialogue15=null;
  for(const [id,i] of [['pinewatch',5],['emberstone',7],['reedhaven',12],['home',3]]){
   routine.activeIsland=id;assert.ok(playlist225().includes(i));
  }

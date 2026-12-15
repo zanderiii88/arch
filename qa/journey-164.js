@@ -96,7 +96,7 @@
   if(visit>1){economy.time+=DAY;assert.equal(markerLabel18('shrine'),'Sit with Stuart');assert.ok(openRuneShrine76());click('stuartVisit128');}
   assert.ok(visitorScene80);
   if(visit===2){
-   assert.match(stuartPassages128().map(x=>x.text).join(' '),/Thank you, Stuart.*most folk.*Really nice/);
+   assert.match(stuartPassages128().map(x=>x.text).join(' '),/Thank you, Stuart.*most folk.*Oh, thanks,/);
    click('visitorNext80');click('visitorSkip80');assert.ok(!stuartFriend128().tea215);assert.ok(startVisitor80(2));
   }
   if(visit===2){

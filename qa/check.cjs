@@ -61,8 +61,8 @@ const sandbox={
 sandbox.window=sandbox;
 const context=vm.createContext(sandbox);
 for(const [,src] of page.matchAll(/<script src="([^"]+)"/g)){
- let code=fs.readFileSync(path.join(root,src),'utf8');
- if(/^game-v/.test(src))code=code.replace(/\}\)\(\);\s*$/,()=>'window.runCheck=(source)=>eval(source);\n})();');
+ let code=fs.readFileSync(path.join(root,src.split('?')[0]),'utf8');
+ if(src.split('?')[0]==='game.js'||/^game-v/.test(src))code=code.replace(/\}\)\(\);\s*$/,()=>'window.runCheck=(source)=>eval(source);\n})();');
  vm.runInContext(code,context,{filename:src});
 }
 sandbox.fixture=JSON.parse(fs.readFileSync(process.argv[4]||path.join(root,'qa','legacy-140.json'),'utf8'));

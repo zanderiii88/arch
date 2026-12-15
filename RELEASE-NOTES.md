@@ -1,3 +1,69 @@
+# Archipelago 0.235.0 - Around the table
+
+Extract the smaller update over 0.226 through 0.234 or the larger one over 0.222 through 0.225. Replace matching files. No new save required.
+
+After the credits use Today on the clubhouse board. Six short conversations rotate daily with Jamie and Nat. Choose one response per day. Revisit to see the exchange and tomorrow’s event. Stuart has a reply at home for each of the last six visits, oldest first. No cost, required attendance or checklist entries.
+Phone checks: noticeboard reach and readability of replies at Stuart’s house.
+
+# Archipelago 0.234.0 - The clubhouse cookbook
+
+Extract the smaller update over 0.226 through 0.233 or the larger one over 0.222 through 0.225. Replace matching files. No new save required.
+
+After the credits use the clubhouse noticeboard to start an optional recipe collection. Choose one of two existing recipes at each of Pinewatch work yard (Orders), Reedhaven field hut and Emberstone cottage. Read the pages with Stuart at the board. The kitchen learns any missing recipes. No food or coins required.
+Phone checks: check the dish icons on the paper and access to the cookbook on a full noticeboard.
+
+# Archipelago 0.233.0 - Before the ferry comes in
+
+Extract the smaller update over 0.226 through 0.232 or the larger one over 0.222 through 0.225. Replace matching files. No new save required.
+
+At Stuart’s clubhouse accept Nat’s invitation, then choose Help decorate the hall. The neighbours supply the materials. Preview three patterns and change your mind until the gathering begins. Each has its own conversation, hall decoration and keepsake photograph. Joining directly still works. Gatherings already underway or completed are preserved.
+Phone checks: check the size of the three previews and the flags above the clubhouse window and in the photograph.
+
+# Archipelago 0.232.0 - Two mugs
+
+Extract the smaller update over 0.226 through 0.231 or the larger one over 0.222 through 0.225. Replace matching files. No new save required.
+
+Mini names your island at supper. At the woodland bench, the first story you share in a completed meeting comes back on Stuart’s third visit. You can ask about him instead. Earlier meetings are not reset.
+Phone checks: check topic buttons at the bench, hood reveal timing and the pause over tea.
+
+# Archipelago 0.231.0 - Birds of a feather
+
+Extract the smaller update over 0.226 through 0.230 or the larger one over 0.222 through 0.225. Replace matching files only. No cleanup or new save required.
+
+After the timber project and field hut, ask Euan about Mini’s knife. Visit Pinewatch work yard > Orders for a free offcut, then return to the hut. Once the spring runs again, take the carving to the cottage. Your choice changes the flower bed, journal and Euan’s next greeting. No boards, pack slots or deadlines.
+Phone checks: check button reach in a busy field hut and cottage, and visibility of the bird beside the flowers.
+
+# Archipelago 0.230.0 - A spare chair
+
+Extract the smaller update over 0.226 through 0.229 or the larger one over 0.222 through 0.225. Replace matching files only. No cleanup or new save required.
+
+The gathering remembers prior visits by Jamie, Mini and Stuart, Nat's childhood conversation, the leaf boat and Euan's photo project. No optional quest is required. Your chosen guestbook entry changes the woodland farewell. After credits open the clubhouse photograph and expand Things I want to remember. Older completed saves retain their original photograph and entry.
+Phone checks: read the photograph scene and check access to the guestbook buttons. Check the pacing between the last line under the tree and the credits.
+
+# Archipelago 0.229.0 - An ordinary afternoon
+
+Extract the small update over 0.226 to 0.228, or the larger one over 0.222 to 0.225. Replace matching files. No cleanup required.
+Your island name follows you through quests, letters, conversations, travel and the journal. Old Rayne Isle is the default.
+Jamie, Mini and Stuart can call between 13:00 and 18:00 after Nat’s bench follow-up, restoring the spring and sharing supper, and finishing the leaf boat story respectively. These are optional, one per day, no deadline. Completed visits appear in Afternoon visitors in the journal.
+On phone: check the guest tap position and portrait, long island names and journal wrapping.
+
+# Archipelago 0.228.0 - The first ferry
+
+Extract one overlay into the repository root. Use the small one over 0.226 or 0.227, or the full update over 0.222 to 0.225. Replace matching files only. No cleanup required.
+The original Playful Summer Ukulele theme returns for the opening crossing and landing, respecting track preferences. Normal island music follows.
+Optional chapter: once the timber yard and spring are restored and you have met Stuart, speak to him at his house. Visit the woodland bench at home, then tell him what happened. No deadline or required items.
+Phone: check the opening cue, both music levels, leaf movement and the return conversation.
+
+# Archipelago 0.227.0 - Travelling light
+
+Use one overlay: the small one for 0.226, or the cumulative one for 0.222 to 0.225. Extract into the repository root and replace matching files. Leave all other files in place. The main script and stylesheet now use version query strings instead of duplicate filenames.
+
+Optional cleanup after verifying 0.227 online: open Git Bash in the repository root.
+Preview: bash qa/archive-old-builds.sh
+Move: bash qa/archive-old-builds.sh --archive
+
+The script moves unchanged, tracked game-v0.*.js and style-v0.*.css files older than 0.226 to a separate backup folder beside the repository. It keeps 0.226 for rollback. Review in GitHub Desktop before committing. Restore by copying the archived files back. Moving files does not shrink Git history or free local disk space until the backup is moved off the drive. Leave historical ZIPs alone while the ZIP publishing workflow is enabled.
+
 # Archipelago 0.226.0 - A seat by the ferry
 
 Extract over 0.222 through 0.225, keeping other files. Includes all music and story changes since 0.222.
