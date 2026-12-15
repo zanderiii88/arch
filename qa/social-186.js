@@ -11,6 +11,14 @@
   $('conversationNext15').click();assert.equal(dialogue15.speaker,'self');endDialogue15(false);
   day=3;assert.equal(outing186(),null);
  }
+ const weather=sky184;
+ stormState72().cleared=[0,2];springChapter127().restored=true;
+ for(const v of trips186.slice(0,3)){
+  routine.activeIsland=v[0];day=4+trips186.indexOf(v);hour=v[3];
+  sky184=()=>({hour,rain:0});assert.equal(outing186(),returnTrips218[v[0]]);
+  sky184=()=>({hour,rain:1});assert.equal(outing186(),v);
+ }
+ sky184=weather;
  routine.activeIsland='home';day=0;hour=10;
  for(const id of Object.keys(chat186)){
   routine.npcMet[id]=true;

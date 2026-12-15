@@ -15,7 +15,7 @@
   click('returnTopic143');
  };
  buildGrid=()=>{for(const spot of spots)spot.dest={x:spot.x,y:spot.y};};
- assert.equal(window.archipelagoBuild,'0.197.0');
+ assert.equal(window.archipelagoBuild,'0.222.0');
  const studioFrame=window.RowieStudio162.studioFrame;
  assert.equal(studioFrame(650,false).logo,0);
  assert.equal(studioFrame(1200,false).logo,1);
@@ -120,7 +120,9 @@
  assert.equal(homecomingMemory162(),null);
  openHomecoming160(true);
  click('joinGathering162');
- for(let n=0;n<3;n++)click('gatheringNext162');
+ assert.match($('modalBody').innerHTML,/gran and grandad/);
+ for(let n=0;n<2;n++)click('gatheringNext162');
+ assert.equal(JSON.parse(localStorage.getItem(KEY)).routine.gathering212,3);
  assert.equal(homecomingMemory162(),null);
  const staleMemory=$('gatheringMemory162-table').onclick;
  assert.equal(click('gatheringMemory162-table'),true);
@@ -260,6 +262,7 @@
  assert.match(reveal[7].text,/I’m only thirty-eight!/);
  assert.match(reveal[8].text,/Your grandparents talked about you/);
  visitorScene80=woodVisit;
+ talkStuartHome140();click('fridge203');assert.match($('modalBody').innerHTML,/breakfast/);click('back203');click('hall203');assert.match($('modalBody').innerHTML,/crossword/);click('back203');close();
  talkStuartHome140();
  click('chatFriend143');
  no('giveFriend143');
@@ -369,6 +372,18 @@
  assert.match(habitatTask161(),/recorded the sighting/);
  forceHabitatArrival161(bank);
  no('bankSighting163');close();
+ player={...site.dest,dir:'down'};
+ const ownCamera=reedState19().camera;
+ reedState19().camera=false;
+ delete reedState19().photos.dragonfly;
+ assert.ok(task210());openReedHut125();click('photos210');click('loan210');assert.ok(photoLoan19);
+ for(const [age,x,y] of [[2,135,610],[10,110,380]]){
+  Object.assign(photoSession19,{age,still:2,aim:{x,y}});assert.ok(takePhoto19());close();
+ }
+ click('photoBack19');assert.ok(!reedState19().camera);reedState19().camera=ownCamera;
+ openReedHut125();click('photos210');const award=$('showPair210').onclick,prior=economy.coins;
+ assert.ok(award());award();assert.equal(economy.coins,prior+24);assert.equal(task210(),null);
+ endDialogue15(false);close();
  assert.equal(JSON.stringify(economy.stock),studyStock);
  routine.activeIsland='home';
  economy.time=Math.ceil(absoluteMinute()/180)*180-480;
@@ -404,7 +419,7 @@
  assert.equal(oldContinue(),false);
  openGatheringMemory162(false);no('startClosing163');
  assert.equal(click('viewGatheringPhoto163'),true);
- assert.ok($('gatheringPhoto163'));
+ assert.ok($('gatheringPhoto163'));assert.match($('modalBody').innerHTML,/Breakfast at mine/);
  close();
 
  // The keepsake appears in the clubhouse without touching the wildlife gallery.
@@ -444,6 +459,14 @@
  assert.equal(JSON.stringify([economy,routine.activeIsland,routine.homecomingMemory162]),beforeClubGolf);
  close();show('stuartHome135');
  assert.equal(talkStuartHome140(),true);assert.match($('modalBody').innerHTML,/hung Euan/);
+ click('sit222');const staleTea222=$('say222-1').onclick;click('back222');assert.equal(staleTea222(),false);
+ const stock222=JSON.stringify(economy.stock);
+ for(let n=0;n<3;n++){
+  if(n){economy.time+=DAY;talkStuartHome140();}
+  click('sit222');const reply=$('say222-'+n%2).onclick;assert.ok(reply());assert.equal(reply(),false);
+  assert.equal(morningsKept222().length,n+1);click('back222');no('sit222');
+ }
+ assert.equal(JSON.stringify(economy.stock),stock222);
  close();show('game');
  
  // Download via the real Options handlers, compare both payloads, then use the real import handler.
@@ -454,11 +477,12 @@
  const storyBefore=localStorage.getItem(slotStory);
  KEY=slotMain;load(JSON.parse(localStorage.getItem(slotMain)));close();show('game');
  assert.equal(profile.name,'Main Hannah');
+ assert.equal(morningsKept222().length,3);openFieldJournal13();click('journal77-tea222');assert.match($('modalBody').innerHTML,/Main Hannah/);assert.match($('modalBody').innerHTML,/Pirate/);close();
  assert.equal(golfTotal167(Golf86.holes,routine.clubGolf167?.nine),31);
  assert.equal(homecomingStage160(),'accepted');
  assert.equal(homecomingMemory162(),'table');
  assert.equal(habitat161().complete,true);
- assert.equal(habitat161().followup163,true);
+ assert.ok(habitat161().paid210);assert.equal(habitat161().followup163,true);
  assert.equal(homecomingEnded163(),true);
  assert.equal(researchDue16().every(m=>!research16().paid.includes(m.id)),true);
  assert.equal(neighbourProjects151().logbook,true);
@@ -515,7 +539,7 @@
  assert.match($('modalBody').innerHTML,/Resume coastal outing/);
  assert.equal(click('devGolf86'),true);
  assert.equal(golfSession86.state().index,1);
- assert.equal($('golfNext86').textContent,'Take the boat');
+ assert.equal($('golfNext86').textContent,'Next hole');
  click('golfNext86');
  click('golfNext86');
  assert.equal(golfSession86.state().index,2);

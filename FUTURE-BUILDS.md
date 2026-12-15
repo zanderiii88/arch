@@ -341,3 +341,7 @@ The user has uploaded 0.114. All new upload ZIPs are cumulative from 0.114, repl
 0.115 implements on-demand unlocked crossings, free before timber completion then five coins on safe arrival, no-funds free return home, and Bruce Mon/Wed/Fri/Sun 08:00-18:00. Mail and Kyra retain their scheduled morning rules. Remote camping remains optional. Permanent pass price/availability and any Outbox selling system remain deferred, not implemented. Browser/phone route/fare/trader/post/visitor review is pending.
 
 Next is the agreed moving-target reel control: generous finger target, efficient reeling while tracked, slower reeling elsewhere, species differences and tension management. Preserve protected gift accounting and native rod/bait gates. Spinning reel remains only a possible later DEV experiment. Golf stays deferred until after Stuart. Continue pending phone Story-test feedback, complete sofa poses and later friendships/earned memories. No automatic push/deploy or final-readiness claim.
+
+Next art pass: show more seat depth and top surfaces on the front armchair to match the elevated view of the side sofa. Prioritise story first.
+
+Hair review deferred: compare every cut against Hannah’s wavy bob in motion. Prioritise progression and activities first.

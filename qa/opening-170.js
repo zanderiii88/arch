@@ -11,7 +11,12 @@
  const kit=()=>{roomAction('beach-kit116');for(let i=0;i<350&&(roomPath.length||roomTarget);i++)updateRoom(.1);assert.ok(kitOwned116());};
  const drop=(s,i)=>{const [,x,y]=shorePieces170[s][i],c=s==='beach'?beachCanvas:poolCanvas,r=c.getBoundingClientRect();
  const ev=(x,y)=>({target:c,pointerId:2,clientX:r.left+x/W*r.width,clientY:r.top+y/H*r.height,preventDefault(){},stopImmediatePropagation(){}});
- shoreTouch170(s,'pointerdown',ev(x,y));shoreTouch170(s,'pointermove',ev(433,669));shoreTouch170(s,'pointerup',ev(433,669));assert.ok(bits170(s)&1<<i);};
+ const before=bits170(s);
+ for(const [kind,tx,ty] of [['pointercancel',434,668],['pointerup',230,110]]){
+  shoreTouch170(s,'pointerdown',ev(x,y));shoreTouch170(s,'pointermove',ev(tx,ty));shoreTouch170(s,kind,ev(tx,ty));
+  assert.equal(bits170(s),before);assert.equal(drag170,null);
+ }
+ shoreTouch170(s,'pointerdown',ev(x,y));shoreTouch170(s,'pointermove',ev(362,590));shoreTouch170(s,'pointerup',ev(362,590));assert.ok(bits170(s)&1<<i);};
  start();house();kit();room('exit');assert.equal(screen,'game');clear('woods',1);clear('fishing',3);startBeach();assert.equal(screen,'beach');assert.ok($('bagLater171'));$('bagLater171').click();assert.equal(screen,'game');startBeach();assert.ok($('modal').classList.contains('hidden'));const stock=routine.beachBucket.length;drop('beach',1);$('beachExit').click();replay();startBeach();assert.equal(bits170('beach'),2);assert.equal(remaining170('beach'),5);assert.ok($('modal').classList.contains('hidden'));for(const i of [0,2,3,4,5])drop('beach',i);assert.equal(routine.beachBucket.length,stock);assert.ok(!pendingShore104(0));assert.ok(pendingShore104(2));
  for(const i of [1,2,0]){const item=beachItems.find(o=>buriedKinds96[o.type]===i&&!o.collected);assert.ok(item);if(i===0){selectBeachTool('detector');detectorAt(item.x,item.y);assert.ok(item.marked);}selectBeachTool(i===0?'spade':'rake');for(let k=0;k<20&&exposure(item)<1;k++)strokeBeach(item,null);assert.equal(exposure(item),1);beachHeld={item,x:438,y:671};releaseBeach(false);assert.ok(rodStory73().found.includes(i));close();}$('beachExit').click();assert.ok(openCraft88());for(let i=0;i<3;i++)assert.ok(placePiece88(i));assert.ok(finishRod88());keyScene101.age=1;finishMoment101();close();assert.ok(ownRod73());
  const choose170=Fishing66.choose;Fishing66.choose=()=>'mackerel';const size170=catchSize89;catchSize89=()=>31;let postalCheers=0;startFishing();assert.equal(screen,'fishing');for(let k=0;k<10000&&(opening45().fish.length<2||!bucket.length);k++){

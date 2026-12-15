@@ -7,12 +7,16 @@
  reedState19().introDone=true;waterwayState85().claimed=false;reedChapter125().finished=false;
  show('dock');assert.equal(openEmberProject27(),false);assert.ok(!allowedIsland45('emberstone'));
  routine.npcMet||={};routine.npcMet.euan=true;Object.assign(waterwayState85(),{briefed:true,complete:true,cleared:wood85.map(w=>w.id),claimed:true});Object.assign(reedChapter125(),{finished:true,repaired:true});
- routine.chest.items.timber=3;routine.beachBucket.push({type:'wood'});
+ economy.stock.timber=0;routine.chest.items.timber=1;routine.beachBucket=[];routine.chest.beach=[];
+ assert.equal(storyPlan114().yard,'yardChop97');assert.match(mainQuest97().counts,/1\/3/);
+ economy.stock.timber=2;assert.equal(storyPlan114().activity,'beach');
+ newBeachPatch();assert.ok(beachItems.some(x=>x.type==='wood'));
+ routine.beachBucket.push({type:'wood'});assert.ok(storyPlan114().craft);
  show('house');assert.ok(canCraft('repairkit'),'craft available');
  moreHome65.onclick();$('home65-craft').click();$('craft-repairkit').click();
  assert.equal(materialCount('repairkit'),1);assert.ok(!canCraft('repairkit'));
  const reload=()=>{persist();load(JSON.parse(localStorage.getItem(KEY)));close();show('dock');};
- reload();assert.equal(materialCount('repairkit'),1);assert.ok(openPassenger115());
+ reload();assert.equal(storyPlan114().activity,'ferry');assert.equal(materialCount('repairkit'),1);assert.ok(openPassenger115());
  $('landing177').click();const old=$('emberKit27').onclick;$('back177').click();old();
  assert.equal(materialCount('repairkit'),1);
  $('landing177').click();const give=$('emberKit27').onclick,coins=economy.coins;give();give();

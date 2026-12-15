@@ -13,13 +13,16 @@
  for(let j=0;j<4;j++)$('conversationNext15').click();
  assert.ok(!visitorReady80());emberState27().routeDelivered=1;applyIsland13('emberstone');show('cottage27');
  assert.ok(!finishSpringSupper127(false));
- Object.assign(springChapter127(),{started:true,traced:true,cleared:[...channelStones127],restored:true});
+ assert.ok(springCottage127());assert.match($('modalBody').innerHTML,/smaller bucket/);close();
+ Object.assign(springChapter127(),{started:true,traced:true,cleared:channelStones127.slice(0,2)});
+ assert.ok(springCottage127());assert.match($('modalBody').innerHTML,/1 loose stone to lift/);close();
+ Object.assign(springChapter127(),{cleared:[...channelStones127],restored:true});
  assert.ok(!visitorReady80());assert.ok(finishSpringSupper127(false));$('finishSpring127').click();
  assert.deepEqual(Array.from(dialogue15.voices170),['mini','self','mona','self','mona']);
  for(let j=0;j<5;j++)$('conversationNext15').click();
  assert.ok(visitorReady80());applyIsland13('home');show('game');persist();
  load(JSON.parse(localStorage.getItem(KEY)));close();show('woods');intro=null;
- assert.ok(visitorReady80());artReady29=true;player29={draw(){},track(){return {}},sprite(){return {}}};
+ assert.ok(visitorReady80());assert.ok(openSupperMemory127());assert.match($('modalBody').innerHTML,/bench by the stream/);assert.match($('modalBody').innerHTML,/Robin/);close();artReady29=true;player29={draw(){},track(){return {}},sprite(){return {}}};
  Object.assign(sceneActor15,localTargets15().find(t=>t.id==='shrine').approach);
  assert.ok(startVisitor80());$('visitorSkip80').click();assert.equal(stuartFriend128().visits,0);
  assert.ok(startVisitor80());

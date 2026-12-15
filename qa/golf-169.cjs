@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict');
-require('../golf-v169.js');
+require('../golf-v221.js');
 const {holes,outing,terrain,land,create,shoot,step}=Golf86;
 assert.equal(holes.length,9);
 assert.deepEqual(holes.slice(0,3),outing);
@@ -85,3 +85,20 @@ assert.ok(!inside(green.hole.green,green.x,green.y));
 assert.equal(green.mode,'putt','a missed putt that leaves the green stays a putt');
 assert.equal(shoot(green,20,0),true);
 assert.equal(green.flight,null);
+
+const noop=()=>{},button=()=>({setAttribute:noop});
+global.document={addEventListener:noop,removeEventListener:noop};
+global.requestAnimationFrame=noop;
+const context=new Proxy({},{get:(o,k)=>o[k]||noop});
+const resume=checkpoint=>Golf86.mount({canvas:{...button(),getContext:()=>context,addEventListener:noop,removeEventListener:noop},status:{},stats:{},power:{},next:{},chip:button(),putt:button(),checkpoint});
+const round=resume();
+assert.ok(shoot(round.state(),10,-55,'chip'));step(round.state(),.1);
+const snap=round.checkpoint();round.stop();
+const again=resume(snap);
+assert.deepEqual(again.state(),round.state());
+step(again.state(),.1);assert.notEqual(again.state().flight.age,snap.ball.flight.age);
+while(again.state().moving)step(again.state(),1/120);
+run(again.state(),0,12,'putt');
+const settled=resume(again.checkpoint()).state();
+for(const k of ['mode','x','y','strokes','index'])assert.equal(settled[k],again.state()[k]);
+console.log('First hole, independent mid-flight snapshot and settled putt resume passed.');

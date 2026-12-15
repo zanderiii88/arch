@@ -2,6 +2,9 @@
  buildGrid();ready=true;load(fixture);close();applyIsland13('home');show('game');intro=null;
  const ids=researchSpecies16().map(s=>s.id),all=new Set();
  assert.ok(openBook101());assert.equal(bookView101.land,'home');
+ assert.ok(!browse182('home').includes('pinewatch'));assert.equal(knownLands198().length,1);
+ close();pineReady13=reedReady19=emberReady27=true;for(const k of ['pinewatch','reedhaven','emberstone','home'])applyIsland13(k);
+ persist();load(JSON.parse(localStorage.getItem(KEY)));show('game');close();assert.ok(openBook101());
  const stale=$('next182').onclick;
  for(const land of isles182){
   assert.equal(bookView101.land,land);

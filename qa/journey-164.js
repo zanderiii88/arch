@@ -44,10 +44,34 @@
  assert.equal(giftFish46(),false);
  assert.equal(meetBen46(),true);dismiss();
  assert.equal(reedRouteOpen19(),false);
- // Inject the outputs of the timber minigames, then verify the next crossing’s fare and reload boundary.
- Object.assign(pine46(),{chopLearned:true,sawLearned:true});
- Object.assign(timber43(),{donated:10,guide:true,boards:2});
- Object.assign(project47(),{briefed:true,shopParts:true,driveWheel:true,jamieDelivered:true,benDelivered:true,complete:true,celebrationSeen:true});
+ // Use the yard lessons, tree impacts and saw strokes. Fast-forward animation time.
+ openYard42();finishSceneTravel90();assert.ok(learnChop46());endDialogue15(true);
+ for(let n=0;n<3;n++){
+  click('chooseTree43-'+n);
+  for(let i=0;i<5;i++){
+   assert.ok(chopTree43(),'swing '+n+':'+i);clock+=1.4;tickInterface(.1);clock+=2;tickTreeFall114();
+  }
+ }
+ assert.ok(materialCount('timber')>=6);close();assert.ok(learnSaw46());endDialogue15(true);
+ for(let n=0;n<6;n++){
+  assert.ok(loadLog43());for(let i=0;i<24&&timber43().credit;i++)assert.ok(sawStroke43());
+ }
+ assert.equal(timber43().boards,12);
+ assert.ok(donateBoards43());click('keepBoards97');assert.equal(timber43().boards,12);assert.ok(donateBoards43());click('confirmBoards97');assert.equal(timber43().donated,10);dismiss();assert.equal(timber43().boards,2);
+ leaveYard42();finishSceneTravel90();applyIsland13('home');show('game');newBeachPatch();
+ const coins217=beachItems.filter(i=>i.type==='doubloon');assert.equal(coins217.length,3);
+ // Simulate picking up the three finds; split them between bag and storage.
+ routine.beachBucket.push(...coins217.slice(0,2));routine.chest.beach.push(coins217[2]);
+ openDock15();dismiss();
+ const waitBoat=id=>{for(let i=0;i<8&&!scheduledBoat(id).scheduled;i++)economy.time+=DAY;
+  for(let i=0;i<100;i++)updateBoatMotions(.1);assert.ok(boatState(id).active,id);};
+ waitBoat('trader');if(!boatState('shop').active)assert.equal(mainQuest97().id,'wheel');assert.ok(swapWheel47());assert.ok(!swapWheel47());assert.equal(countDoubloons43(),0);
+ waitBoat('shop');economy.coins=17;assert.ok(!buyParts47());assert.match(mainQuest97().hint,/1 more coin/);economy.coins=18;assert.ok(buyParts47());assert.equal(economy.coins,0);
+ assert.equal(mainQuest97().id,'fixings');assert.equal(fare115('pinewatch').amount,0);
+ applyIsland13('pinewatch');show('game');assert.ok(deliverPart47('jamie'));dismiss();
+ assert.ok(!mainQuest97().counts.includes('Doubloons: 0/3'));
+ assert.ok(deliverPart47('ben'));dismiss();assert.ok(beginCelebration47());click('skipCelebrate47');assert.ok(dialogue15.lines.join().includes('spare boards'));dismiss();assert.ok(!commitProject47());
+ project47().celebrationSeen=true;pineHelp42().cutPending=false;
  economy.coins=25;
  openDock15();dismiss();startCrossing13('reedhaven');click('sail115');
  assert.equal(economy.coins,25);land();
@@ -64,30 +88,49 @@
  Object.assign(springChapter127(),{started:true,traced:true,cleared:[...channelStones127],restored:true,supper:true});
  assert.equal(emberRouteOpen27(),true);
  assert.equal(mainQuest97().id,'woods164');
- visitorState80().seen=true;Object.assign(stuartFriend128(),{visits:2,day:calendar().day});
- assert.equal(mainQuest97().id,'woodsWait164');
- economy.time+=DAY;
- assert.equal(mainQuest97().id,'woods164');
- stuartFriend128().visits=3;
+ applyIsland13('home',{x:142,y:351});dismiss();intro=null;show('woods');artReady29=true;player29=new Proxy({}, {get:(_,k)=>k==='track'?()=>({}):()=>{}});
+ Object.assign(sceneActor15,localTargets15().find(t=>t.id==='shrine').approach);
+ assert.equal(markerLabel18('shrine'),'Meet the visitor');
+ assert.ok(offerVisitor80());click('visitorLater80');assert.ok(openRuneShrine76());click('visitorMemory80');
+ for(let visit=1;visit<=3;visit++){
+  if(visit>1){economy.time+=DAY;assert.equal(markerLabel18('shrine'),'Sit with Stuart');assert.ok(openRuneShrine76());click('stuartVisit128');}
+  assert.ok(visitorScene80);
+  if(visit===2){
+   assert.match(stuartPassages128().map(x=>x.text).join(' '),/Thank you, Stuart.*most folk.*Really nice/);
+   click('visitorNext80');click('visitorSkip80');assert.ok(!stuartFriend128().tea215);assert.ok(startVisitor80(2));
+  }
+  if(visit===2){
+   for(let i=0;i<8;i++)click('visitorNext80');
+   const body=$('modalBody').innerHTML;
+   assert.match(body,/narration216.*sip of his tea/);assert.doesNotMatch(body,/visitor-speech80|<b>/);
+   click('visitorNext80');assert.match($('modalBody').innerHTML,/visitor-speech80.*Stuart.*most folk/);
+  }
+  for(let i=0;i<30&&visitorScene80;i++)click(visitorScene80.phase==='topics'?'visitorDone83':'visitorNext80');
+  assert.equal(stuartFriend128().visits,visit);assert.equal(coveInvited129(),visit===3);
+  if(visit<3)assert.equal(mainQuest97().id,'woodsWait164');
+ }
+ persist();load(save());show('game');assert.ok(coveInvited129());assert.ok(stuartFriend128().tea215);
  assert.equal(mainQuest97().id,'landing164');
  applyIsland13('home',{x:142,y:351});openDock15();dismiss();
  assert.equal(confirmStuartFerry132(),false);
  openPassenger115();click('boardSkiff129');
  close();assert.equal(onStuartIsland130(),true);assert.equal(dockScene26,null);
+ assert.equal(storyTarget114().id,'stuartIsland130-survey');
  assert.equal(rowHome130(),true);
  assert.equal(screen,'dock');assert.ok(dockScene26);
  openPassenger115();click('boardSkiff129');openCove129();
  for(const find of coveFinds129)click('checkCove129-'+find.id);
- click('secureCove129');close();rowHome130();
+ click('secureCove129');close();assert.equal(storyTarget114().id,'stuartIslandBack130');rowHome130();
  briefNat129();click('saveCoveBrief129');close();
  openSounding131();
  click('landingSound131-'+landingReadings131[0].id);persist();
  load(save());show('game');openDock15();
- assert.equal(landingState131().readings.length,1);
+ assert.equal(landingState131().readings.length,1);assert.ok(mainQuest97().next.includes('1/3'));
  assert.equal(confirmStuartFerry132(),false);
  openSounding131();
  for(const reading of landingReadings131.slice(1))click('landingSound131-'+reading.id);
  close();openPassenger115();click('boardSkiff129');openCove129();
+ assert.equal(storyTarget114().id,'stuartIsland130-survey');
  const once=$('repairLanding131').onclick;
  assert.equal(click('repairLanding131'),true);
  assert.equal(once(),false);assert.equal(timber43().boards,0);
@@ -109,10 +152,20 @@
  const walk=()=>{for(let n=0;n<240&&sceneTarget15;n++)updateLocal15(.1);};
  click('stuartIsland130-clubhouse');walk();assert.equal(screen,'stuartClubhouse134');
  assert.equal($('clubhouseGroupPrint164').classList.contains('hidden'),true);
+ assert.ok(talkClubhouseGuest136());click('tea206');assert.match($('modalBody').innerHTML,/kettle|squeak/);click('doneTea206');
  click('clubhouse134-notice');walk();
- profile.name='Robin';click('clubhouseHomecoming160');assert.ok($('modalBody').innerHTML.includes('Robin,'));click('acceptHomecoming160');click('joinGathering162');
- click('gatheringNext162');assert.ok($('modalBody').innerHTML.includes('Robin'));click('gatheringNext162');click('gatheringNext162');
- click('gatheringMemory162-photo');
+ profile.name='Robin';click('clubhouseHomecoming160');assert.ok($('modalBody').innerHTML.includes('Robin,'));click('acceptHomecoming160');click('joinGathering162');assert.match($('modalBody').innerHTML,/two chairs/);
+ click('gatheringNext162');assert.ok($('modalBody').innerHTML.includes('Robin'));assert.match($('modalBody').innerHTML,/Oh, thanks Robin!.*Stuart smiles and takes his seat/);click('gatheringNext162');click('gatheringNext162');
+ assert.match(mainQuest97().next,/choose a memory/);
+ close();load(JSON.parse(localStorage.getItem(KEY)));close();intro=null;
+ assert.equal(routine.gathering212,3);
+ stuartOuting130={owner:routine,slot:KEY,arrival132:'ferry'};
+ show('stuartClubhouse134');openHomecoming160(true);
+ assert.match($('modalBody').innerHTML,/Continue the gathering/);
+ click('joinGathering162');assert.match($('modalBody').innerHTML,/book is still open/);
+ click('gatheringMemory162-mugs');assert.equal(homecomingMemory162(),'mugs');
+ assert.equal(routine.gathering212,undefined);
+ assert.equal(storyTarget114().id,'clubhouse134-ledger');
  assert.equal(mainQuest97().id,'evening164');
  click('startClosing163');click('closingCredits163');for(let i=0;i<4;i++)click('next195');click('closingContinue163');
  assert.equal(homecomingEnded163(),true);

@@ -1,3 +1,141 @@
+# Archipelago 0.222.0 - An ordinary morning
+
+Extract over 0.197.0 through 0.221.0. Keep other files.
+After the credits, look behind the clubhouse photograph or in the journal under Stuart’s kitchen table. Talk to Stuart at his house on three different days for breakfast or tea. No deadline, ingredients or particular guestbook choice required. Replies stay in the journal. You can still drop by afterwards.
+
+# Archipelago 0.221.0 - Back on the course
+
+Extract over 0.197.0 through 0.220.0. Keep other files.
+Golf retains a round during the current session, including the first hole, a ball in flight and putter selection. Reloading the page still ends the session. Five alternative haircuts have revised detailing and face shading.
+
+# Archipelago 0.220.0 - From pan to pine
+
+Extract over 0.197.0 through 0.219.0. Keep other files.
+Tap known recipe ingredients to add portions. Counts show the amount in the pan. Regrowing trees show a return date. Saw strokes scale with handle size, and reopening resets the direction without losing progress. Fast swipes count in the river bowl.
+
+# Archipelago 0.219.0 - Along the shore
+
+Extract over 0.197.0 through 0.218.0. Keep other files.
+Fishing selects the nearest live ripple on press. Beach and rock pool debris lift above your finger, snap to the bag and show a green tick when ready to release. Tapping still works. A cancelled drag or missed drop leaves the item in place.
+
+# Archipelago 0.218.0 - One Euan wide
+
+Extract over 0.197.0 through 0.217.0. Keep other files.
+In dry daylight, watch the restored shores, fence, boardwalk flowers and spring garden for four ambient visitors. Euan alternates his observation spots on eligible return visits. Each pair has a third optional conversation after repairs and the previous two exchanges, on separate days. No new checklist requirements.
+
+# Archipelago 0.217.0 - Two spare boards
+
+Extract over 0.197.0 through 0.216.0. Keep other files.
+Pinewatch tracks missing boards even after both deliveries. The checklist recognises Bruce when his trade is ready and Katie is away. It shows the shortfall for Katie’s 18-coin bundle and stops counting spent doubloons after a trade. Ben mentions the two spare boards before Reedhaven.
+
+Automated route coverage: fresh profile with DEV off, two simulated catches, ferry gates, both timber lessons, three pines, six logs, twelve boards, cancelled and confirmed donation, generating doubloons, trading, budget boundary, both parts, celebration, onward travel and the later story through credits. The harness advances time, supplies pickups, positions, coins and some chapter states. Separate checks exercise the boardwalk, field hut, kit, supper and woodland. This is not a continuous phone playthrough.
+
+# Archipelago 0.216.0 - Two mugs
+
+Extract over 0.197.0 through 0.215.0. Keep other files.
+Stuart and the player share a quieter exchange over tea. Short narration appears without speaker names or portraits. The gathering thank-you uses the chosen name. Fixed default-name references in the sunset, medicine notebook, loading text and guest room.
+
+# Archipelago 0.215.0 - Somebody was expecting me
+
+Extract over 0.197.0 through 0.214.0. Keep other files.
+Stuart’s second woodland visit, a conversation at his cottage and the gathering share a story about being expected. Completing the new tea conversation adds an optional Two mugs guestbook entry. Older saves past that visit keep the original fridge question and gathering dialogue.
+
+# Archipelago 0.214.0 - The little boat
+
+Extract over 0.197.0 through 0.213.0. Keep other files.
+Mini and her gran explain the empty basin. Return to the basin for directions reflecting the stones still in place. After supper, find the woodland conversation under Supper at the cottage in the journal, even after a reload.
+
+# Archipelago 0.213.0 - All ten fingers
+
+Extract over 0.197.0 through 0.212.0. Keep other files.
+Euan explains what Nat needs to reopen Emberstone. The checklist directs you to unsawn timber, driftwood, home crafting or the ferry based on your supplies, including stored materials. Handing over the kit does not buy a crossing.
+
+# Archipelago 0.212.0 - A seat saved
+
+Extract over 0.197.0 through 0.211.0. Keep other files.
+Return to the clubhouse noticeboard to resume the gathering after leaving or reloading. Follow the checklist from Nat’s invitation through choosing a memory. Once written, read the entry at the clubhouse table or in the journal on your home island.
+
+# Archipelago 0.211.0 - The long end
+
+Extract over 0.197.0 through 0.210.0. Keep other files.
+On return visits beneath the old tree, tell Gran and Grandad about Pinewatch timber, Reedhaven, supper with Mini and Mona or Euan’s photo study. Read them again in the journal. The last story shared colours the gathering, but none is required.
+
+# Archipelago 0.210.0 - Two views of the water
+
+Extract over 0.197.0 through 0.209.0. Keep other files.
+The wetland study now appears in the checklist. After noting the dragonfly at the restored bank, take heron and dragonfly photos to Euan at the field hut. Borrow his camera or use existing pictures. Mini and her gran disagree on the best way to deliver the sedge.
+
+# Archipelago 0.209.0 - Mini’s missing markers
+
+Extract over 0.197.0 through 0.208.0. Keep other files.
+Optional: ask about the empty pots at the Emberstone basin or herb basket. Pan twice at Reedhaven, gather marsh leaf and return to the cottage. The spring supper stays independent.
+
+# Archipelago 0.208.0 - Spare boards
+
+Extract over 0.197.0 through 0.207.0. Keep other files.
+Sell surplus boards while retaining two for repairs, or choose to sell all. The checklist follows the loaded log and outstanding board count. Euan gives directions after the channel clears. Returning to Reedhaven or Emberstone no longer waits for Pinewatch artwork.
+
+# Archipelago 0.207.0 - Under the hood
+
+Extract over 0.197.0 through 0.206.0. Keep other files.
+Stuart’s hood frames his eyes. A full moustache joins his beard. Mona’s directions to the woodland bench set up a shared memory over tea.
+
+# Archipelago 0.206.0 - The stone cottage
+
+Extract over 0.197.0 through 0.205.0. Keep all other files.
+Stuart uses the player sprite system with his own hood, mantle, boots and clasp. His cottage now has stone walls and a timber floor. Ask Jamie about Ben or offer Nat tea in the clubhouse during regular visits.
+Review on phone: hood reveal, cottage scale and the visitor exchanges.
+
+# Archipelago 0.205.0 - Two rooms on the hill
+
+Extract over 0.197.0 through 0.204.0. Keep other files.
+DEV > Stuart’s island · Walking tour. Stone cottage: reading corner, kitchenette, guest nook and lamp. Clubhouse: tea counter, shared table and noticeboard. Both use normal room navigation. Story interactions require a regular visit.
+Phone checks: tap targets around the beds and the hall table, and lamp visibility at night.
+
+# Archipelago 0.204.0 - Stuart’s island
+
+Extract over 0.197.0 through 0.203.0. Keep other files.
+From the overworld choose DEV > Stuart’s island · Walking tour. Visit the cottage, bench, hall and landing. Use End tour outside to return. Story actions and overnight stays require a normal visit.
+
+# Archipelago 0.203.0 - Two chairs
+
+Extract over 0.197.0 through 0.202.0. Keep other files.
+After Pinewatch and the spring supper, the stream marker identifies the visitor. Choose Later and use the bench to come back. Three meetings on separate days lead to the skiff. Ask Stuart at his cottage about breakfast or the hall. The two chairs return when Nat brings the cake.
+Phone check: bench label, dialogue scrolling in the cottage and the handoff to the dock.
+
+# Archipelago 0.202.0 - Reading light
+
+Extract over 0.197.0 through 0.201.0. Keep all other files.
+Stuart’s cove: follow the landing marker while surveying and repairing, then the skiff to return. The checklist tracks channel readings and the remaining timber.
+Katie sells a sea-glass armchair and honey lamp table. Tap either chair to read or the bookcase to see the field notebook. Lamps glow after sunset.
+Phone checks: furniture taps, night lighting and the change from landing marker to return skiff.
+
+# Archipelago 0.201.0 - Making room
+
+Extract over 0.197.0 through 0.200.0. Keep other files. This replaces the separate clothing pocket.
+New arrivals carry an outfit in a normal slot and can unpack it during the shack tour. Older full bags use the chest instead. Tap clothing to change or move it between the chest and pack. Katie sells a pine wardrobe after the first home visit, a fern and a woven runner. Use More > Decorate and the stored furniture menu to place them. Putting away the wardrobe returns hanging clothes to the chest.
+Phone checks: dragging clothing vs tapping, door and bed access after decorating, wardrobe approach from both sides.
+
+# Archipelago 0.200.0 - A change of clothes
+
+Extract over 0.197.0, 0.198.0 or 0.199.0. Keep all other files. Includes Shore notes and Island suppers.
+Open Backpack > Clothes to swap into your spare outfit. At the home shack, use More > Wardrobe > Spare clothes to put them away or pack them again. The separate pocket does not consume a stack. Existing players get a spare too.
+Inventory category badges and labels distinguish food, ingredients, wildlife, treasures, materials, waste, requests and supplies. Old coins and spiral shells can now be placed on the three-space keepsake shelf.
+Phone checks: tab width, preview size and badge legibility on a full inventory.
+
+# Archipelago 0.199.0 - Island suppers
+
+Extract over 0.197.0 or 0.198.0. Keep existing files. Includes Shore notes.
+Ten extra recipe discoveries, twenty illustrated dishes and ingredient-ready recipes first in the cookbook. Use Try ingredients to experiment. On a phone check the small dish icons, scroll position and ingredient removal.
+
+# Archipelago 0.198.0 - Shore notes
+
+Requires uploaded checkpoint 0.197.0. Extract over the repository root and keep all other files.
+
+The rod has its own checklist card even when paths need clearing. Walk to the mailbox; read mail goes under Old letters, unclaimed enclosures stay in view. Island pages follow visits. Prior saves may need to revisit islands that did not store a visit.
+Simpler face selector, revised Nat crossing, smaller map animals, new beach gear artwork, pier gull and fishing feedback, surf dynamics, night window and bedtime prompt. Golf uses Next hole with short skippable crossings.
+Phone checks: first rod find on beach with paths outstanding, late window alignment, opening glance, sound levels, catch vibration and map mail approach.
+
 # Archipelago 0.197.0 - In focus
 
 Extract over 0.169.0 through 0.196.0. Keep all other files.

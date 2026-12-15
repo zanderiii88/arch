@@ -21,7 +21,7 @@
  again();put('oil');put('fish:haddock');assert.ok(cookMeal38());assert.equal(bucket.length,2);assert.equal(economy.stock.sear_haddock,1);
  again();put('bread');put('carrot');assert.ok(cookingPlan38().recipe.mishap);assert.equal($('cookStart38').textContent,'Risk it');assert.ok(cookMeal38());assert.equal(economy.stock.scorch176,1);assert.ok(!kitchenState38().known.includes('scorch176'));assert.ok(!cooking38.discovery118);
  again();put('egg');put('oil');routine.fridge.egg=0;const before=kitchenState38().pantry.oil;assert.ok(!cookMeal38());assert.equal(kitchenState38().pantry.oil,before);
- for(const [id,name,cost]of dishes176){const items=Object.entries(cost).flatMap(([key,n])=>Array.from({length:n},()=>({key})));assert.equal(Kitchen38.match(items.reverse(),[]).id,id);assert.ok(foodIcon(id).includes('shore-table-v176'));}
+ for(const [id,name,cost]of dishes176){const items=Object.entries(cost).flatMap(([key,n])=>Array.from({length:n},()=>({key})));assert.equal(Kitchen38.match(items.reverse(),[]).id,id);assert.ok(foodIcon(id).includes('sprite176'));}
  persist();load(JSON.parse(localStorage.getItem(KEY)));assert.ok(kitchenState38().known.includes('eggRoll'));assert.equal(economy.stock.eggRoll,1);assert.equal(economy.stock.sear_haddock,1);assert.equal(researchDue16().length,0);assert.ok(foundSpecies16('smelt'));
  console.log(dishes176.length+' combinations, cookbook, stock, failed experiment, four habitats, discovery and one-time reward passed.');
 })()
