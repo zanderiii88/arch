@@ -1,3 +1,155 @@
+# Archipelago 0.253.0 - With the grain
+
+Extract over 0.222.0 through 0.252.0. Keep other files and saves.
+
+Jamie explains the pause between swings. Five swings store two logs. Ben demonstrates the grip and the Up and Down option in dialogue. The workbench shows the next direction, which board is being cut and when another log is needed. Journal reminders match the yield. No changes to timber costs or rewards.
+
+Phone review - alternate the buttons, drag the handle, pause after the first board and reopen the bench. Check the controls with a short screen.
+
+## Remaining work in suggested order
+
+1. Check how the first camera and herb activities teach their controls.
+2. Check story continuity, quest prompts and returning to a save mid-task. Play through without DEV shortcuts from arrival to the clubhouse gathering, credits and free play.
+3. Review phone layouts, touch controls, sound and vibration. Test the Coastal Nine for shot distance, putting and pacing.
+4. Check normal ferry access and remove development travel for the release build. Verify saves and offline updates.
+5. Later ideas include optional shore discoveries, additional friendship conversations, island-specific HUD art with shared controls and multi-island golf.
+
+# Archipelago 0.252.0 - A little patience
+
+Extract over 0.222.0 through 0.251.0. Keep other files and saves.
+
+Crab pots show the remaining in-game time, with the full three hours unchanged. A pot already in motion takes priority on return, then a ready pot. The bait menu names food, shows stock and explains the cost. The journal covers braking and hauling.
+
+## Remaining work in suggested order
+
+1. Check how the first timber, sawing, camera and herb activities teach their controls.
+2. Check story continuity, quest prompts and returning to a save mid-task. Play through without DEV shortcuts from arrival to the clubhouse gathering, credits and free play.
+3. Review phone layouts, touch controls, sound and vibration. Test the Coastal Nine for shot distance, putting and pacing.
+4. Check normal ferry access and remove development travel for the release build. Verify saves and offline updates.
+5. Later ideas include optional shore discoveries, additional friendship conversations, island-specific HUD art with shared controls and multi-island golf.
+
+# Archipelago 0.251.0 - Under the stones
+
+Extract over 0.222.0 through 0.250.0. Keep other files and saves.
+
+Beach Help follows cleanup progress. A reminder appears in the journal during partial cleanup. Rock pool tips unlock when the last piece is bagged. On a first encounter the creature stays still for at least five seconds. Later encounters keep normal timing.
+
+Phone checks - open Help during cleanup, drag the final piece into the bag, slide a stone and drag a creature to the bucket. Check the hints on a small screen.
+
+# Archipelago 0.250.0 - At the pier
+
+Extract over 0.222.0 through 0.249.0. Keep other files and saves.
+
+The pier shows your rig, observation mode or reeling cue. Select Kit then Rods to compare your rods. Katie's upgrade hints follow project progress. Unrecorded fish keep their kit requirements secret. No change to fishing difficulty or prices.
+
+Phone checks - compare rods, try observing and cast with the last bait portion. Check header width while reeling.
+
+# Archipelago 0.249.0 - Market day
+
+Extract over 0.222.0 through 0.248.0 and replace matching files. Keep all other files and existing saves.
+
+Shared harbour colours and trim for shops, mailbox, kitchen and checklist. Standard shop rows explain coin shortfalls and inventory limits. Short screens use one scrollable ingredient row. Prices and recipes unchanged.
+
+Phone review - swipe through ingredients, add and remove one, check Cook, open mail and review the checklist. Test a purchase with a full pack.
+
+# Archipelago 0.248.0 - Packed for the crossing
+
+Extract over 0.222.0 through 0.247.0 and replace matching files. Keep all other files and existing saves.
+
+Warm storage trays, contrasting empty slots and a green active pocket. The backpack uses four columns below 375 CSS pixels and six otherwise. Selection ticks sit opposite category icons. The active selection control explains how to deselect stacks. Fish saved for a live request display the goal tag. No changes to storage capacities.
+
+Phone review: long press and scroll a full container, move stacks, check delivery highlights and return to the Key items pocket.
+
+# Archipelago 0.247.0 - Harbour conversations
+
+Extract over 0.222.0 through 0.246.0 and replace matching files. Keep all other files. Existing saves supported.
+
+Timber frames, warm paper, green speaker labels and sprigs on reply buttons bring conversations and journal menus closer to the harbour HUD. Compact layouts give dialogue the full card width. Longer conversations and replies share one scrolling area that returns to the top for each new line. Letters and newspapers retain their own stationery.
+
+Phone review: drag through a long conversation and select the last reply. Check journal, inventory and specialist menu layouts.
+
+# Archipelago 0.246.0 - Harbour lookout
+
+Extract over 0.222.0 through 0.245.0 and replace matching files. Keep all other files, including existing saves.
+
+One shared harbour header with timber, leaves and a rope rail, illustrated status icons and a perched gull. The gull blinks, turns and occasionally stretches its wing. Scene animation off or reduced motion makes it rest. Decorative canvases ignore touches. No change to island progression, button actions or saves.
+
+Phone checks: title width, menu, checklist badge, collection and backpack taps, and return from a ferry crossing.
+
+# Archipelago 0.245.0 - Watching the ripples
+
+Extract over 0.222.0 through 0.244.0 and replace matching files. Keep other files and existing saves.
+
+The first walk to the end of the fishing pier after updating triggers a passing thought about ripples. Casting controls remain in Things I’ve learnt. Kit now includes Rods before the bait unlock too. Select an owned rod between casts.
+
+Phone check: check the thought against the water and the timing of the first ripple.
+
+# Archipelago 0.244.0 - Things I’ve learnt
+
+Extract over 0.222.0 through 0.243.0. Replace matching files and keep all others. Existing saves supported.
+
+First-use guidance for fishing, crab pots, the notebook, cooking and photography. Help during rock pool cleanup repeats the current task. The journal now includes Things I’ve learnt, with reminders tied to progress. Saved catches point back to the dock mailbox.
+
+Phone review: check the first cast, cooking message, journal scrolling and pot controls on a narrow screen.
+
+# Archipelago 0.243.0 - Through your lens
+
+Extract over 0.222.0 through 0.242.0. Replace matching files and keep all others. Existing saves supported.
+
+Look for Photographed on a species in the field notebook. Open its card to see your saved pictures, island, in-game date and any special moment. Arrows appear when multiple saved photographs exist. Purchased prints remain separate. The album still keeps its usual selection of shots.
+
+Phone review: check image cropping, arrow spacing and scrolling back to the collection.
+
+# Archipelago 0.242.0 - Island notes
+
+Extract over 0.222.0 through 0.241.0. Replace matching files and keep all others. Existing saves supported.
+
+The field notebook lists visited islands on species and herb cards. Undiscovered species keep their identity hidden. Timing, gear and interaction hints are removed from the species cards. Recorded species retain field notes and available measurements. Little finds appears in the journal after collecting a coastal find or mineral.
+
+Phone review: tap an unknown entry, check long island names and return to your previous page.
+
+# Archipelago 0.241.0 - The Rock Pool Regatta
+
+Extract over an existing 0.222.0 through 0.240.0 installation. Replace matching files and keep all others.
+
+Once Pinewatch opens, catch a creature in the home rock pools and haul a home crab pot in either order. Even an empty pot counts. Read Shore finds in the journal and name the boat. This optional journal story uses no inventory space and does not affect ferry or quest progress. Test notification timing and journal layout on a phone.
+
+# Archipelago 0.240.0 - For the post
+
+Extract over an existing 0.222.0 through 0.239.0 installation, replacing matching files. Keep other files. No new save needed.
+
+Choose Save for request on a qualifying mackerel (25 cm or longer). If the fish was going to the neighbours, choosing the request means another fish is needed for their gift. The chosen fish stays in your bucket until you pack it at the dock mailbox. Automatic packing prioritises it even after reloading. Cooking and sales skip the saved fish while its request is live. Fish marked for sale no longer count as available for post.
+
+Phone review: check catch button spacing, the neighbour choice and the return to the dock mailbox.
+
+# Archipelago 0.239.0 - Turning tide
+
+Extract over 0.235 through 0.238 and replace matching files. Existing saves supported.
+Beach-first guidance, separate optional cleanup list, daily sand and tin memory, new finds, request and sale wording, Nat reunion, paired fish closeups, fireflies, title hens, beard options, fringe shading, warmer HUD and audio cues.
+Phone review: marker priority, tin detector, hair outlines, action sound balance and catch screen. Request catches still need packing in the mailbox. Existing beaches may need one new morning.
+
+# Archipelago 0.238.0 - Island colours
+
+Extract one cumulative update over the matching checkpoint (226–237 or 222–225). Replace matching files. No new save required.
+
+Five alternative cuts gain strand shading. The wavy bob is unchanged. Home, workshop and cottage get pixel roof markers. Four harbour horizons and fishing shorelines now feature island details, with ambient motion outside the casting area.
+
+Phone checks: compare hair in dialogue, building marker spacing, and coastal motion at the dock and while casting.
+
+# Archipelago 0.237.0 - A fair price
+
+Extract the smaller update over 0.226 through 0.236 or the larger one over 0.222 through 0.225. Replace matching files. No new save required.
+
+Choose what to sell at Katie’s or Bruce’s boat. Select carried items leaves chilled stock alone. One qualifying item per active request and a piece of driftwood for the landing kit stay out of ordinary sales. Bruce can buy fish set aside for him even after refrigeration. Jamie’s fixings appear at the top of Katie’s shop until delivered. Starter balance, fares, fish prices and rod mechanics unchanged.
+Phone checks: select individual items, scroll a full sale list and judge the starter rod after the two neighbour catches.
+
+# Archipelago 0.236.0 - The return crossing
+
+Extract the smaller update over 0.226 through 0.235 or the larger one over 0.222 through 0.225. Replace matching files. No new save required.
+
+Regular ferry: Mon, Wed, Fri and Sun 08:00 to noon. Call Nat at the dock from 08:00 until just before 21:00. A call reserves an hour of boarding beginning one hour later. Wait at the phone or return later. Regular postal rounds stay separate. Use the guest bed on Stuart’s island or camp at other away docks after hours. The survey skiff is independent. No DEV button or prototype caption. Player speech uses anchored mouth shapes with pauses.
+Phone checks: Nat’s approach after waiting, phone button reach, and player dialogue at normal speed.
+
 # Archipelago 0.235.0 - Around the table
 
 Extract the smaller update over 0.226 through 0.234 or the larger one over 0.222 through 0.225. Replace matching files. No new save required.

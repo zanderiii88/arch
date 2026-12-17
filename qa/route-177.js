@@ -1,4 +1,12 @@
 (()=>{
+ const dockNat236=()=>{
+  if(!scheduledBoat('ferry').scheduled){
+   assert.ok(callFerry45(),'Nat can take a call');economy.time+=60;
+  }
+  for(let n=0;n<75;n++)updateBoatMotions(.1);
+  assert.ok(ferryAvailable15(),'Nat docked');
+ };
+ 
  load(fixture);applyIsland13('home');close();show('game');intro=null;
  Object.assign(opening45(),{started:true,houseSeen:true,pineOpen:true});
  discovery116().kit=true;rodStory73().ready=true;
@@ -16,7 +24,7 @@
  moreHome65.onclick();$('home65-craft').click();$('craft-repairkit').click();
  assert.equal(materialCount('repairkit'),1);assert.ok(!canCraft('repairkit'));
  const reload=()=>{persist();load(JSON.parse(localStorage.getItem(KEY)));close();show('dock');};
- reload();assert.equal(storyPlan114().activity,'ferry');assert.equal(materialCount('repairkit'),1);assert.ok(openPassenger115());
+ reload();assert.equal(storyPlan114().activity,'ferry');assert.equal(materialCount('repairkit'),1);dockNat236();assert.ok(openPassenger115());
  $('landing177').click();const old=$('emberKit27').onclick;$('back177').click();old();
  assert.equal(materialCount('repairkit'),1);
  $('landing177').click();const give=$('emberKit27').onclick,coins=economy.coins;give();give();
@@ -24,6 +32,6 @@
  for(let i=0;dialogue15&&i<8;i++)$('conversationNext15').click();
  assert.equal(economy.coins,coins);assert.equal(island99(),'home');
  reload();assert.ok(allowedIsland45('emberstone'));assert.equal(materialCount('repairkit'),0);
- assert.ok(openPassenger115());assert.ok($('modalBody').innerHTML.includes('route115-emberstone'));
+ dockNat236();assert.ok(openPassenger115());assert.ok($('modalBody').innerHTML.includes('route115-emberstone'));
  console.log('Emberstone handover and reload passed');
 })();

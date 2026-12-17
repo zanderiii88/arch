@@ -1,4 +1,12 @@
 (()=>{
+ const dockNat236=()=>{
+  if(!scheduledBoat('ferry').scheduled){
+   assert.ok(callFerry45(),'Nat can take a call');economy.time+=60;
+  }
+  for(let n=0;n<75;n++)updateBoatMotions(.1);
+  assert.ok(ferryAvailable15(),'Nat docked');
+ };
+ 
  const click=id=>{assert.ok($(id),'Missing '+id);return $(id).click();};
  const save=()=>JSON.parse(localStorage.getItem(KEY));
  const dismiss=()=>{if(dialogue15)endDialogue15(false);close();};
@@ -28,7 +36,7 @@
  pineReady13=reedReady19=emberReady27=true;
  coveArt129.ready15=skiffArt129.ready15=stuartIslandArt130.ready15=true;
  openDock15();dismiss();
- assert.equal(startCrossing13('reedhaven'),false);
+ dockNat236();assert.equal(startCrossing13('reedhaven'),false);
  assert.equal(startCrossing13('pinewatch'),true);
  const before=economy.coins;
  click('sail115');
@@ -36,7 +44,7 @@
  persist();const from=save();load(from);show('game');
  assert.equal((routine.activeIsland||'home'),'home');assert.equal(trip90,null);
  assert.equal(economy.coins,before);
- openDock15();dismiss();startCrossing13('pinewatch');click('sail115');land();
+ openDock15();dismiss();dockNat236();startCrossing13('pinewatch');click('sail115');land();
  assert.equal(routine.activeIsland,'pinewatch');
  assert.equal(economy.coins,before);
  assert.equal(meetJamie46(),true);dismiss();
@@ -73,7 +81,7 @@
  assert.ok(deliverPart47('ben'));dismiss();assert.ok(beginCelebration47());click('skipCelebrate47');assert.ok(dialogue15.lines.join().includes('spare boards'));dismiss();assert.ok(!commitProject47());
  project47().celebrationSeen=true;pineHelp42().cutPending=false;
  economy.coins=25;
- openDock15();dismiss();startCrossing13('reedhaven');click('sail115');
+ openDock15();dismiss();dockNat236();startCrossing13('reedhaven');click('sail115');
  assert.equal(economy.coins,25);land();
  assert.equal(routine.activeIsland,'reedhaven');assert.equal(economy.coins,20);
  land();assert.equal(economy.coins,20);
@@ -113,12 +121,12 @@
  assert.equal(mainQuest97().id,'landing164');
  applyIsland13('home',{x:142,y:351});openDock15();dismiss();
  assert.equal(confirmStuartFerry132(),false);
- openPassenger115();click('boardSkiff129');
+ dockNat236();openPassenger115();click('boardSkiff129');
  close();assert.equal(onStuartIsland130(),true);assert.equal(dockScene26,null);
  assert.equal(storyTarget114().id,'stuartIsland130-survey');
  assert.equal(rowHome130(),true);
  assert.equal(screen,'dock');assert.ok(dockScene26);
- openPassenger115();click('boardSkiff129');openCove129();
+ dockNat236();openPassenger115();click('boardSkiff129');openCove129();
  for(const find of coveFinds129)click('checkCove129-'+find.id);
  click('secureCove129');close();assert.equal(storyTarget114().id,'stuartIslandBack130');rowHome130();
  briefNat129();click('saveCoveBrief129');close();
@@ -129,13 +137,13 @@
  assert.equal(confirmStuartFerry132(),false);
  openSounding131();
  for(const reading of landingReadings131.slice(1))click('landingSound131-'+reading.id);
- close();openPassenger115();click('boardSkiff129');openCove129();
+ close();dockNat236();openPassenger115();click('boardSkiff129');openCove129();
  assert.equal(storyTarget114().id,'stuartIsland130-survey');
  const once=$('repairLanding131').onclick;
  assert.equal(click('repairLanding131'),true);
  assert.equal(once(),false);assert.equal(timber43().boards,0);
  close();rowHome130();
- assert.equal(confirmStuartFerry132(),true);click('sailStuart132');
+ dockNat236();assert.equal(confirmStuartFerry132(),true);click('sailStuart132');
  assert.equal(stuartRoute132(),false);
  land();assert.equal(stuartRoute132(),true);assert.equal(economy.coins,20);
  close();
@@ -144,7 +152,7 @@
  assert.equal(screen,'dock');assert.ok(dockScene26);
  const oldTime=dockScene26.time;updateLocal15(.1);assert.ok(dockScene26.time>oldTime,'Dock should tick after the ferry returns');
  assert.equal(mainQuest97().id,'clubhouse164');
- assert.equal(confirmStuartFerry132(),true);click('sailStuart132');land();
+ dockNat236();assert.equal(confirmStuartFerry132(),true);click('sailStuart132');land();
  assert.equal(economy.coins,15);
  close();
  // Use the real local route and noticeboard buttons through the end of the story.
@@ -172,12 +180,12 @@
  assert.equal(screen,'game');assert.equal(routine.activeIsland,'home');
  assert.equal(economy.coins,15);
  assert.equal(mainQuest97().title,'Back to island life');
- openDock15();dismiss();motions.ferry={phase:'docked',progress:1};
+ openDock15();dismiss();dockNat236();
  talkNpc('nell');
  assert.ok(dialogue15?.lines.some(line=>line.includes('Euan did catch me smiling')));
  dismiss();
  assert.ok(routine.natPhoto223);
- load(JSON.parse(localStorage.getItem(KEY)));close();show('game');openDock15();dismiss();motions.ferry={phase:'docked',progress:1};
+ load(JSON.parse(localStorage.getItem(KEY)));close();show('game');openDock15();dismiss();dockNat236();
  assert.ok(routine.natPhoto223);talkNpc('nell');assert.ok(dialogue15&&!dialogue15.lines.some(line=>line.includes('Euan did catch me smiling')));dismiss();
  assert.equal(devVisit49,false);
  console.log('Passed fresh-save gates, free first crossing, settled fare on reload, partial soundings, single-use boards, trial, both dock returns, clubhouse entrance, credits and Nat’s post-story dialogue.');

@@ -1,0 +1,20 @@
+(()=>{
+ buildGrid();ready=true;load(fixture);close();applyIsland13('home');show('game');intro=null;
+ const body=()=>$('modalBody').innerHTML;
+ research16().seen.otter=true;studio183().copies['euan:otter']=cataloguePhoto19('otter');
+ reedState19().photos={};routine.fieldPhotos126={};
+ openSpecies48('otter');assert.ok(!$('backCollection48').innerHTML.includes('image243'));close();
+ const site=fieldSites126.home;
+ reedState19().photos.otter={...cataloguePhoto19('otter'),day:2,quality:1};
+ fieldPhotos126().home={species:'otter',aimX:site.x,aimY:site.y,x:site.x,y:site.y,island:'home',quality:2,pose:1,day:4};
+ const coins=economy.coins;
+ persist();load(JSON.parse(localStorage.getItem(KEY)));show('game');close();
+ assert.ok(openBook101());assert.ok(body().includes('Photographed'));
+ $('bookEntry101-otter').click();assert.ok($('caption243').textContent.includes('5 Jun · Special moment'));
+ const next=$('newer243').onclick;assert.ok(next());assert.ok($('caption243').textContent.includes('Reedhaven · 3 Jun'));
+ $('older243').click();assert.ok($('caption243').textContent.includes('5 Jun'));
+ $('backCollection48').click();assert.equal(next(),false);assert.equal(bookView101.land,'home');
+ close();delete fieldPhotos126().home;openSpecies48('otter');assert.ok($('backCollection48').innerHTML.includes('image243'));assert.ok(!$('backCollection48').innerHTML.includes('older243'));
+ assert.equal(economy.coins,coins);
+ console.log('No photo, two locations, one photo, save reload, page return and stale controls passed.');
+})();

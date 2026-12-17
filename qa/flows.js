@@ -15,7 +15,7 @@
   click('returnTopic143');
  };
  buildGrid=()=>{for(const spot of spots)spot.dest={x:spot.x,y:spot.y};};
- assert.equal(window.archipelagoBuild,'0.235.0');
+ assert.equal(window.archipelagoBuild,'0.239.0');
  const studioFrame=window.RowieStudio162.studioFrame;
  assert.equal(studioFrame(650,false).logo,0);
  assert.equal(studioFrame(1200,false).logo,1);
@@ -285,7 +285,7 @@
  close();
 
  // Nat at the landing keeps ferry choices. Euan at the hide keeps the wildlife options.
- routine.activeIsland='home';show('dock');motions.ferry={phase:'docked',progress:1};
+ routine.activeIsland='home';show('dock');opening45().recall={island:'home',arrives:absoluteMinute(),leaves:absoluteMinute()+60};motions.ferry={phase:'docked',progress:1};
  talkNpc('nell');
  selectChat();
  readStory();

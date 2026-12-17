@@ -1,12 +1,3 @@
-# Playthrough priorities
-
-1. Back up Main. Use Story test with DEV off and a custom name. Check arrival, shack, beach kit, rod, two catches, sleep and the first ferry. Try Woodland early; no visitor.
-2. Follow the timber project to Reedhaven. Check the three doubloons, shop supplies, ten boards and fare are attainable without confusing time gates.
-3. Restore the waterway and boardwalk. Accept Euan's carving, craft a landing kit, give it to Nat at home, then visit Emberstone. Restore the spring and share supper.
-4. Return to the home clearing. Check the hood and name reveal, leave and resume, then visit again on two later days. Check the cove survey, soundings, two spare boards and ferry trial.
-5. On the clubhouse noticeboard, accept Nat's invitation, choose a guestbook memory, follow the petals into the woods, watch the credits and reload at home. Verify photograph, journal and free play.
-6. Prioritise any blocked steps, save loss, mobile controls and offline update issues over new features. Keep optional memories optional.
-
 # Ending plan - A light in every window
 
 The ending should answer the question raised by the opening. Hannah begins by getting one house habitable. By the end she has a place among the people across the water, and they have a place with each other.
@@ -342,6 +333,6 @@ The user has uploaded 0.114. All new upload ZIPs are cumulative from 0.114, repl
 
 Next is the agreed moving-target reel control: generous finger target, efficient reeling while tracked, slower reeling elsewhere, species differences and tension management. Preserve protected gift accounting and native rod/bait gates. Spinning reel remains only a possible later DEV experiment. Golf stays deferred until after Stuart. Continue pending phone Story-test feedback, complete sofa poses and later friendships/earned memories. No automatic push/deploy or final-readiness claim.
 
-Next art pass: show more seat depth and top surfaces on the front armchair to match the elevated view of the side sofa. Prioritise story first.
+## Future island HUD themes
 
-Hair review deferred: compare every cut against Hannah’s wavy bob in motion. Prioritise progression and activities first.
+Deferred by request. Keep the shared harbour for now. Later give each island its own matching materials, local foliage and decorative details while preserving control positions, behaviour, accessibility and motion preferences.

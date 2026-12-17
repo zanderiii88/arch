@@ -1099,3 +1099,174 @@ details.field180 summary{cursor:pointer;font-size:20px;color:#24584b;padding:7px
 .kitchen38 .recipe-cost38 .portion220{flex:none;display:inline-flex;align-items:center;gap:3px;min-width:54px;min-height:0;height:100%;padding:1px 6px;border:1px solid #99734a;border-radius:14px;background:#fff4d3;color:#56412c;box-shadow:none}
 .kitchen38 .recipe-cost38 .portion220.added220{opacity:1;background:#d6efbf;color:#245b3c}
 .kitchen38 .recipe-cost38 .portion220.short40{background:#f8d5bc;color:#893f24}
+
+/* Tide: carved rails and warm paper */
+#game>.game-head{background:linear-gradient(#487969,#38695d);box-shadow:inset 0 -3px #73422c,inset 0 -6px #e5b977,inset 0 -9px #955a37}
+#game #islandTitle{color:#fff2cd;text-shadow:1px 2px #234a43}
+#app #lifeHUD{background:linear-gradient(#f5d494,#fff2cf 12%,#ffebbd 85%,#deb171);box-shadow:inset 0 -3px #935635,0 2px #50332645;color:#563922}
+#lifeHUD :is(#checklistToggle,#globalPack,#journal),#app #modalBody .action{border-radius:15px 12px 16px 12px;border:2px solid #a66b40;box-shadow:inset 0 2px #fff8da88,0 2px #70422e}
+#app #journalUpdate161{font-size:clamp(18px,5vw,22px);background:#ffedbd;color:#59341f;border:3px solid #895231;padding:9px 18px;border-radius:12px 8px;box-shadow:inset 0 0 0 2px #efbf74,0 4px #45271944}
+#app #modalBody :is(#mailCatch170,#castAgain.match239){background:#ffda78;color:#503318;border:3px solid #a46024;box-shadow:inset 0 0 0 3px #ffefae,0 3px #744021;font-size:21px}
+#beachRefresh[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){
+ #journalUpdate161.visible{animation:unroll239 .34s ease-out}
+ @keyframes unroll239{from{clip-path:inset(0 43%);opacity:.25}to{clip-path:inset(0);opacity:1}}
+}
+
+/* Harbour, shared by all maps */
+#game>.game-head{position:relative;background:#64b9cc;box-shadow:none;border-radius:0;padding:4px 6px 10px 18px}
+#deck246,#bird246{position:absolute;pointer-events:none;image-rendering:pixelated}
+#deck246{top:0;left:0;width:100%;height:64px}
+#bird246{right:60px;top:0;width:42px;height:36px}
+#game>.game-head>div{position:relative;max-width:calc(100% - 130px)}
+#game #islandTitle{max-width:100%;font-size:clamp(19px,6vw,24px)!important;color:#fff4cc;text-shadow:0 2px #572a1e,1px 1px #592b1f}
+#game #pause{position:relative;color:#ffefbb;filter:drop-shadow(0 2px #643823)}
+#app #lifeHUD{background:repeating-linear-gradient(178deg,transparent 0 8px,#c4813324 9px,transparent 11px),linear-gradient(#ffd38a,#ffedbb 30%,#ffda94 85%,#e6a560);box-shadow:inset 0 -3px #92512e,inset 0 -5px #ecaa5d,0 2px #56331d50}
+#lifeHUD #lifeClock .clock-date71{color:#475e39}
+#app #lifeHUD #checklistToggle,#app #lifeHUD #collectionToggle101,#app #lifeHUD #globalPack{background-color:#ffdc94;background-image:url(assets/harbour-246.png);background-size:314px 314px;background-repeat:no-repeat;border:2px solid #94552e;border-radius:12px;box-shadow:inset 0 2px #fff4bf,0 2px #713818;min-height:42px!important;height:42px;transform:translateY(-2px)}
+#app #lifeHUD #checklistToggle{background-position:-163px -219px}
+#app #lifeHUD #collectionToggle101{background-position:-215px -219px}
+#app #lifeHUD #globalPack{background-position:-266px -219px}
+#app #lifeHUD button svg{opacity:0}
+#app #lifeHUD #checklistToggle b{background:#ffc447;color:#562610;border:1px solid #894522;font-size:12px;line-height:16px;min-width:18px;top:-4px;right:-4px}
+#app #lifeHUD button:active{filter:brightness(.9)}
+#app #travelToggle71{background:linear-gradient(#fff0bf,#ffd184);color:#543928;border:2px solid #965a31;box-shadow:0 2px #774527}
+#app #lifeHUD #checklistToggle{margin-left:auto}
+#app #lifeHUD #globalPack{margin-left:0}
+#app #lifeHUD label progress{width:clamp(16px,7vw,36px)}
+#app #lifeHUD .need-icon{display:block;width:20px;height:22px;flex-shrink:0;background:url(assets/harbour-246.png) -69px -231px/314px 314px no-repeat;border-radius:48%}
+#app #lifeHUD .need-icon:not(.food-symbol){background-position:-116px -231px}
+#app #lifeHUD .need-icon svg{opacity:0}
+@media(max-width:340px){#app #lifeHUD label progress{width:14px}}
+#app #lifeHUD .need-icon.food-symbol{clip-path:polygon(14% 19%,34% 2%,74% 0,100% 20%,100% 68%,77% 79%,40% 76%,16% 59%);transform:translate(-2px,3px)}
+#app #lifeHUD .need-icon:not(.food-symbol){clip-path:polygon(41% 0,57% 0,84% 32%,76% 62%,47% 73%,15% 65%,10% 35%);transform:translateY(3px)}
+
+/* Harbour timber and paper. Keep letter and newspaper stationery intact. */
+#app{--timber247:linear-gradient(178deg,#f9c178 0 5%,#b36c3b 6% 17%,#a75c30 20% 42%,#95502a 44% 68%,#834224 70% 92%,#582c1e 94%);--paper247:linear-gradient(112deg,#fff5d6,#ffedc4 75%,#ffe1a3);--key247:linear-gradient(#fff3c7,#ffdc92 79%,#e5a459)}
+#conversation15 .conversation-box15,#modal:not(.mail-reading):not(.paper-article)>.modal-card.paper,#app #welcomeDialogue{
+ border-image:none;border:7px solid transparent;border-radius:20px 17px 22px 18px;
+ background:var(--paper247) padding-box,var(--timber247) border-box;
+ box-shadow:0 3px 0 1px #592f20,inset 0 0 0 2px #e6ae65,0 6px 10px #34231844;color:#513724
+}
+#app #conversation15{display:flex;flex-direction:column;max-height:calc(var(--app-height69,100vh) - 42px - env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;pointer-events:auto;padding-top:6px;padding-bottom:7px}
+#conversation15 .conversation-box15{flex:none;grid-template-columns:68px minmax(0,1fr) 38px!important;row-gap:7px!important;padding:10px 12px!important}
+#conversation15 #conversationPortrait15{width:68px!important;height:76px!important;border:3px solid #92532d!important;border-image:none!important;border-radius:15px 12px;background:linear-gradient(#a4ceba,#e5efc5)!important;box-shadow:inset 0 2px #fff5cf,0 2px #67381f}
+#conversation15 #conversationName15{color:#fff6da!important;background:linear-gradient(#528067,#366352);border:2px solid #305843;border-radius:10px 13px 10px 12px;padding:3px 10px;font-size:19px!important;box-shadow:inset 0 2px #86a77c,0 2px #bb894b}
+#conversation15 #conversationNext15{max-height:none;overflow:visible!important;overflow-wrap:anywhere;color:#493323;padding:0 0 8px!important;touch-action:pan-y}
+#conversation15 #conversationNext15 i{color:#396745;bottom:3px}
+#conversation15 #conversationChoices15{flex:none;touch-action:pan-y}
+#conversation15 #conversationChoices15 button,#app #modalBody .journal-card77,#app #modalBody button[class="action"],#app #conversationClose15,#app #closeModal{
+ background:var(--key247);border:2px solid #92502c;border-radius:14px 11px 15px 12px;color:#50351e;box-shadow:inset 0 2px #fff7d7,0 2px #65391e
+}
+#conversation15 #conversationChoices15 button{padding-left:36px;position:relative;overflow-wrap:anywhere;touch-action:pan-y}
+#conversationChoices15 button:before{content:'';position:absolute;left:6px;top:calc(50% - 8px);width:27px;height:17px;background:url(assets/ui-sprig-v65.svg) center/contain no-repeat}
+#app #modalBody .journal-card77 small{color:#4c5335}
+#app #modalTitle{color:#57361f}
+#app #modalKicker{color:#41674e}
+#app #modalBody .journal-card77:active,#conversation15 #conversationChoices15 button:active{box-shadow:inset 0 2px #bb7b43}
+@media(max-width:380px),(max-height:540px){
+ #conversation15 .conversation-box15{grid-template-columns:53px minmax(0,1fr) 38px!important;gap:6px!important}
+ #conversation15 #conversationPortrait15{width:53px!important;height:57px!important;grid-row:1}
+ #conversation15 #conversationNext15{grid-column:1/4}
+ #conversation15 #conversationText15{font-size:18px}
+}
+#app #conversationChoices15 button.gold{background:linear-gradient(#ffdf81,#f6bb55);color:#4c301c}
+#app #conversationChoices15 button:focus-visible{outline:3px solid #246550;outline-offset:-4px}
+#app #conversationClose15,#app #closeModal{line-height:1;padding:0}
+
+/* Harbour storage */
+#modal.inventory65 .modal-card.paper{border-width:7px!important;max-height:calc(var(--app-height69,100vh) - 16px)!important}
+#modal.inventory65 .inventory-container{
+ background:linear-gradient(175deg,#ffdf9f,#efbd74)!important;border:2px solid #96532c!important;border-radius:15px!important;box-shadow:inset 0 2px #fff1c3,0 2px #733f24!important;padding:6px!important
+}
+#modal.inventory65 .inventory-container h3{color:#57371f;min-height:30px;height:auto;padding:0 3px;white-space:normal;line-height:1.15}
+#modal.inventory65 .inventory-container h3 small{color:#503b27;flex:none}
+#modal.inventory65 .inventory-slot,#modal.inventory65 .inventory-tile{border-radius:10px!important;min-height:44px!important;height:clamp(44px,13vw,58px)!important;aspect-ratio:auto!important}
+#modal.inventory65 .inventory-slot{background:#e8b972!important;box-shadow:inset 1px 2px 0 #b97d45!important;border:1px solid #c58d50!important}
+#modal.inventory65 .inventory-tile{background:var(--paper247)!important;border-color:#a56639!important;box-shadow:inset 0 2px #fffbe9!important}
+#modal.inventory65 .inventory-tile>b{background:#fff3cf!important;color:#492f1e!important;border-radius:5px}
+#modal.inventory65 .inventory-tile.eligible{background:#ffde76!important;border-color:#825117!important}
+#modal.inventory65 .inventory-tile.spoiled{background:#e9c1a2!important;border-color:#933b27!important}
+#modal.inventory65 .inventory-tile.selected,#modal.inventory65 .inventory-tile.batch-selected91{background:#ddedb9!important;border-color:#286044!important;outline:2px solid #347454!important;outline-offset:-3px}
+#modal.inventory65 .inventory-tile.batch-selected91:after{left:auto;right:0;top:0;z-index:3;line-height:17px;background:#24583e}
+#modal.inventory65 .inventory-tile>i{left:auto;right:0;top:0}
+#modal.inventory65 .inventory-tile[aria-pressed]{touch-action:pan-y!important}
+#modal.inventory65 .inventory-detail{border-radius:12px;background:#fff4d7!important}
+#modal.inventory65 #batchToggle91,#modal.inventory65 .batch-actions91 button{background:var(--key247);color:#4c311f;border:2px solid #95603a;border-radius:12px;min-height:42px;padding:5px 8px}
+#modal.inventory65 #batchToggle91{flex:none}
+#modal.inventory65 #batchToggle91[aria-pressed=true],#modal.inventory65 #batchMove91{background:linear-gradient(#568469,#316148);color:#fffbe6;border-color:#284e3b}
+#modal.inventory65 #batchBin91{color:#832e1f;background:#ffdfc7}
+#modal.inventory65 .batch-toolbar91 small{color:#574026;font-size:14px}
+#modal.inventory65 .batch-actions91 select{max-width:120px}
+#modal.inventory65 .inventory-container.drop-ready{border-color:#295936!important;background:#cde4a7!important}
+#modal.inventory65 .inventory-grid,#modal.inventory65 .catch-pocket-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+@media(max-width:374px){
+ #modal.inventory65 .inventory-grid,#modal.inventory65 .catch-pocket-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+#modal.inventory65 .inventory-container .mini-note{font-size:15px!important;color:#684222!important}
+#modal.inventory65 .pocket-tabs98 button[aria-pressed="true"]{background:linear-gradient(#567d62,#345f4e);border-color:#2f543d;color:#fff6da}
+#modal.inventory65 .pocket-tabs98 button{border-radius:12px}
+#modal.inventory65 .batch-toolbar91 small{padding-left:5px}
+
+/* At the pier */
+#app .store-balance,#app #requestChecklist .checklist-head{background:linear-gradient(#507e65,#345d49);color:#fff6d8;border:2px solid #30513e;box-shadow:inset 0 2px #91a477,0 2px #ad7440;border-radius:12px;padding:7px 10px}
+#app .store-balance{flex-wrap:wrap;font-size:18px}
+#app .store-balance small{font-size:15px;color:#fff5cb}
+#app .store-item,#app #modal .mail-card87,#app #requestChecklist .quest97{border:2px solid #af7040;border-radius:14px 11px 14px 12px;background:var(--paper247);box-shadow:inset 0 2px #fffce9,0 2px #bd8047;color:#4d321e}
+#app .store-item{grid-template-columns:46px minmax(0,1fr) auto;gap:7px;padding:8px 6px;margin:5px 0}
+#app .store-item>*{min-width:0;overflow-wrap:anywhere}
+#app .store-item>:first-child{max-width:46px;justify-self:center}
+#app .store-item b{font-size:17px}
+#app .store-item small,#app #modal .mail-card87 small{font-size:15px;line-height:1.25;color:#5f472a}
+#app .store-item .why249{color:#8a3626;font-weight:bold}
+#app .store-item button,#app .mail-tabs button,#app .kitchen-tabs38 button,#app #closeChecklist,#app #sideRequests97 summary{background:var(--key247);color:#523019;border:2px solid #91502d;border-radius:12px;box-shadow:inset 0 2px #fff8d6,0 2px #784127;font-size:17px}
+#app .store-item button{min-height:44px;padding:5px;min-width:55px;max-width:85px}
+#app .store-item button:disabled{background:#eee1c2;color:#705a40;opacity:1;border-color:#aa9471;box-shadow:none}
+#app .mail-tabs button{min-width:0;min-height:44px;gap:4px;padding:4px}
+#app .mail-tabs button[aria-pressed=true],#app .kitchen-tabs38 button[aria-pressed=true],#app #modal .kitchen38 .recipe-book38 button[aria-pressed=true],#app #modalBody button[id^="item237-"][aria-pressed=true]{background:linear-gradient(#517e64,#345d49)!important;color:#fff6d8!important;border-color:#30513e!important;box-shadow:inset 0 2px #91a477!important}
+#app .mail-tabs b{color:#552b12}
+#app #modal .mail-card87{margin-bottom:6px;text-align:left}
+#app #modal .mail-card87[data-read=false]{background:linear-gradient(#fff1c1,#ffda87);border-left:6px solid #b56422}
+#app #modal .mail-card87[data-read=true]{background:#eeefd3;border-color:#889364}
+#app #modal .mail-card87 b{overflow-wrap:anywhere;font-size:17px}
+#app #closeChecklist{min-width:42px;min-height:42px;padding:4px}
+#app #requestChecklist{border-color:#774124;top:calc(113px + env(safe-area-inset-top));max-height:calc(var(--app-height69,100vh) - 130px - env(safe-area-inset-top) - env(safe-area-inset-bottom));padding:10px}
+#app #requestChecklist .quest97{padding:11px;overflow-wrap:anywhere}
+#app #requestChecklist #openingTask45{border-left:5px solid #426f55}
+#app #requestChecklist #sideRequests97 summary{padding:10px}
+#app #requestChecklist .quest97 strong{color:#365e46}
+#app #modal.kitchen-full38 .modal-card{height:calc(var(--app-height69,100vh) - 12px);max-height:calc(var(--app-height69,100vh) - 12px)}
+#app #modal.kitchen-full38 #modalBody{overflow-y:auto;overscroll-behavior:contain}
+#app #modal.kitchen-full38 .cook-status38{line-height:1.18;justify-content:center;color:#53371e;font-size:16px}
+#app #modal.kitchen-full38 .recipe-book38 button,#app #modal.kitchen-full38 .cook-ingredient38{background:var(--paper247);border:2px solid #b57c43;border-radius:12px;color:#50361e;box-shadow:inset 0 2px #fff8d9}
+#app .kitchen-tabs38 button{font-size:15px;min-width:0}
+#app #modal.kitchen-full38 .cook-start38:not(:disabled){background:var(--key247);color:#4e301c}
+@media(max-height:680px){
+#app #modal.kitchen-full38 .kitchen-shelves38{grid-template-rows:minmax(0,1fr)!important;grid-auto-columns:86px}
+#app #modal.kitchen-full38 .kitchen38{grid-template-rows:86px 32px minmax(104px,1fr) 100px 36px 44px!important;gap:4px}
+#app #modal.kitchen-full38 .cook-status38{height:auto!important;max-height:none!important}
+}
+
+#app #modal .rod250{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:7px;align-items:center;text-align:left;width:100%;padding:10px 8px;white-space:normal;background:var(--paper247);border:2px solid #ac713c;color:#50361e;border-radius:14px;margin:6px 0}
+#app #modal .rod250 svg{width:32px;height:36px}
+#app #modal .rod250 b{font-size:18px}
+#app #modal .rod250 small{display:block;font-size:15px;line-height:1.15;margin-top:4px;color:inherit;font-weight:400}
+#app #modal .rod250 strong{font-size:15px}
+#app #modal .rod250[aria-pressed=true]{background:#38634d;color:#fff6d9;border-color:#244633;text-shadow:none}
+
+#app #potChoices25{background:var(--paper247);border:3px solid #95572c;border-radius:18px;box-shadow:inset 0 2px #fff7cf,0 4px #63371e}
+#app #potChoices25 .pot-note25{margin:3px 0;font-size:17px;line-height:1.15;color:#50341f}
+#app #potChoices25 .pot-bait25{display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
+#app #potChoices25 .pot-bait25 button{display:grid;grid-template-columns:38px minmax(0,1fr) auto;height:auto;padding:5px 9px;background:var(--paper247);color:#53371f;border:2px solid #b67a41;border-radius:12px;text-align:left;font-size:17px}
+#app #potChoices25 .pot-bait25 button span{position:static}
+#app #potChoices25 .pot-bait25 strong{color:#38634d}
+#app #potChoices25 #potBaitBack25{order:-1;min-height:44px;background:#38634d;color:#fff5d7}
+#app #potChoices25 .pot-bait25 .food-values45{display:none}
+#app #potChoices25 .pot-bait25 .food-icon45{width:36px;height:36px;align-items:center}
+#app #potChoices25 .pot-bait25 .item-art{width:34px;height:34px}
+#app #potChoices25 .pot-bait25{flex:none}
+#app #potChoices25 .pot-bait25 button{touch-action:pan-y}
+
+#app #modal #cutCue253{margin:6px 0;padding:7px 9px;border-radius:12px;background:#365f4b;color:#fff6d9;text-align:center;font-size:17px;line-height:1.2}
+#app #modal .saw-buttons43 button:disabled{opacity:.45}
+#app #modal .saw-status43 span{font-size:15px;line-height:1.2}

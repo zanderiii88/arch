@@ -10,6 +10,6 @@
  const prior=economy.records.goby.count;const first=catchOne('goby');assert.equal(economy.records.goby.count,prior+1);assert.ok(first);assert.ok(!bucket.includes(first));close();assert.ok(!bucket.includes(first));
  const next=catchOne('goby');$('keep174').click();assert.ok(bucket.includes(next));
  const trade=catchOne('goby');$('trade174').click();assert.ok(bucket.includes(trade)&&trade.forBruce174);
- const oldBoat=boatState;boatState=id=>({...oldBoat(id),active:true});showStore('trader');const sell=$('sale174');assert.ok(sell);const before=economy.coins;sell.click();assert.ok(economy.coins>before);const after=economy.coins;sell.click();assert.equal(economy.coins,after);assert.ok(!bucket.includes(trade));assert.ok(bucket.includes(next));boatState=oldBoat;
+ close();show('dock');const oldBoat=boatState;boatState=id=>({...oldBoat(id),active:true});showStore('trader');const sell=$('sale174');assert.ok(sell);const before=economy.coins;sell.click();assert.ok(economy.coins>before);const after=economy.coins;sell.click();assert.equal(economy.coins,after);assert.ok(!bucket.includes(trade));assert.ok(bucket.includes(next));boatState=oldBoat;
  console.log('Two simultaneous ripples and a quiet interval; ordinary release on close; keep; mark, sell once, keep unrelated catch.');
 })()

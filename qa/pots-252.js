@@ -1,0 +1,21 @@
+(()=>{
+ buildGrid();ready=true;load(fixture);close();applyIsland13('home');show('game');intro=null;
+ routine.pots=freshPots();routine.potGear25=freshGear25();economy.time=954.3;
+ for(const k in foodTypes)economy.stock[k]=0;
+ const enter=()=>{openPots();for(let i=0;i<26;i++)updatePots25(.1);};
+ const panel=()=>$('potChoices25').innerHTML;
+ enter();choosePot25(1);$('potAddBait25').click();assert.ok(panel().includes('fridge'));
+ economy.stock.bread=2;economy.stock.fruit=1;economy.stock.water=3;renderPotControls25();
+ assert.ok(panel().includes('potFood25-bread')&&!panel().includes('potFood25-water'));
+ console.log(JSON.stringify({k:'bait',body:panel()}));
+ $('potFood25-bread').click();assert.equal(economy.stock.bread,1);assert.ok(!baitPotGame25('bread'));
+ const run=phase=>{potAssist25=true;for(let n=0;n<600&&potScene25.phase===phase;n++)updatePots25(.05);};
+ run('lowering');assert.equal(potScene25.phase,'landing');for(let i=0;i<16;i++)updatePots25(.1);
+ assert.ok(panel().includes('3h left'));economy.time+=179.5;updatePots25(.1);
+ assert.ok(panel().includes('1m left'));assert.ok(!beginHaul25());
+ leavePots25();load(JSON.parse(localStorage.getItem(KEY)));close();show('game');economy.time+=1;enter();
+ assert.equal(potScene25.index,1);assert.ok(panel().includes('Ready to bring up'));
+ assert.ok(beginHaul25());run('raising');assert.equal(potScene25.phase,'catch');
+ assert.ok(claimPot25(false));assert.ok(!claimPot25(false));assert.equal(routine.pots[1],null);
+ console.log('Bait, overnight wait, reload, ready pot, haul and single claim passed');
+})();
