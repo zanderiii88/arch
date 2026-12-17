@@ -29,7 +29,9 @@
    for(const id of ['mini','jamie','stuart'])routine.guests229[id]={day:0,choice};
    routine.stream228={begun:true,told:true,leaf:choice?'green':'gold'};
   }
+  if(rich)routine.letters266={nell:{day:1,state:'done'}};
   assert.ok(beginGathering162());
+  assert.equal(body().includes('yellow button'),rich);
   if(rich)assert.ok(body().includes(choice?'mystery grocer':'blue enamel'));
   click('gatheringNext162');
   if(rich)assert.ok(body().includes(choice?'biscuits':'carrot'));

@@ -1134,12 +1134,13 @@ details.field180 summary{cursor:pointer;font-size:20px;color:#24584b;padding:7px
 #app #lifeHUD #checklistToggle{margin-left:auto}
 #app #lifeHUD #globalPack{margin-left:0}
 #app #lifeHUD label progress{width:clamp(16px,7vw,36px)}
-#app #lifeHUD .need-icon{display:block;width:20px;height:22px;flex-shrink:0;background:url(assets/harbour-246.png) -69px -231px/314px 314px no-repeat;border-radius:48%}
-#app #lifeHUD .need-icon:not(.food-symbol){background-position:-116px -231px}
+#app #lifeHUD .need-icon{display:block;width:20px;height:22px;flex-shrink:0;background:url(assets/harbour-246.png) -72px -224.5px/313.5px 313.5px no-repeat;border-radius:0}
+#app #lifeHUD .need-icon:not(.food-symbol){background-position:-115px -224.5px}
 #app #lifeHUD .need-icon svg{opacity:0}
 @media(max-width:340px){#app #lifeHUD label progress{width:14px}}
-#app #lifeHUD .need-icon.food-symbol{clip-path:polygon(14% 19%,34% 2%,74% 0,100% 20%,100% 68%,77% 79%,40% 76%,16% 59%);transform:translate(-2px,3px)}
-#app #lifeHUD .need-icon:not(.food-symbol){clip-path:polygon(41% 0,57% 0,84% 32%,76% 62%,47% 73%,15% 65%,10% 35%);transform:translateY(3px)}
+/* Native 1254px atlas. Keep the stem and leaf clear of the adjacent meter. */
+#app #lifeHUD .need-icon.food-symbol{clip-path:polygon(4% 45%,15% 30%,38% 24%,39% 13%,54% 15%,66% 3%,95% 3%,95% 22%,89% 29%,98% 42%,98% 68%,82% 90%,68% 98%,33% 98%,14% 83%,4% 64%)}
+#app #lifeHUD .need-icon:not(.food-symbol){clip-path:polygon(45% 11%,57% 11%,76% 36%,87% 59%,84% 80%,65% 96%,38% 96%,20% 84%,15% 64%,25% 38%)}
 
 /* Harbour timber and paper. Keep letter and newspaper stationery intact. */
 #app{--timber247:linear-gradient(178deg,#f9c178 0 5%,#b36c3b 6% 17%,#a75c30 20% 42%,#95502a 44% 68%,#834224 70% 92%,#582c1e 94%);--paper247:linear-gradient(112deg,#fff5d6,#ffedc4 75%,#ffe1a3);--key247:linear-gradient(#fff3c7,#ffdc92 79%,#e5a459)}
@@ -1270,3 +1271,25 @@ details.field180 summary{cursor:pointer;font-size:20px;color:#24584b;padding:7px
 #app #modal #cutCue253{margin:6px 0;padding:7px 9px;border-radius:12px;background:#365f4b;color:#fff6d9;text-align:center;font-size:17px;line-height:1.2}
 #app #modal .saw-buttons43 button:disabled{opacity:.45}
 #app #modal .saw-status43 span{font-size:15px;line-height:1.2}
+
+#app #photoHint19{background:#254d41ed;color:#fff6da;font-size:16px;line-height:1.15}
+#app .isle254{display:block;color:#395e47;font-size:15px}
+#app #modal .swap254{min-height:46px;white-space:normal;line-height:1.2;font-size:17px}
+
+#app #house.decorating65 #houseHint{display:block;position:absolute;z-index:7;bottom:108px!important;margin:0;color:#51351c;background:#fff2d5f5;border:2px solid #ac713c;line-height:1.15}
+#app #decorBar65 #undo256[hidden]{display:none!important}
+#app #decorBar65{background:var(--paper247);border-radius:14px;border-color:#95572c}
+#app #decorBar65 button{min-height:42px;padding:4px 8px}
+#app #homeEditControls58 button{flex:1 1 40%!important;min-width:0!important;font-size:16px!important;padding:4px!important;white-space:normal}
+@media(max-width:380px){#app #decorBar65>span{display:none}#app #decorBar65{justify-content:center}}
+#app .bookTools256{display:flex;gap:6px;margin:8px 0}
+#app .bookTools256 button{flex:1;min-height:44px;line-height:1.15;padding:6px 4px;font-size:16px;color:#50361e;background:var(--paper247);border:2px solid #ac713c;border-radius:12px}
+#app .bookTools256 button[aria-pressed=true]{color:#fff6dc;background:#38634d}
+#app .voices258{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0}
+#app .voices258 button{min-height:44px;font-size:17px;color:#54371c;background:var(--paper247);border:2px solid #ba8147;border-radius:12px;padding:6px}
+#app .voices258 button[aria-pressed=true]{background:#38634d;color:#fff6d9;border-color:#234330}
+
+#modalBody .crate-head268{display:flex;align-items:center;gap:12px}
+#modalBody .crate-head268 svg{margin-right:10px;width:36px;height:36px;flex:none}
+#modalBody .crate-row268{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px}
+#modalBody .crate-row268 b{color:#365942;font-size:16px}

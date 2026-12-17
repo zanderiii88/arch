@@ -5,12 +5,26 @@
  assert.equal(fishState,'walking');assert.ok(!routine.guides.pier245);
  const arrive=()=>{for(let i=0;i<25&&fishState==='walking';i++)updateFishing(.1);assert.equal(fishState,'idle');};
  arrive();assert.ok(routine.guides.pier245);assert.ok($('fishHint').textContent.includes('little ripples'));assert.ok(!$('fishHint').classList.contains('hint-muted'));
+ assert.ok(tips244().some(([t,l])=>t==='At the pier'&&l.includes('Rods')));
+ $('watchWater16').click();assert.ok(watchWater16&&$('fishHint').textContent.includes('without bait'));$('watchWater16').click();assert.ok(!watchWater16&&$('fishHint').classList.contains('hint-muted'));
  $('fishHelp').click();$('kitRods66').click();$('equipRod48-1').click();assert.equal(readyKit66().rod,1);assert.equal(rodStory73().bait,false);
  $('backKit66').click();assert.ok($('modalBody').innerHTML.includes('Coastal rod'));close();
  persist();load(JSON.parse(localStorage.getItem(KEY)));close();show('game');
  assert.equal(readyKit66().rod,1);assert.ok(routine.guides.pier245);
  $('fishHint').textContent='';startFishing();arrive();assert.ok(!$('fishHint').textContent.includes('little ripples'));
- rodStory73().bait=true;$('fishHelp').click();$('kitRods66').click();$('equipRod48-0').click();assert.equal(readyKit66().rod,0);close();
+ rodStory73().bait=true;
+ const list=Collection48.habitats.home;
+ for(const [id] of list){delete research16().seen[id];delete economy.records[id];delete routine.poolRecords[id];}
+ const first=list[0][0];research16().seen[first]=true;
+ $('fishHelp').click();
+ const body=$('modalBody').innerHTML;
+ assert.equal(body.split('fish-note-copy66').length-1,list.length);
+ assert.equal(body.split('Still a mystery').length-1,list.length-1);
+ assert.ok(body.includes(fishSpecies.find(f=>f.id===first).name));
+ assert.ok(body.includes(requirement66(first)));
+ assert.equal((body.match(/Ready with this kit|Different kit needed/g)||[]).length,1);
+ console.log(JSON.stringify({k:'kit',cls:$('modal').className,body,title:'A little fishing kit',eyebrow:'WHAT MIGHT BITE HERE'}));
+ $('kitRods66').click();$('equipRod48-0').click();assert.equal(readyKit66().rod,0);close();
  fishMode('casting');assert.ok($('fishHelp').disabled);
  console.log('First arrival, old guide flag, reload, both rod menus, bait gate and cast lock passed.');
 })();

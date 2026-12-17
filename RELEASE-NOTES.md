@@ -1,3 +1,173 @@
+# Archipelago 0.277.0 - A penny crossing
+
+Extract over 0.253.0 through 0.276.0. Replace matching files and keep all other files.
+
+After completing Pinewatch’s timber project, revisit the home beach, rock pools and crab pots. Three fragments can turn up in any order. Earlier shore stories take priority on the same pickup. Read A penny crossing in the journal, then stay for a chat with Nat. Two replies lead to different keepsakes in the journal. No inventory space, deadline or main quest requirement.
+
+# Archipelago 0.276.0 - Enough for the fixings
+
+Extract over 0.253.0 through 0.275.0. Replace matching files and keep all other files.
+
+After the Pinewatch briefing, the dock crate shows how far your balance and packed sales go towards the 18 coins for Katie’s bundle. The fixings objective accounts for the morning payment. Fish worth more at the trader show the alternative offer before packing. Sale prices, collection time, protected items and story costs are unchanged.
+
+# Archipelago 0.275.0 - Finding the rhythm
+
+Extract over 0.253.0 through 0.274.0. Replace matching files and keep all other files.
+
+Pinewatch keeps the first two boards at ten movements each. Further boards need six movements, or four with the bench brace. The saw cue counts down remaining movements while cutting. Existing saves use boards made, including sold and donated boards. Partly cut boards keep their percentage. Timber yields and prices are unchanged.
+
+# Archipelago 0.274.0 - A bookmark for the morning
+
+Extract over 0.253.0 through 0.273.0. Replace matching files and keep all other files.
+
+Each of the four final morning passages and the credits saves a bookmark. Open A light in every window in the journal on your home island, or read the clubhouse guestbook. Resume at the furthest page reached or replay the ferry home. Replaying keeps the bookmark. Continue island life finishes the story and clears it. Earlier saves without a bookmark keep the original ferry option.
+
+# Archipelago 0.273.0 - Spare boards
+
+Extract over 0.253.0 through 0.272.0. Replace matching files and keep all other files.
+
+Reedhaven and Stuart’s landing now account for the last board in a partly sawn log. If you need to chop and all marked pines are growing back, the objective gives the first available date. Emberstone uses the same date for unsawn timber. Euan’s first photo remains available before you bring spare boards. No changes to costs, inventories or saves.
+
+# Archipelago 0.272.0 - The last piece
+
+Extract over 0.253.0 through 0.271.0. Replace matching files and keep all other files.
+
+The starter rod objective, route label and rod card track outstanding materials. The quest hint adapts to the tools still needed. With all three pieces collected the rod card points to Backpack > Craft. Existing saves use their recorded finds.
+
+# Archipelago 0.271.0 - Between friends
+
+Extract over 0.253.0 through 0.270.0. Replace matching files and keep all other files.
+
+Six optional conversations in Pinewatch, Emberstone and at the dock. After the second visit with Stuart and the first ordinary overheard conversation for a pair, look for the dots when both neighbours are together on another day. Join in or smile and carry on. Return at least two game days later to hear how things turned out. The Overheard journal keeps your version of events. No quest, time limit or item cost.
+
+# Archipelago 0.270.0 - Under the tarpaulin
+
+Extract over 0.253.0 through 0.269.0. Replace matching files and keep all other files.
+
+Stuart helps Nat with Friday deliveries. His second visit and the gathering reflect their friendship. After two visits, stay for a chat with Stuart and guess what Nat is carrying. Come back on a later game day for the answer. Both routes leave a memory under Friendships. Existing saves qualify. The game is optional and costs no items or coins.
+
+# Archipelago 0.269.0 - After the post
+
+Extract over 0.253.0 through 0.268.0. Replace matching files and preserve other files and saves.
+
+Each of the six optional neighbour letters opens a conversation after you read the reply. Stay for a chat with the sender. Choose one of two replies or leave the question for another visit. From the following game day, talk to the same person or the neighbour involved to hear the outcome. Old letters indicate who to speak to. The Friendships journal remembers what you said and what happened.
+
+Existing completed letters qualify. No additional story requirements, deadlines or changes to friendship stars.
+
+# Archipelago 0.268.0 - The morning collection
+
+Extract over 0.253.0 through 0.267.0. Replace matching files and preserve other files and saves.
+
+Open the dock crate via your home mailbox. Pack carried fish, eligible rock pool catches and beach finds. Standard shop prices apply where available. Trader-only items use the trader price. Items can be taken back before 08:00. The latest collection appears under Dock sales in your journal. No new map object or travel requirements.
+
+Ordinary beach pickups show the number in your bucket and flag first discoveries. Story discoveries may display their own message instead.
+
+# Archipelago 0.267.0 - Put the kettle on
+
+Extract over 0.253.0 through 0.266.0. Replace matching files and preserve other files and saves.
+
+Optional discoveries at the kitchen cupboard and behind the chest. Stuart talks about his promise on the second visit. The ferry bench uses the brothers’ existing project and board cost. Completed bench and second visit memories are available to returning players in Gran & Grandad.
+
+Nat can write again after her scallop reply and the blue tin. Mona writes after supper and the wooden spoon memory. Accept each letter before looking for glass or cooking at home. Return to the mailbox to read the discovery and send your notes. No deadlines or extra inventory cost.
+
+Gran’s envelope is behind the clubhouse invitation and in the journal once the invitation has been opened. Read it before starting the gathering for an extra moment. A gathering already in progress keeps its original memories.
+
+# Archipelago 0.266.0 - Letters across the water
+
+Extract over 0.253.0 through 0.265.0. Replace matching files and preserve other files and saves.
+
+Four optional letters arrive at home at least four days apart as you get to know Nat, Euan, Jamie and Mini. Leave requests for later or accept them to add a side request. New finds and observations count even for previously recorded species. Open the letter to send your notes. Nothing leaves your inventory. Replies arrive on a later day at home and stay with the original in Old letters.
+
+The final gathering remembers Nat’s completed correspondence. No change to story requirements or existing postal deadlines.
+
+# Archipelago 0.265.0 - Beyond the hide
+
+Extract over 0.253.0 through 0.264.0. Replace matching files and preserve other files and saves.
+
+The first heron photograph offers a conversation with Euan about the flooded boardwalk. The story marker leads back to Euan even with a borrowed camera open. The camera purchase remains optional.
+
+Nat’s harbour conversation now reflects the second woodland meeting. The guide points out a blocked woodland path and the journal route back to the final guestbook entry.
+
+# Archipelago 0.264.0 - Washed ashore
+
+Extract over 0.253.0 through 0.263.0. Replace matching files and preserve other files and saves.
+
+Four distinct piles mark the beach, woodland, rock pools and fishing pier. Each has three smaller pieces nearby. Clearing the main obstruction or finishing the local shore cleanup clears its surrounding debris. Existing saves use the same cleanup progress. No new pickups or tasks.
+
+# Archipelago 0.263.0 - After the storm
+
+Extract over 0.253.0 through 0.262.0. Replace matching files and preserve other files and saves.
+
+Larger storm piles mark the woodland and pier paths, beach and rock pools. The first cleanup at each shore now begins with a personal remark. Partial or completed cleanups keep their progress. Furniture preview outlines use solid green for valid placements and dashed red for blocked ones.
+
+# Archipelago 0.262.0 - Watching the shallows
+
+Extract over 0.253.0 through 0.261.0. Replace matching files and preserve other files and saves.
+
+Fishing Kit restores individual fish cards with requirements and readiness for recorded species only. Observation mode explains how to watch and return to casting. Things I’ve learnt now includes changing rods and using the eye button.
+
+# Archipelago 0.261.0 - Reading the water
+
+Extract over 0.253.0 through 0.260.0. Replace matching files and preserve other files and saves.
+
+Nat and Euan remember your replies about weather and wildlife photography. Return another day to hear the follow-up. Mini explains gathering and payment in conversation when the basket is her only topic. Other topic choices remain available.
+
+# Archipelago 0.260.0 - Back on the dock
+
+Extract over 0.253.0 through 0.259.0. Replace matching files and preserve other files and saves.
+
+The question about the stranger is now part of the ordinary dock dialogue. Nat remembers her promise when her reply appears. Existing memories remain intact.
+
+# Archipelago 0.259.0 - The low tide post
+
+Extract over 0.253.0 through 0.258.0. Replace matching files and preserve other files and saves.
+
+After the Pinewatch route opens, beachcombing at home may uncover a request for a riddle. Choose a question in the journal. Check pots at home on a later day for a reply. Regatta discoveries take priority. The beach find and normal pot contents are unaffected.
+
+# Archipelago 0.258.0 - Word gets around
+
+Extract over 0.253.0 through 0.257.0. Replace matching files and preserve all other files and saves.
+
+Three optional conversations follow making a board, delivering herbs or rediscovering the named boat. Each pair needs an earlier encounter and a quiet moment together. Each follow-up becomes eligible at least two game days later and reflects whether you joined in. Existing dialogue can take priority. The missing sprig exchange now waits for the common name discovery.
+
+Journal > Overheard shows the newest conversations first with dates and filters for places already heard. No new quest markers, rewards or travel requirements.
+
+Phone review - check the speech bubbles in busy locations and the journal filters with longer player names.
+ 
+# Archipelago 0.257.0 - A return crossing
+
+Extract over 0.253.0 through 0.256.0. Keep other files and saves.
+
+The foreground follows the rail edge, both raised post caps and the two straps without covering Nat's jacket with cabin paint. The ferry test checks the posts and the jacket edge separately.
+
+After naming the Rock Pool Regatta boat, return to the home pools or haul a pot on a later day for a one-time journal update. Boats named on older saves qualify on the next visit. No change to catches, inventory or story gates.
+
+Phone review - watch Nat cross both posts, pause at the rail and return to the door.
+
+# Archipelago 0.256.0 - On deck
+
+Extract over the 0.253.0 checkpoint or either later update. Replace matching files and keep all other files and existing saves.
+
+The ferry lifebuoy hangs outside the rail on two straps. The cabin door retains its window as it opens. The cookbook filters known recipes by ingredients on hand, counts missing portions and lets you clear an uncooked pan for free. Try ingredients gives clues without naming new dishes. Decorating mode shows placement advice and supports undoing the last move before leaving the session. Putting a piece away clears the move history.
+
+Phone review - watch Nat leave and re-enter the cabin, filter recipes with a partially filled pan, rotate a piece of furniture and undo a move. Check touch targets near the bottom of the room.
+
+# Archipelago 0.255.0 - Clear skies
+
+Checkpoint 0.253.0. Extract this update over the installed checkpoint and keep all other files and saves.
+
+Ferry and landing sprites use the normal eye animation. The moustache leaves an extra pixel gap at ferry scale. The HUD now includes the whole apple and droplet. Includes the camera and herb updates from 0.254.0.
+
+Phone review - check the ferry and arrival with a customised character, both HUD meters and the reduced motion setting.
+
+# Archipelago 0.254.0 - Field companions
+
+Checkpoint 0.253.0. Extract this update over the installed checkpoint and keep all other files and saves.
+
+Euan explains when to lift your finger. Camera cues follow the viewfinder. Mona's basket gives island clues and Mini explains regrowth. Full herb pouches allow a one-for-one swap from spare stock. The current basket quantities are protected after the basket has been opened. No changes to camera rewards or plant locations.
+
+Phone review - drag and release on Reedhaven, check the shutter cue and review the first sprig and a full pouch.
+
 # Archipelago 0.253.0 - With the grain
 
 Extract over 0.222.0 through 0.252.0. Keep other files and saves.
