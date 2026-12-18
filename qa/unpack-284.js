@@ -198,6 +198,7 @@
  openDock15();dismiss();dockNat236();
  talkNpc('nell');
  assert.ok(dialogue15?.lines.some(line=>line.includes('Euan did catch me smiling')));
+ assert.equal(dialogue15.voices170.slice(0,3).join(','),'nell,self,nell');assert.match(dialogue15.lines[2],/bread/);
  dismiss();
  assert.ok(routine.natPhoto223);
  load(JSON.parse(localStorage.getItem(KEY)));close();show('game');openDock15();dismiss();dockNat236();

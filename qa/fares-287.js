@@ -1,0 +1,20 @@
+(()=>{
+ buildGrid();ready=true;load(fixture);close();show('game');intro=null;
+ pineReady13=reedReady19=emberReady27=true;
+ opening45().pineOpen=true;project47().complete=true;emberState27().routeDelivered=1;
+ const click=id=>$(id).click(),body=()=>$('modalBody').innerHTML;
+ const at=(day,min)=>{economy.time=day*DAY+min-480};
+ close();applyIsland13('home');show('dock');opening45().recall=null;at(7,480);
+ for(let i=0;i<75;i++)updateBoatMotions(.1);
+ economy.coins=2;bucket.length=0;routine.post.requests=[];routine.beachBucket=[{type:'shell',foundAt:new Date().toISOString()}];
+ routine.crate268=null;
+ openPassenger115();click('route115-pinewatch');assert.match(body(),/3 coins short/);assert.match(body(),/shell/i);
+ assert.equal(routine.beachBucket.length,1);click('back287');assert.match(body(),/route115/);
+ close();show('game');openCrate268();click('in268-0');assert.match(body(),/Fare covered/);assert.equal(economy.coins,2);
+ click('out268-0');assert.match(body(),/3 coins short/);
+ close();applyIsland13('pinewatch');show('dock');at(7,480);for(let i=0;i<75;i++)updateBoatMotions(.1);
+ openPassenger115();click('route115-reedhaven');assert.match(body(),/lift287/);
+ const stale=$('lift287').onclick;economy.coins=5;assert.equal(stale(),false);economy.coins=2;click('lift287');assert.match(body(),/sail115/);assert.equal(stale(),false);
+ click('sail115');skipTrip90();assert.equal(island99(),'home');assert.equal(economy.coins,2);
+ console.log('Short fare, reversible crate estimate, stale buttons and free return passed');
+})();

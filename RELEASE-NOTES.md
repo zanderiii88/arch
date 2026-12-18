@@ -1,3 +1,67 @@
+# Archipelago 0.291.0 - A place saved
+
+Extract over 0.284.0 through 0.290.0 and replace matching files. Keep your save.
+
+Start the gathering in the clubhouse as before. If interrupted, open A light in every window in the journal while outside on your home island. Continue the gathering returns to the saved scene without another crossing. The clubhouse noticeboard still works. After signing, the guestbook leads into the existing ferry, morning and credits sequence.
+
+Phone check - Leave after the photograph, reload at home, and use the journal to sign the guestbook. Close the game during the credits, resume and check the photograph and coin balance.
+
+# Archipelago 0.290.0 - The other handle
+
+Extract over 0.284.0 through 0.289.0. Keep your save.
+
+Euan introduces Mini as a neighbour on Emberstone. At the basin only the people you haven't met introduce themselves. Following the dry channel records both meetings. Existing saves that have started this task receive the same credit. Mini points out the mineral flecks if you haven't recorded any. Supper recalls Ben's story about Euan and leads to the woodland bench.
+
+On the repaired route the cottage cat days begin after supper, keeping Mini and Mona available through the spring story.
+
+Phone check - Go directly to the basin on first arrival, follow the channel, then talk to both characters. Check their portraits and that neither repeats the introduction. At supper, check the hint about the bench.
+
+# Archipelago 0.289.0 - Supper on a door
+
+Extract over 0.284.0 through 0.288.0 and replace matching files. Existing saves continue.
+
+Jamie and Ben explain the shelter and trolley during the saw lesson. They name both boats and recognise previous donations and stored doubloons. The project summary and checklist identify the suppliers. Ask Katie directly about Jamie’s order on a first visit after the briefing. The player still confirms the purchase.
+
+Phone check - Take the saw lesson and check the speakers change as the brothers tell their story. Reopen Project. Check the prices match the boats and that the briefing does not repeat.
+
+# Archipelago 0.288.0 - The usual place
+
+Extract over 0.284.0 through 0.287.0 and replace matching files. Keep your existing save.
+
+The guestbook entry changes the first kitchen visit and the conversation with Nat about the photograph. The woodland promise and your replies at the table carry into later visits and the journal. The breakfast invitation is open-ended. There is no deadline.
+
+The game reads existing choices from the save. Previously completed conversations with Nat stay completed.
+
+Phone check - After the credits, speak to Nat at the dock. Check that the portrait switches to your character for the reply. Visit Stuart at home on three different days and reread the kitchen journal.
+
+# Archipelago 0.287.0 - The fare home
+
+Extract over 0.284.0, 0.285.0 or 0.286.0. Replace matching files and keep your save.
+
+Regular ferry destinations show fares. If short away from home, ask Nat for a free ride back through the usual confirmation. At home, Nat points you towards the mailbox crate. Its estimate updates as you pack or take things back. Money changes hands at collection. Late callers at home get morning pickup advice.
+
+Phone check - With two coins after the timber recovery, try a crossing, then pack and remove a shell at the mailbox. Check the estimate and try an unaffordable onward route away from home. Confirm the free trip home.
+
+# Archipelago 0.286.0 - After the storm
+
+Extract over 0.284.0 or 0.285.0 and replace matching files. Includes the skipper reveal and woodland path from 0.285.0. No new save required.
+
+The pier obstruction stops walking onto the fishing deck until cleared. Saves on the blocked deck return to the approach. The crab pots have a separate route. Beach and pool piles block their own footprints while leaving the cleanup activities accessible. Clearing each site restores its space.
+
+The checklist shows separate beach and pool cleanup counts. Fishing guidance distinguishes clearing the pier, starting the neighbour gift and catching the last fish.
+
+Phone check - Try reaching the pots before clearing the pier. Tidy part of the beach, leave and reload. Check the counts before finishing. Clear the pier and check the first fish updates the next step.
+ 
+# Archipelago 0.285.0 - The woodland path
+
+Install over the uploaded v0.284.0 checkpoint. Replace matching files and keep all others. Existing save keys, story flags, inventory, ferry rules and rewards are unchanged.
+
+The skipper introduces the crossing without giving her name. At the dock she recognises the player from their grandparents' shack and the player remembers her yellow wellies. Her name appears after the player recognises her. Skipping the voyage still leads to the same conversation.
+
+The northern lawn now has a sandy path running from the woodland fork. While the fallen branch is present, tapping the lawn or trying to visit an existing coop leads to the near side of the blockage. Lift it once to reopen both destinations. Loaded positions beyond the branch snap to a reachable spot. The hens still roam normally. The rest of the island retains free exploration.
+
+Phone check - Use a separate fresh slot for the full crossing. Tap the hens before clearing the woodland, lift the branch, then tap the hens again. Save and reload and walk back to the dock. Built coops can also be selected directly by tapping the roof.
+
 # Archipelago 0.284.0 - The bottom shelf
 
 Extract over versions 0.277.0 through 0.283.0. Replace matching files and keep everything else. All updates since 0.277.0 are included. No new game is required.

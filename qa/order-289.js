@@ -1,0 +1,21 @@
+(()=>{
+ buildGrid();ready=true;artReady29=true;player29=new Proxy({}, {get:(_,k)=>k==="track"?()=>({}):()=>{}});brothers29=player29;pineReady13=true;load(fixture);close();applyIsland13('pinewatch');intro=null;economy.time=120;
+ const yard=()=>{audioPrefs.music=false;show('game');openYard42();finishSceneTravel90();assert.equal(screen,'pineyard42');};
+ routine.pine46={...freshPine46(),jamieMet:true,giftGiven:true,benMet:true};
+ yard();routine.timber43=Timber43.fresh();routine.chest.items.timber=0;
+ pine46().chopLearned=true;economy.stock.timber=1;
+ routine.beachBucket=[];routine.chest.beach=[];const coin=()=>({type:'doubloon',foundAt:new Date().toISOString()});
+ const p=project47();p.complete=p.briefed=false;
+ assert.ok(learnSaw46());assert.match(dialogue15.lines.join(' '),/Katie.*18 coins.*Bruce.*detector/);
+ assert.ok(dialogue15.voices170.includes('self'));endDialogue15(false);assert.ok(!p.briefed);
+ routine.chest.beach.push(coin(),coin());assert.match(wheelLead289(),/1 more/);routine.beachBucket.push(coin());timber43().donated=10;
+ assert.ok(learnSaw46());assert.match(dialogue15.lines.join(' '),/all ten.*storage/);endDialogue15(true);
+ assert.ok(p.briefed);close();briefProject47();assert.ok(!dialogue15);close();
+ routine.chest.beach.push(routine.beachBucket.pop());p.briefed=false;assert.ok(briefProject47());assert.match(dialogue15.lines.join(' '),/all ten.*storage/);endDialogue15(true);assert.ok(p.briefed);close();
+ applyIsland13('home');show('dock');routine.npcMet.pip=false;
+ const service=boatState;boatState=id=>id==='shop'?{active:true}:service(id);presentNPCs15=()=>['pip'];
+ assert.ok(talkNpc('pip'));assert.match(dialogue15.choices[0].label,/Jamie/);
+ $('conversationNext15').click();$('conversationNext15').click();$('conversationChoice15-0').click();
+ assert.equal(currentMerchant,'shop');assert.ok(!p.shopParts);
+ console.log('Lesson, interruption, storage, early boards, repeat and shop enquiry passed');
+})();
