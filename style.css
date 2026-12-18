@@ -1293,3 +1293,16 @@ details.field180 summary{cursor:pointer;font-size:20px;color:#24584b;padding:7px
 #modalBody .crate-head268 svg{margin-right:10px;width:36px;height:36px;flex:none}
 #modalBody .crate-row268{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px}
 #modalBody .crate-row268 b{color:#365942;font-size:16px}
+
+/* Field notebook */
+.tabs281{display:flex;gap:6px;margin-bottom:10px}
+.tabs281 .action{flex:1;min-width:0}
+.tabs281 [aria-pressed=true],#star281[aria-pressed=true]{background:#386e60;color:#fff4d9}
+.row281{display:flex;align-items:center;width:100%;min-height:64px;text-align:left;gap:10px;padding:6px 8px;margin:6px 0;border-radius:14px;border:2px solid #bf9c63;background:#fff3d5;color:#563822;font:inherit;cursor:pointer}
+.row281>span:first-child{width:58px;flex-shrink:0;text-align:center}
+.row281>span:first-child>*{width:100%;max-height:50px;object-fit:contain;image-rendering:pixelated}
+.row281>span:last-child{overflow-wrap:anywhere;min-width:0}
+.row281 small{display:block;color:#386054;font-size:.86em}
+.row281:active{background:#edd69e}
+#app #modalBody .tabs281 .action{flex:1 1 0;min-width:0;padding-inline:4px}
+#app #modalBody .tabs281 .action[aria-pressed=true],#app #modalBody #star281[aria-pressed=true]{background:#386e60!important;color:#fff4d9!important;border-color:#214c41;text-shadow:none}

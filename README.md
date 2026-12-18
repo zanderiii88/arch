@@ -1,3 +1,71 @@
+# Archipelago 0.284.0 - The bottom shelf
+
+Extract over versions 0.277.0 through 0.283.0. Replace matching files and keep everything else. All updates since 0.277.0 are included. No new game is required.
+
+The opening crossing frames this as a short visit with no return ticket. Packing for a week is a story detail. There is no departure deadline.
+
+On a fresh save, look for two cups in the first shack conversation. Unpacking or keeping your clothes still moves or keeps the same items. Your first choice now changes a family journal entry, a conversation in the clearing and a moment at the clubhouse. Read The bottom shelf in Gran & Grandad again after the first ferry news. Existing saves beyond the tour keep their progress without guessing what they chose.
+
+The checklist and beach reminder now follow the kit's actual location. Grandad's advice appears in Key items. The Pinewatch bulletin acknowledges fish already reserved or delivered.
+
+Phone check - Try the shack on a fresh slot, keep the clothes in your backpack, then pick up the kit. Check the family journal before and after reading Nat's bulletin. Existing slots need no reset.
+ 
+# Archipelago 0.283.0 - From shore to shore
+
+Extract over 0.277.0 through 0.282.0. Replace matching files and keep everything else. This cumulative update preserves existing save keys, fares, route requirements and rewards.
+
+After Pinewatch, open the journal and select From shore to shore. The page follows your current objective and keeps a short account of the crossings you have reopened. Older saves pick up from completed milestones.
+
+At Reedhaven, Euan describes what the first ferry meant to him. The boardwalk tells you what to do with the timber you have. When you collect Euan’s carving at the field hut, you can let him make a copy of your heron photo for Mini. Nat carries it with the landing kit. The print keeps its original framing even if you improve your album shot. Look for it at Emberstone and at supper. Keeping the photo private gives the same reward and route. Existing saves past the field hut have no photo sent on their behalf.
+
+Phone check - Try the hut after repairing the path, reload after accepting the carving, and open the journal before handing Nat the landing kit. Check that the route records the crossing only after delivery. Test the cottage and woodland cue after supper.
+
+# Archipelago 0.282.0 - Friday at the hall
+
+Extract over 0.277.0 through 0.281.0. Replace matching files and keep everything else. The package includes all previous updates from 0.277.0. Save keys and route requirements are unchanged.
+
+During the third woodland visit, Stuart talks about the first Friday after the storm. Choose to help with tea or bring Grandad’s crossword. Finish the conversation to keep the promise. Leaving early lets you choose again. Both paths lead to the same ferry repair, with different moments at the landing and in the clubhouse. Players who have already finished the visit keep the original route without an invented promise.
+
+The checklist gives separate cues for the overgrown path, tea, sandwiches and the skiff. No food or crossword item is required. At the home dock, after telling Nat about the ledge, use the cove notes to start or resume soundings. Mini and Nat respond to messages from earlier conversations.
+
+Phone check - On the third visit, verify both choices fit below Stuart’s speech. Leave during a reply and return. Finish the visit, reload, and check the cove notes. At the home dock take a sounding, leave, then resume from the journal.
+
+# Archipelago 0.281.0 - My sightings
+
+Extract over version 0.277.0, 0.278.0, 0.279.0 or 0.280.0. Replace matching files and leave the rest of the game in place. This is a cumulative update. Save slots and travel rules are unchanged.
+
+## A page to come back to
+
+- Open a discovered fish or animal in Island collection and tap the star. Journal > My sightings has Recent and Favourites tabs. Recent shows one entry per species. Dates use the island clock. Older discoveries are available to star without guessing dates.
+- New field notes remember the latest sighting and where and when you set a personal best. Island clues for undiscovered wildlife stay broad. Releasing a catch elsewhere no longer counts as spotting it there. Existing historical locations are preserved.
+- Once you know Euan and have a favourite, choose Show a favourite from my journal in his chat. He has a story about his first roll of film. These conversations are optional and never transfer items or change quest rewards.
+- Leaving the pier shows each species, number caught and largest size this visit. Tap a row to see the field note or star a catch. The recap includes released fish and lists your current bucket total separately.
+- Larger flatfish, gurnard and haddock fit the catch card more comfortably. Prawn and crab portraits have extra space to move.
+
+## Phone checks
+
+Try a catch with motion on and off. Tap the catch to skip, then check its field note in the recap. Star it, return, stay on the pier and catch another fish. Close the game, reload and check the star, best and latest sighting. At Euan's next chat try a favourite and check the fish remains yours.
+
+# Archipelago 0.280.0 - Look what I caught
+
+Extract over 0.277.0 through 0.279.0. Replace matching files and preserve other files. Includes The return ticket and the skin and clothing corrections.
+
+The catch panel plays a short lift onto the dock with your character and the species caught. Tap the picture to skip to the fish. The existing buttons work throughout. Turning off ambient motion or enabling reduced motion skips the replay. The catch is recorded before the animation starts.
+
+The field guide uses 31 new close-up sprites alongside 15 existing detailed sprites. Open a discovered species to see its idle motion. Photos stay still and roaming visitors keep the smaller map artwork. No changes to save keys, fishing difficulty or inventory rules.
+
+# Archipelago 0.279.0 - Skin and clothing
+
+Extract over 0.277.0 or 0.278.0 and replace matching files. Keep other files. This includes The return ticket.
+
+The player renderer now separates clothing and skin using native pose coordinates, including the knees, moving arms and hands. The original player atlases are unchanged. No save conversion is required.
+
+# Archipelago 0.278.0 - The return ticket
+
+Extract over checkpoint 0.277.0 and replace matching files. Keep all other files.
+
+Nat remembers A penny crossing on the ferry home. Stuart remembers Under the tarpaulin at the clubhouse table. Finish either conversation before the gathering begins. Each has two possible outcomes. The clubhouse photograph preserves these moments under Things I want to remember. Existing gatherings and completed endings keep their original memories. No new requirements or changes to save slots.
+
 # Archipelago 0.277.0 - A penny crossing
 
 Extract over 0.253.0 through 0.276.0. Replace matching files and keep all other files.
