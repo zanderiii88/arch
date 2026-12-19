@@ -1,3 +1,23 @@
+# Archipelago 0.293.0 - At the pier
+
+Extract over 0.284.0 through 0.292.0. Replace matching files, including the assets folder contents. Existing saves continue.
+
+The pier has a wooden rail, rope trim, paper meters, a float, and a sea-green reel control. Follow the yellow patch. It turns green when your held aim lines up. The kit, rod rack and ordinary catch buttons share the same palette. Request matches keep their gold highlight. Fishing mechanics are unchanged.
+
+Checks - Rod switching, bait, reeling, catching, the Outbox and reload. The type and space check uses the game font at six portrait sizes. Browser and device appearance still need a visual check.
+
+Phone check - Try the longest rod name, toggle watch mode, cast, reel, ease off during a run and check the keep button. Confirm that the watch button and the bucket remain accessible.
+
+# Archipelago 0.292.0 - Salt and gold
+
+Extract over 0.284.0 through 0.291.0. Replace matching files including appearance-v279.js and style.css. Keep your existing save.
+
+Matching ordinary beach finds share one tile per type in the bag and chest. The lower-right badge shows quantities above one. Fish and animals retain individual records. Keys and protected finds remain separate. Moving one or all uses the original find records. Doubloons remain protected from sale and disposal and can be traded from both containers.
+
+A compass-stamped doubloon and revised cleanup sprites appear on the coast. Updated hair outlines, skin shading, facial hair and eye highlights use the current character rig.
+
+Phone checks - Find three doubloons, move one to the chest and buy the wheel with all three. Check the badge and the controls on a small screen. Try a dark skin tone with light and dark hair, then walk, speak and swing a tool.
+
 # Archipelago 0.291.0 - A place saved
 
 Extract over 0.284.0 through 0.290.0 and replace matching files. Keep your save.

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 32" preserveAspectRatio="none" shape-rendering="crispEdges">
+<defs>
+<linearGradient id="plank" x2="0" y2="1"><stop stop-color="#c88346"/><stop offset=".16" stop-color="#98512e"/><stop offset=".88" stop-color="#7b4028"/><stop offset="1" stop-color="#512b22"/></linearGradient>
+<pattern id="twine" width="5" height="4" patternUnits="userSpaceOnUse"><path fill="#e5a456" d="M0 0h5v4H0z"/><path fill="#fff1ac" d="M0 0h4v1H3v1H0z"/><path fill="#a66532" d="M3 2h2v1H4v1H2V3h1z"/></pattern>
+<g id="sprig">
+<path fill="#303d24" d="M0 0h13v3h-3v2H7v3H4v-3H0z"/><path fill="#648834" d="M1 0h5v3H4v1H2zm6 1h5v2h-2v1H7zm-2 3h2v3H5z"/><path fill="#bada51" d="M2 0h2v2H2zm6 1h3v1H8zM5 4h1v2H5z"/>
+</g></defs>
+<path fill="url(#plank)" d="M0 0h200v32H0z"/>
+<path stroke="#632f21" fill="none" d="M0 14h25v1h37v-1h28v1h32v-1h50v1h28M0 27h200" opacity=".58"/>
+<path stroke="#edaa60" opacity=".43" fill="none" d="M0 1h54V0h28v1h77v1h41M4 9h19V8h6m46 1h13V8h19m8 2h25V9h37m-151 8h22v-1h14m26 7h23v-1h11m4-4h16v1h30m-160 5h16v-1h15m127 1h26"/>
+<path fill="#53291f" d="M0 27h200v5H0z"/><path fill="url(#twine)" d="M0 28h200v3H0z"/>
+<use href="#sprig"/><use href="#sprig" transform="translate(200 0) scale(-1 1)"/><use href="#sprig" transform="translate(96 0) scale(.8)"/>
+</svg>

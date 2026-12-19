@@ -1306,3 +1306,87 @@ details.field180 summary{cursor:pointer;font-size:20px;color:#24584b;padding:7px
 .row281:active{background:#edd69e}
 #app #modalBody .tabs281 .action{flex:1 1 0;min-width:0;padding-inline:4px}
 #app #modalBody .tabs281 .action[aria-pressed=true],#app #modalBody #star281[aria-pressed=true]{background:#386e60!important;color:#fff4d9!important;border-color:#214c41;text-shadow:none}
+
+#modal.inventory-full .inventory-tile b{right:1px;bottom:1px;line-height:1.12;font-size:13px;font-weight:700;color:#fff8dc;background:#483122;border:1px solid #f9d683;border-radius:7px;padding:0 3px;pointer-events:none;z-index:2}
+
+/* The pier uses the same 64px rail and 45px life strip as the island.
+   Keep the original horizontal hit geometry on the reeling surface. */
+#app #fishing>.game-head{
+ margin-bottom:45px;gap:6px;padding:6px 8px 10px;justify-content:space-between;
+ background:#924d30 url("assets/pier-deck293.svg") center/100% 100% no-repeat;
+ color:#fff3ca;text-shadow:1px 2px #542b22
+}
+#fishing .game-head>div{flex:1;min-width:0}
+#app #fishing .game-head h2{font:700 clamp(18px,5.8vw,24px)/1.05 IslandRound,sans-serif;white-space:nowrap;letter-spacing:0}
+#app #fishing #rodNote{display:block;color:#fff2c4;font-size:clamp(13px,3.9vw,16px);line-height:1.03;overflow-wrap:anywhere}
+#app #fishing .game-head button{
+ box-sizing:border-box;flex:none;min-width:44px;width:44px;height:44px;min-height:44px;padding:0;
+ display:grid;place-items:center;border-radius:15px;border:2px solid #67351f;
+ background:linear-gradient(#fff6cf,#ffdc94);color:#533522;text-shadow:none;
+ box-shadow:inset 0 2px #fffbe4,inset 0 -3px #d89b59,0 3px #592e20;
+ font:700 18px/1 IslandRound,sans-serif
+}
+#app #fishing #leaveFishing{font-size:32px;padding-bottom:5px}
+#app #fishing #fishBucket{margin:0 2px 0 0}
+#app #fishing #fishBucket .item-art{width:33px;height:33px}
+#app #fishBucket .bucket-badge{bottom:-3px;right:-4px;line-height:17px;font-size:14px;color:#532a17;border:1px solid #763e24;background:#ffca57}
+#app #fishing .game-head button:active,#app #fishing #watchWater16[aria-pressed=true],#app #fishing #watchWater16.watch-active16{
+ background:#28675c;color:#fff8d2;box-shadow:inset 0 3px #17433f,0 2px #efb475
+}
+#fishing #fishHint{background:#164e50ed;color:#fff5cf;border:2px solid #ffda8e;box-shadow:0 3px #18475288;padding:8px 12px;font-size:16px;line-height:1.15;text-shadow:0 1px #103f43}
+#fishingWrap:has(#reelPanel:not(.hidden)) #fishHint{top:5%;left:50%;transform:translateX(-50%);width:max-content;max-width:90%}
+#app #fishing #reelPanel{
+ color:#533422;background:radial-gradient(ellipse at top,#fff9df,#ffedc0 72%,#f9dca1);
+ border-color:#784124;border-radius:22px;bottom:15px;
+ box-shadow:0 0 0 3px #d58a46,0 0 0 5px #693723,0 6px 0 4px #492a22,0 12px 0 3px #133d4c59,inset 0 0 0 2px #fffcdf,inset 0 -4px #f4c982;
+ max-height:calc(100% - 26px);overflow:auto;overscroll-behavior:contain
+}
+#app #reelPanel #fishPull{
+ background:url("assets/pier-float293.svg") 5px center/27px 27px no-repeat,linear-gradient(110deg,#276459,#357b68);
+ padding:5px 29px;margin:0 0 7px;color:#fff9d8;border-radius:14px 14px 7px 7px;
+ font-size:18px;line-height:1.15;letter-spacing:0;box-shadow:inset 0 -3px #164e47,0 1px #fff
+}
+#app #reelPanel #fishPull.strong-pull{background-color:#ab4129;background-image:url("assets/pier-float293.svg"),linear-gradient(#bd4c2b,#913b2a);box-shadow:inset 0 -3px #773122}
+#fishing #reelPanel .meter-label{font-size:16px;line-height:1.04;color:#573521;margin:0 0 2px}
+#fishing #reelPanel .meter-label span{font-size:14px;color:#70452d}
+#fishing #progressValue{color:#225d50}
+#fishing #reelPanel progress{--fill293:#309787;display:block;margin:0 0 6px;height:12px;border-radius:7px;border:2px solid #976338;background:#ead3a0}
+#fishing #reelPanel #lineTension{--fill293:#e99425}
+#fishing #reelPanel #lineSlack89{--fill293:#5489ad}
+#fishing #reelPanel progress.danger{--fill293:#c6472a!important;border-color:#8e3228}
+#fishing #reelPanel progress::-webkit-progress-bar{background:#ead3a0;box-shadow:inset 0 2px #6341252b}
+#fishing #reelPanel progress::-webkit-progress-value{background:var(--fill293);box-shadow:inset 0 2px #ffffff55,inset 0 -2px #54211122}
+#fishing #reelPanel progress::-moz-progress-bar{background:var(--fill293);box-shadow:inset 0 2px #ffffff55,inset 0 -2px #54211122}
+#app #fishing #reelButton{
+ background:linear-gradient(#57a588 0 4%,#367d6c 5%,#215c57);
+ box-shadow:0 3px #592e1d,inset 0 0 0 2px #ffda88,inset 0 -5px #164842;
+ color:#fff9d6;border-color:#67351f;border-radius:16px;text-shadow:0 1px #1b443e;
+ transform:none;transition:none
+}
+#app #fishing #reelButton.aligned117{background:#207255}
+#app #fishing #reelButton.missed117{background:#8f472d}
+#app #fishing #reelButton.rest117{background:#814131}
+#fishing #reelTrack117{background:repeating-linear-gradient(90deg,#fff9ce30 0 2px,transparent 2px 10%) left center/100% 8px no-repeat,linear-gradient(#104157,#237487);border-color:#133f46;box-shadow:0 1px #ace6c2,inset 0 3px #052e4244}
+#fishing #reelPatch117{background:repeating-linear-gradient(115deg,#fff4a6 0 7px,#ffda69 7px 14px);border-color:#fff7d0;box-shadow:inset 0 -3px #e5a137}
+#fishing #reelButton.aligned117 #reelPatch117{background:#bcf18c;box-shadow:inset 0 -3px #77ba6b}
+#fishing #reelButton.rest117 #reelPatch117{background:#efb787;box-shadow:none}
+#fishing #reelCursor117{background:#fff;box-shadow:0 0 0 2px #502a23}
+#fishing #reelCursor117::after{content:'';position:absolute;top:32%;height:36%;left:-2px;width:9px;background:#e54b33;border-block:2px solid #632d25}
+#app #reelPanel #reelAdvice{color:#634124;font-size:15px;line-height:1.12;min-height:2.3em;margin:9px 0 0}
+#app #modalBody .kit-rod66,#app #modalBody .reel-help117{border-radius:14px;padding:9px;background:#ffedbd;border:2px solid #ce9956;color:#553624}
+#app #modalBody .kit-rod66 b{min-width:0}
+#app #modalBody .bait-choices66 button,#app #modalBody button.rod250{background:linear-gradient(#fff7d8,#fce2aa);border-color:#b4773c;box-shadow:0 3px #945730}
+#app #modalBody :is(.bait-choices66 button,button.rod250)[aria-pressed=true]{color:#214d3e;background:#d2ebba!important;outline:2px solid #357361;outline-offset:-4px}
+#app #modalBody :is(#kitRods66,#backKit66,#castAgain:not(.match239)){background:linear-gradient(#488f75,#276154);color:#fff8d8;border:2px solid #62351f;box-shadow:inset 0 0 0 2px #ffd787,0 3px #73472b}
+#app #modalBody #catchHome170{background:#ffefc5;border-radius:12px;color:#55351f;padding:6px 10px}
+@media(max-width:360px){
+ #app #fishing>.game-head{gap:3px;padding-inline:4px}
+ #app #fishing .game-head h2{font-size:18px}
+ #app #fishing #rodNote{font-size:13px}
+}
+@media(max-height:640px){
+ #app #fishing #reelPanel{padding-block:7px;bottom:12px}
+ #app #reelPanel #fishPull{font-size:16px;margin-bottom:4px}
+ #fishing #reelPanel progress{height:10px;margin-bottom:4px}
+ #app #reelPanel #reelAdvice{font-size:14px}
+}

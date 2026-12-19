@@ -1,6 +1,6 @@
 /* Appearance layers share native sprite coordinates. Face and tools are excluded from dye masks. */
 (function(root){'use strict';
-const hair=[['#211e22','#373039','#51464a','#6a5859'],['#98723a','#c39955','#d5b66b','#efcf88'],['#422b23','#68412d','#925c3c','#b97e50'],['#582d26','#8e402d','#bc6038','#e08d52']],tops=[['#422b25','#68442f','#865b3e','#a87950'],['#602b30','#94434a','#b9615b','#d58473'],['#283e58','#3e607f','#5c84a0','#81a8bd']],bottoms=[['#8d7351','#bea374','#dfc697','#f5dfb4'],['#443128','#684c37','#8c694b','#b28d62'],['#25262b','#393a40','#55545a','#727078']];
+const hair=[['#171523','#322c40','#514557','#827082'],['#673a26','#b27b39','#e3b65b','#ffe69d'],['#422b23','#68412d','#925c3c','#b97e50'],['#582d26','#8e402d','#bc6038','#e08d52']],tops=[['#422b25','#68442f','#865b3e','#a87950'],['#602b30','#94434a','#b9615b','#d58473'],['#283e58','#3e607f','#5c84a0','#81a8bd']],bottoms=[['#8d7351','#bea374','#dfc697','#f5dfb4'],['#443128','#684c37','#8c694b','#b28d62'],['#25262b','#393a40','#55545a','#727078']];
 const cache=new WeakMap();
 function norm(a={}){return {...extra175(a),hairStyle45:[0,1,2,3,4,5].includes(a.hairStyle45)?a.hairStyle45:0,hairColour45:[0,1,2,3].includes(a.hairColour45)?a.hairColour45:2,topColour45:[0,1,2].includes(a.topColour45)?a.topColour45:0,bottomColour45:[0,1,2].includes(a.bottomColour45)?a.bottomColour45:0};}
 function key(a){const n=norm(a);return Object.values(n).join(':')+':'+(a.bottom||0);}
@@ -18,7 +18,7 @@ function dye(source,a={},context={}){
   const limb51=(x<82+dx||x>124+dx)&&y>68+dy&&y<124&&(()=>{const skin=(j)=>original[j+3]&&original[j]>190&&original[j+1]>95&&original[j+1]<215&&original[j+2]<165&&original[j]-original[j+1]>75;if(skin(i))return true;if(R>80)return false;for(let yy=Math.max(0,y-2);yy<=Math.min(c.height-1,y+2);yy++)for(let xx=Math.max(0,x-2);xx<=Math.min(c.width-1,x+2);xx++)if(skin((yy*c.width+xx)*4))return true;return false;})();const metal51=tool&&y<124&&(()=>{const metal=j=>original[j+3]&&original[j]>70&&Math.abs(original[j]-original[j+1])<12&&Math.abs(original[j+1]-original[j+2])<15;if(metal(i))return true;const radius=R>110?8:3;for(let yy=Math.max(0,y-radius);yy<=Math.min(c.height-1,y+radius);yy++)for(let xx=Math.max(0,x-radius);xx<=Math.min(c.width-1,x+radius);xx++)if(metal((yy*c.width+xx)*4))return true;return false;})();if(limb51||metal51)limbMask[y*c.width+x]=1;
   const isHair=!limb51&&!metal51&&y>=24+dy&&y<103+dy&&(y<94+dy||x<65+dx||x>131+dx)&&x>=43+dx&&x<146+dx&&!inside(x,y)&&brown&&R<195;
   if(n.hairStyle45&&!limb51&&!metal51&&((headZone&&y<102+dy)||(shoulderHair&&y<106+dy))){data[i+3]=0;continue;}
-  if(isHair){if(n.hairStyle45){data[i+3]=0;continue;}p=hp;}
+  if(isHair&&R<70&&G<46){continue;}else if(isHair){if(n.hairStyle45){data[i+3]=0;continue;}p=hp;}
   else if(y>=94&&y<128&&x>59&&x<135&&!nearHand&&brown&&R>55&&R<185&&G<125)p=tp;
   else if(y>=(a.bottom===1?122:128)&&y<(trousers?174:a.bottom===1?160:148)&&x>=(a.bottom===1?48:60)&&x<(a.bottom===1?146:134)&&(a.bottom===1?!(nearHand&&R>190&&R-G>65):!nearHand)&&R>65&&((brown&&R<(trousers?205:250)&&G<(trousers?155:215)&&R-G<85)||(!trousers&&R>125&&G>100&&Math.abs(R-G)<58&&G-B<85)))p=bp;
   if(p){const s=p===bp&&!trousers?Math.max(0,Math.min(3,Math.floor((G-85)/40))):shade;[data[i],data[i+1],data[i+2]]=p[s];}
@@ -32,7 +32,7 @@ function extra175(a){
  const pick=(k,n)=>Number.isInteger(a[k])&&a[k]>=0&&a[k]<n?a[k]:0;
  return {face175:pick('face175',3),beard175:pick('beard175',6),skin:pick('skin',5),build175:pick('build175',3),plain175:pick('plain175',2)};
 }
-const skins175=[['#ac5030','#e37f48','#fcb174','#ffc587'],['#8c4028','#bc6339','#df935e','#f8af76'],['#74371f','#96512f','#b9764e','#d88f59'],['#51281d','#713921','#905137','#b46c45'],['#361d19','#4b281b','#663824','#905335']];
+const skins175=[['#ac5030','#e37f48','#fcb174','#ffc587'],['#8c4028','#bc6339','#df935e','#f8af76'],['#74371f','#96512f','#b9764e','#d88f59'],['#51281d','#73352a','#905137','#c57a50'],['#321b22','#51292a','#754132','#a65f42']];
 const edges279=[
    [58,58,58,59,59,60,60,61,61,67,67],
    [60,60,61,61,61,61,62,62,62,67,67],
@@ -89,7 +89,7 @@ function apply(source,a={},q={}){
  const n=norm(a),c=dye(source,a,q);if(c.finished175)return c;
  const g=c.getContext('2d'),w=c.width,H=c.height,raw=source.getContext('2d').getImageData(0,0,w,H).data,im=g.getImageData(0,0,w,H),d=im.data;
  const walk=q.kind==='walk',tool=q.kind==='tool',dx=tool?(q.tool==="saw"?6:8):walk?2:0,dy=tool?-4:walk?-4-2*(q.frame%2):0;
- const h=hair[n.hairColour45],s=skins175[n.skin],ink='#321b18',cut=n.hairStyle45,b=n.beard175,f=n.face175;
+ const h=hair[n.hairColour45],s=skins175[n.skin],ink='#291721',cut=n.hairStyle45,b=n.beard175,f=n.face175;
  const materials=material279(raw,w,H,a,q),skin=i=>materials[i>>2]===1;
  const rgb279=p=>p.map(v=>[1,3,5].map(i=>parseInt(v.slice(i,i+2),16)));
  const cloth=rgb279(bottoms[n.bottomColour45]),shirt=rgb279(tops[n.topColour45]);
@@ -232,12 +232,29 @@ function apply(source,a={},q={}){
   }
  }
  if(cut||f||b){if(tool){R('#21100c',96,68,6,10);R('#21100c',116,68,6,10);}else expression(68,78,96,122);R(ink,114,60,10,2);if(f===2)R(ink,94,62,10,4);}
+ // Only light a full-height pupil. Blinks, closed eyes and expressive poses keep their own silhouettes.
+ for(const x of [96,116]){
+  const pupil=y=>{const i=((y+dy)*w+x+dx+2)*4;return raw[i+3]>200&&raw[i]<75&&raw[i+1]<60;};
+  if(tool||pupil(70)&&pupil(74)){
+   R('#170f1b',x,68,6,10);
+   R('#51313a',x+2,76,4,2);
+   R('#fff2cf',x,68,2,2);
+   R('#fff2cf',x+2,68,2,2);
+  }
+ }
+ if(!b||b===1){
+  R('rgba(226,94,69,0.32)',90,78,8,2);
+  R('rgba(226,94,69,0.32)',120,78,4,2);
+ }
  if(b===1)for(const [x,y] of [[86,82],[90,86],[94,88],[100,90],[106,90],[112,90],[118,88],[122,84],[98,82],[116,82]])R(h[1],x,y,2,2);
  if(b>=3){
   const z=b===5?15:b>=4?4:0;
   P(ink,80,74,86,76,92,84,100,86,110,88,120,84,126,76,128,88,120,96+z,106,100+z,92,96+z,82,88);
   P(h[1],84,80,94,88,108,90,120,88,124,82,124,88,116,94+z,104,96+z,92,92+z);
   R(h[2],96,92,6,2);R(h[2],112,92,6,2);
+  R(h[0],88,86,4,4);R(h[0],118,90,4,2);R(h[2],94,90,4,2);
+  if(z){R(h[2],100,94,4,2);R(h[0],108,96,4,2);}
+  if(b===5){R(h[2],102,98,4,6);R(h[2],106,100,2,6);R(h[0],112,98,2,4);}
  }
  if(b===2||b>=4){
   P(ink,108,82,102,80,96,82,b>=4?88:94,88,102,86,108,82,114,86,b>=4?126:122,88,118,82,112,80);if(b>=4){R(h[1],96,80,24,4);R(h[1],92,84,8,6);R(h[1],116,84,8,6);}
