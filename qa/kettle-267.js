@@ -35,7 +35,7 @@
    click('backGran267');close();assert.ok(routine.gran267);
   }
   assert.ok(beginGathering162());
-  assert.equal(body().includes('yellow button'),rich);
+  assert.equal(body().includes('drawing of a scallop shell'),rich);
   if(rich)assert.ok(body().includes(choice?'mystery grocer':'blue enamel'));
   click('gatheringNext162');
   if(rich)assert.ok(body().includes(choice?'biscuits':'carrot'));

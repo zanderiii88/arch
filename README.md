@@ -1,3 +1,44 @@
+# Archipelago 0.302.0 - Mini-game practice
+
+Extract over 0.296.0 through 0.301.0. Keep your existing assets. This is a cumulative update.
+
+On the title screen choose Developer · Mini-game tests. A new player can use it immediately. Choose an activity to start with a fresh practice character using the loaded appearance where available. The game blocks save writes in practice. Tests reloads the picker and Exit test reloads the title. Practice progress is discarded. If an island is still loading, try its button again in a moment.
+
+There are 22 options, including both golf courses, a ready crab pot, both shore clean-ups, waterway restoration, gardening and chicken care. Dock walk is for checking the lighter vibration on wooden surfaces. Footstep feedback is limited to 6 ms every 480 ms. Other actions retain their previous vibration.
+
+# Archipelago 0.301.0 - Before the tide turns
+
+Extract over the existing 0.296.0 checkpoint or any update through 0.300.0. Keep existing assets and saves.
+
+After Nat replies about the scallop shell, her letter and an optional checklist entry point towards the blue tin if you missed it. Earlier finds count. The tin remains a beachcombing discovery. Its memory now leads into Nat’s later letter about the marks underneath.
+
+Open requests point to the fishing dock, rock pools or beach until you have the item. For a mackerel request, a short fish gets an explanation and a qualifying catch shows the reward. Saving it reserves the fish. Pack it in the mailbox Outbox to send it and claim payment from the thank-you letter.
+
+Correction to 0.300 guidance - normal sleep keeps catches fresh. Passing out from exhaustion, hunger or thirst spoils carried catches. A single late reminder mentions fresh catches or a saved mackerel.
+
+# Archipelago 0.300.0 - Breakfast on the quay
+
+Extract over the 0.296.0 checkpoint or a 0.297.0 to 0.299.0 installation. Keep the existing assets. This cumulative update contains the woodland, Euan and Reedhaven work. Save keys are unchanged. Existing apples, dishes and letter choices keep their original IDs.
+
+Katie sells apples for 3 coins, oranges and bananas for 4 each. A purchase teaches the matching recipe and a market fruit salad if still unknown. Look for the new recipes in the cookbook at home. One orange and water make an orange cooler. Bread and a banana make banana toast. One of each fruit makes the salad. Fill pan stages ingredients for an available dish when the pan is empty. You can still change them or follow another recipe. The cook action uses the actual contents.
+
+The backpack explains bucket storage and shows perishable and spoiled counts by group. The six neighbour requests include outgoing notes. Evening wildlife sightings include the time for newly recorded observations. Arrivals give a gentle reminder about active wildlife requests and waiting mail, with the beach clue taking priority. The scallop shell, Nat’s later chat and the ending share the same memory of Gran’s loose change.
+
+Phone playtest suggestions
+
+- Buy an orange on Katie’s boat. Open the cookbook with water available, fill the pan, clear it and try a different dish.
+- Check the backpack after catching fish. Compare the fresh count after moving a fish to the fridge.
+- Accept Euan’s owl letter and reach Pinewatch before 10 pm. After the sighting, check the time in your note at the home mailbox.
+- On an older save, check the island name in the checklist and revisit Nat after her scallop letter.
+
+# Archipelago 0.299.0 - A return to Reedhaven
+
+Extract over 0.296.0, 0.297.0 or 0.298.0 in the existing game root. Keep existing assets and saves. This cumulative update includes the woodland notebook and Euan's introduction.
+
+After meeting Euan, unclaimed survey rewards move Field notes to the top of the journal and add one optional checklist reminder. Visit the Reedhaven hide or the completed field hut. Payment clears the reminder. Field notes group ready, ongoing and paid work. The paid section shows lifetime survey earnings. Near the end of a survey Euan can suggest an island without naming the missing animal. Home surveys use the chosen island name.
+
+Verified with the return, introduction, woodland and full story tests. Live Android layouts still need playtesting.
+
 # Archipelago 0.298.0 - Euan’s field notes
 
 Extract over the existing 0.296.0 checkpoint or 0.297.0. Includes the woodland notebook update. Keep the existing save and assets.

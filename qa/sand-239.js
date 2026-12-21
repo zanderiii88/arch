@@ -25,7 +25,7 @@
   assert.equal(bits170(s),before);assert.equal(drag170,null);
  }
  shoreTouch170(s,'pointerdown',ev(x,y));shoreTouch170(s,'pointermove',ev(362,590));shoreTouch170(s,'pointerup',ev(362,590));assert.ok(bits170(s)&1<<i);};
- start();house();kit();room('exit');assert.equal(screen,'game');assert.equal(storyPlan114().activity,'beach');startBeach();assert.equal(screen,'beach');assert.ok($('bagLater171'));$('bagLater171').click();assert.equal(screen,'game');startBeach();assert.ok($('modal').classList.contains('hidden'));const stock=routine.beachBucket.length;drop('beach',1);$('beachExit').click();replay();startBeach();assert.equal(bits170('beach'),2);assert.equal(remaining170('beach'),5);assert.ok($('modal').classList.contains('hidden'));for(const i of [0,2,3,4,5])drop('beach',i);assert.equal(routine.beachBucket.length,stock);assert.ok(!pendingShore104(0));assert.ok(pendingShore104(2));
+ start();house();kit();room('exit');assert.equal(screen,'game');assert.equal(storyPlan114().activity,'beach');startBeach();assert.equal(screen,'beach');assert.equal(dialogue15?.speaker,'self');chat();$('beachExit').click();assert.equal(screen,'game');startBeach();assert.ok($('modal').classList.contains('hidden'));const stock=routine.beachBucket.length;drop('beach',1);$('beachExit').click();replay();startBeach();assert.equal(bits170('beach'),2);assert.equal(remaining170('beach'),5);assert.ok($('modal').classList.contains('hidden'));for(const i of [0,2,3,4,5])drop('beach',i);assert.equal(routine.beachBucket.length,stock);assert.ok(!pendingShore104(0));assert.ok(pendingShore104(2));
 
  const tin=beachItems.find(i=>i.type==='tin239');assert.ok(tin);
  selectBeachTool('detector');detectorAt(tin.x,tin.y);assert.ok(tin.marked);
