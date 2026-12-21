@@ -1474,3 +1474,29 @@ details.field180 summary{cursor:pointer;font-size:20px;color:#24584b;padding:7px
 .bed304 span{text-align:right;color:#285949;font-size:15px}
 .bed304 canvas{grid-column:1/-1;width:100%;height:auto;image-rendering:pixelated;touch-action:none;border-radius:7px}
 #panCanvas75{touch-action:none}
+
+/* Walk amongst the beds */
+#app #modal:has(.garden305){padding:0!important;background:#254c42;backdrop-filter:none}
+#app #modal:has(.garden305) .modal-card,#app #modal:has(.garden305) #modalBody{
+ width:100%!important;height:100%!important;max-height:none!important;max-width:none!important;
+ padding:0!important;margin:0!important;border:0!important;box-shadow:none!important;border-radius:0!important;
+ background:#254c42!important;display:grid!important;place-items:center;overflow:hidden!important;position:relative}
+#app #modal:has(.garden305) :is(#modalTitle,#modalKicker){display:none!important}
+#app #modal:has(.garden305) #closeModal{z-index:8;top:8px;right:8px}
+.garden305{position:relative;width:min(100%,66.666dvh);aspect-ratio:2/3;align-self:center;justify-self:center;background:#91b856 url(assets/garden-v39.png) center/cover;grid-area:1/1}
+#meadow305{width:100%;height:100%;position:absolute;inset:0;image-rendering:pixelated;pointer-events:none}
+.garden305 .bed304{position:absolute;display:block;left:26%;width:69%;padding:0;border:0;background:none;overflow:visible;top:19%}
+.garden305 .bed304:nth-of-type(2){top:41%;left:5%}
+.garden305 .bed304:nth-of-type(3){top:63%}
+.garden305 .bed304 canvas{display:block;filter:drop-shadow(0 3px 1px #33230f66)}
+.garden305 .bed304 span{display:none}
+.garden305 .bed304 strong{position:absolute;left:6%;bottom:91%;border:2px solid #59351e;border-radius:4px;background:#efbf77;color:#452c1e;box-shadow:0 3px #744323;padding:1px 9px;font-size:clamp(14px,4vw,19px);pointer-events:none;z-index:1}
+.tip305{position:absolute;bottom:3%;left:5%;width:90%;text-align:center;font-size:clamp(16px,4.7vw,22px);background:#fff2ce;border:3px solid #966238;border-radius:20px;padding:7px;color:#50371f;box-sizing:border-box}
+#app #modal #gardenBack120,#app #modal:has(.garden305) #supperBeet127{position:absolute;left:3%;top:2%;width:auto;padding:6px 12px;min-height:40px;font-size:17px;z-index:3}
+#app #modal:has(.garden305) #supperBeet127{top:9%;max-width:92%;font-size:14px;min-height:32px}
+#app #worldWrap #fieldTap126{top:12%;right:7px;left:auto;transform:none;width:62px;height:57px;background:#ffefc6;border:2px solid #855132;box-shadow:0 3px #633f28;border-radius:16px;color:#543321;font-size:15px;line-height:1}
+#fieldTap126 svg{display:block;margin:0 auto 3px}
+#photo19:not(.field-camera126) :is(#view305,#swap305),#photo19.field-camera126 :is(.hide305,.game-head span){display:none!important}
+#photo19.field-camera126 #swap305{display:block;font-size:16px;line-height:1.05}
+#worldWrap :is(#shore180,#land181) canvas{width:44px;height:auto;image-rendering:pixelated;pointer-events:none;filter:drop-shadow(0 2px 0 #352e2750)}
+#app #modal:has(.garden305) .modal-card,#app #modal:has(.garden305) #modalBody{grid-template:100% / 100%!important}

@@ -129,7 +129,7 @@ function load(data){if(data.version!==1||typeof data.name!=='string'||!data.name
 function modal(title,body,kicker='ARCHIPELAGO'){ $('modal').classList.remove('inventory-full','inventory-fridge','inventory-chest','inventory-bag','inventory-delivery','inventory-freezer','mail-reading','paper-article','paper-letter'); $('modalTitle').textContent=title;$('modalBody').innerHTML=body;$('modalKicker').textContent=kicker;$('modal').classList.remove('hidden');$('closeModal').focus();}
 function close(){ $('modal').classList.add('hidden');leavingRecap=false;if(screen==='fishing'&&fishState==='caught')fishMode('idle'); }
 $('closeModal').onclick=close;$('modal').onclick=e=>{if(e.target===$('modal'))close();};document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
-function settingsPanel(){modal('A moment ashore',`<label class="setting">Scene animation<input id="ambientToggle" type="checkbox" ${settings.ambient?'checked':''}></label><label class="setting">Interaction markers<input id="labelToggle" type="checkbox" ${settings.labels?'checked':''}></label><label class="setting">Always show place names<input id="names173" type="checkbox" ${settings.fullNames173?'checked':''}></label><label class="setting">Bite & sleep sounds<input id="soundToggle" type="checkbox" ${settings.sound?'checked':''}></label><label class="setting">Bite vibration<input id="vibrationToggle" type="checkbox" ${settings.vibration?'checked':''}></label><button class="action" id="testBiteCue">Try bite alert</button><p class="mini-note">Vibration and audio depend on your phone and browser.</p><div class="save-downloads151">${saveDownloadSlots151.map(slot=>'<button class="action" id="'+slot.id+'" '+((slot.key===KEY&&profile||localStorage.getItem(slot.key))?'':'disabled')+'>'+slot.label+'</button>').join('')}</div><button class="action" id="importSave">Import into ${KEY==='archipelago-story-test-v45'?'Story test':'Main save'}</button>${screen==='game'?'<button class="action" id="returnMenu">Save & return to title</button>':''}<p class="mini-note">Progress is saved on this device. Export a backup before clearing browser data or changing phones.</p><p class="mini-note">v0.304.0 · Small island signals</p>`,'SETTINGS');$('names173').onchange=e=>{settings.fullNames173=e.target.checked;persist();};$('ambientToggle').onchange=e=>{settings.ambient=e.target.checked;persist();};$('labelToggle').onchange=e=>{settings.labels=e.target.checked;renderLabels();persist();};$('soundToggle').onchange=e=>{settings.sound=e.target.checked;if(settings.sound)unlockBiteAudio();persist();};$('vibrationToggle').onchange=e=>{settings.vibration=e.target.checked;persist();};$('testBiteCue').onclick=()=>{Promise.resolve(unlockBiteAudio()).then(biteAlert);};for(const slot of saveDownloadSlots151)bindNeighbour143(slot.id,()=>true,()=>downloadSlot151(slot));$('importSave').onclick=()=>$('importFile').click();if($('returnMenu'))$('returnMenu').onclick=()=>{persist();path=[];close();show('menu');};}
+function settingsPanel(){modal('A moment ashore',`<label class="setting">Scene animation<input id="ambientToggle" type="checkbox" ${settings.ambient?'checked':''}></label><label class="setting">Interaction markers<input id="labelToggle" type="checkbox" ${settings.labels?'checked':''}></label><label class="setting">Always show place names<input id="names173" type="checkbox" ${settings.fullNames173?'checked':''}></label><label class="setting">Bite & sleep sounds<input id="soundToggle" type="checkbox" ${settings.sound?'checked':''}></label><label class="setting">Bite vibration<input id="vibrationToggle" type="checkbox" ${settings.vibration?'checked':''}></label><button class="action" id="testBiteCue">Try bite alert</button><p class="mini-note">Vibration and audio depend on your phone and browser.</p><div class="save-downloads151">${saveDownloadSlots151.map(slot=>'<button class="action" id="'+slot.id+'" '+((slot.key===KEY&&profile||localStorage.getItem(slot.key))?'':'disabled')+'>'+slot.label+'</button>').join('')}</div><button class="action" id="importSave">Import into ${KEY==='archipelago-story-test-v45'?'Story test':'Main save'}</button>${screen==='game'?'<button class="action" id="returnMenu">Save & return to title</button>':''}<p class="mini-note">Progress is saved on this device. Export a backup before clearing browser data or changing phones.</p><p class="mini-note">v0.305.0 · Small island signals</p>`,'SETTINGS');$('names173').onchange=e=>{settings.fullNames173=e.target.checked;persist();};$('ambientToggle').onchange=e=>{settings.ambient=e.target.checked;persist();};$('labelToggle').onchange=e=>{settings.labels=e.target.checked;renderLabels();persist();};$('soundToggle').onchange=e=>{settings.sound=e.target.checked;if(settings.sound)unlockBiteAudio();persist();};$('vibrationToggle').onchange=e=>{settings.vibration=e.target.checked;persist();};$('testBiteCue').onclick=()=>{Promise.resolve(unlockBiteAudio()).then(biteAlert);};for(const slot of saveDownloadSlots151)bindNeighbour143(slot.id,()=>true,()=>downloadSlot151(slot));$('importSave').onclick=()=>$('importFile').click();if($('returnMenu'))$('returnMenu').onclick=()=>{persist();path=[];close();show('menu');};}
 $('menuSettings').onclick=settingsPanel;$('pause').onclick=settingsPanel;
 $('importFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>2000000)throw Error('Too large');const data=JSON.parse(await file.text());load(data);persist();close();renderLabels();show('game');notify('Your island save is ready.');}catch(err){modal('Could not load that save','<p>Please choose a valid Archipelago save exported from Settings.</p>');}e.target.value='';};
 $('newGame').onclick=()=>{if(profile){modal('Start a new island story?','<p>This replaces the save on this device. You can export your current save in Settings first.</p><button class="action" id="confirmNew">Create a new character</button>');$('confirmNew').onclick=()=>{close();openCreator();};}else openCreator();};
@@ -2944,8 +2944,11 @@ function updateCoop39(dt){const c=coopScene39;if(screen!=='coop39'||!c||dialogue
 function drawHen39(g,h,t){g.fillStyle='#4d653b44';g.beginPath();g.ellipse(h.x,h.y+2,19,5,0,0,Math.PI*2);g.fill();wildlife33?.draw(g,'chicken',h.x,h.y-21,{time:t+h.age,motion:h.action==='walk'?'move':h.action==='peck'?'peck':'idle',size:64,ambient:settings.ambient,mirror:h.dir<0});if(h.action==='flap'&&settings.ambient&&wildlife33){g.save();g.translate(h.x-2,h.y-22);if(h.dir<0)g.scale(-1,1);g.rotate(-.35-Math.sin(t*18)*.35);g.drawImage(wildlife33.cell('chicken',3),17,30,16,13,-9,-2,20,16);g.restore();}}
 function drawFeedBowl39(g,x,y,water=false){const s=coopState39(),n=water?s.water:s.feed;g.fillStyle='#52665766';g.fillRect(x-24,y-3,48,10);g.fillStyle=water?'#4a777b':'#8b6748';g.fillRect(x-25,y-16,50,18);g.fillRect(x-20,y+2,40,6);g.fillStyle=water?'#c6dfd0':'#cba976';g.fillRect(x-23,y-19,46,8);g.fillStyle=n?(water?'#74b9c4':'#dfbd69'):'#6a7157';g.fillRect(x-18,y-17,36,4);if(n&&!water){g.fillStyle='#f3d891';for(let i=0;i<6;i++)g.fillRect(x-15+i*6,y-18+(i%2)*2,3,2);}if(n&&water){g.fillStyle='#d9f1df';g.fillRect(x-13,y-17,12,1);}}
 function drawCoop39(t){if(!coopScene39)return;const g=$('coopCanvas39').getContext('2d'),c=coopScene39,s=coopState39();g.imageSmoothingEnabled=false;if(gardenArt39.ready15)g.drawImage(gardenArt39,0,0,W,H);else{g.fillStyle='#97b65b';g.fillRect(0,0,W,H);}if(s.built){if(c.building)drawConstruction40(g,t,c.age);else paintCoop39(g,256,326,222);}else{g.fillStyle='#795d3d';g.fillRect(168,233,82,13);g.fillStyle='#b58a53';g.fillRect(174,226,82,9);g.fillStyle='#e1c18a';g.fillRect(183,219,76,8);}
- if(s.built){if(s.eggs){g.fillStyle='#fff2ce';g.fillRect(338,265,6,8);g.fillRect(346,269,5,7);}}
- if(settings.labels&&!dialogue15&&!c.building)for(const id of availableCoopTargets39()){const p=coopTargets39[id];if(id==='exit')drawExitArrow36(g,p.x,p.y,'down');else smallMarker18(g,p.x,p.y,c.target===id,false);}
+ if(s.built){if(s.eggs){g.save();g.translate(340,265+(motion184()?Math.round(3*Math.sin(t*2)):0));
+ for(const [r,col] of [[34,'#60391f'],[31,'#ffc957'],[27,'#fff3cb']]){g.fillStyle=col;g.beginPath();g.arc(0,0,r,0,7);g.fill();}
+ for(let i=-9;i<=9;i++){let w=Math.round(7*Math.sqrt(1-(i/10)**2)*(1+i*.022));g.fillStyle='#824829';g.fillRect(-w*2,i*2,w*4,2);if(Math.abs(i)<9){g.fillStyle=i>5?'#e59c50':'#ffce80';g.fillRect(2-w*2,i*2,w*4-4,2);}}
+ g.fillStyle='#fffde6';g.fillRect(-7,-8,5,9);g.fillRect(-4,-12,5,5);g.restore();}}
+ if(settings.labels&&!dialogue15&&!c.building)for(const id of availableCoopTargets39()){if(id==="nest"&&s.eggs)continue;const p=coopTargets39[id];if(id==='exit')drawExitArrow36(g,p.x,p.y,'down');else smallMarker18(g,p.x,p.y,c.target===id,false);}
  const actors=[{y:c.actor.y,draw:()=>c.building?drawBuilder40(g,c.actor.x,c.actor.y,c.age):character(g,c.actor.x,c.actor.y,profile.appearance,c.actor.dir,c.path.length&&settings.ambient?t*13:0,3.45)}];if(c.building)actors.push({y:397,draw:()=>drawBench40(g)});
  if(s.built){actors.push({y:437,draw:()=>drawFeedBowl39(g,125,437)},{y:437,draw:()=>drawFeedBowl39(g,385,437,true)});}
  const asleep=calendar().hour>=21||calendar().hour<8;if(s.built&&!c.building&&!asleep)for(const h of c.hens)actors.push({y:h.y,draw:()=>drawHen39(g,h,t)});
@@ -4773,17 +4776,17 @@ function panMove75(p,session=panSession75){
  if(!livePan75(session)||!session.last||!Number.isFinite(p.x)||!Number.isFinite(p.y))return false;
  if(session.pointer!==null)p={x:Math.max(90,Math.min(422,p.x)),y:p.y};
  if(!inPan75(p)){session.last=p;session.travel=0;return false;}
- const last=session.last;session.last=p;if(session.pointer!==null){session.offset304=Math.max(-59,Math.min(59,(p.x-session.origin304)*.85));drawPan75();}
+ const last=session.last;session.last=p;if(session.pointer!==null){session.offset304=Math.max(-59,Math.min(59,(p.x-session.origin304)*.48));drawPan75();}
  if(!inPan75(last))return false;
  const dx=p.x-last.x,dy=p.y-last.y;
  if(!dx||Math.abs(dy)>Math.abs(dx)*1.6)return false;
  const dir=Math.sign(dx);
  if(session.dir&&session.dir!==dir){session.travel=0;session.turn++;}
  session.dir=dir;session.travel+=Math.abs(dx);
- if(session.travel<42)return false;
- const swishes=Math.floor(session.travel/42);session.travel%=42;
+ const stride=session.pointer==null?42:108;if(session.travel<stride)return false;
+ const swishes=session.pointer==null?1:Math.floor(session.travel/stride);session.travel=session.pointer==null?0:session.travel%stride;
  let progress=false;
- for(let i=0;i<swishes;i++)progress=washPan75(10,session)||progress;
+ for(let i=0;i<swishes;i++)progress=washPan75(session.pointer==null?10:6,session)||progress;
  return progress;
 }
 function bindPan75(){const c=$('panCanvas75'),session=panSession75;c.style.touchAction='none';c.onpointerdown=e=>{if(!livePan75(session)||session.pointer!==null||!panState75().active||panState75().active.progress>=100)return;const p=panPoint75(e);if(!inPan75(p))return;session.pointer=e.pointerId;session.last=p;session.origin304=p.x;session.travel=0;c.setPointerCapture?.(e.pointerId);e.preventDefault();};c.onpointermove=e=>{if(session.pointer!==e.pointerId)return;e.preventDefault();panMove75(panPoint75(e),session);};const stop=e=>{if(session.pointer===e.pointerId){session.pointer=null;session.last=null;session.travel=0;session.offset304=0;drawPan75();}};c.onpointerup=c.onpointercancel=c.onlostpointercapture=stop;c.onkeydown=e=>{if(['ArrowLeft','ArrowRight',' '].includes(e.key)&&!e.repeat){e.preventDefault();washPan75(10,session);}};}
@@ -5138,7 +5141,9 @@ drawPan75=function(){
    let u=x+j*2+Math.trunc(j*i/4);rect(u,y-3-i,3,1,'#215451');rect(u,y-4-i,1,1,i>4?'#eff084':'#93bf4a');
   }
  }
- const shift=a&&k<1?Math.round((panSession75.offset304||0)/4):0;
+ const pan=panSession75,now=performance.now(),dt=Math.min(64,now-(pan.last305??now));pan.last305=now;
+ pan.smooth305=((pan.smooth305||0)+((k<1?pan.offset304||0:0)-(pan.smooth305||0))*(1-Math.exp(-dt/115)));
+ const shift=Math.round(pan.smooth305/4);
  const X=64+shift;
  oval(X,56,49,29,'#33686a');
  for(let [y,w,h,c] of [[51,48,31,'#372f40'],[50,47,30,'#465467'],[48,47,30,'#7c96a0'],[47,48,30,'#422f32'],[47,47,29,'#bb633a'],[46,46,28,'#ffcc73'],[46,44,26,'#74402e'],[47,43,25,'#364157'],[49,41,22,'#728990'],[50,39,20,'#94b4b2'],[50,37,19,'#305a6a'],[51,36,17,'#438995']])oval(X,y,w,h,c);
@@ -6828,10 +6833,26 @@ function openGarden120(message = '', focusId = null) {
   const status = gardenStatus120(crop, plots[crop.id]);
   return '<article class="bed304"><strong>'+crop.name+'</strong><span id="garden120-'+crop.id+'" role="status"></span><canvas width="288" height="116" id="bed304-'+crop.id+'" tabindex="0"></canvas></article>';
  }).join('');
- modal('Vegetable plots','<p class="mini-note">Pull the weeds, loosen the soil and sow your seeds. Harvest goes straight to your pantry.</p>'+
-  (beetBed?'<p class="mini-note">Mini’s wider beetroot rows yield one extra beetroot.</p>':'')+
-  '<div class="garden-grid120">'+cards+'</div>'+gardenCookingTip124()+gardenBeetButton127(plots.beetroot)+'<p id="gardenStatus120" role="status">'+message+'</p><button id="gardenBack120" class="action">Back to home actions</button>','AT HOME');
- $('modal').classList.add('garden-modal120');
+ modal('Kitchen garden','<div class="garden305"><canvas id="meadow305" width="512" height="768"></canvas>'+cards+'<div class="tip305" id="gardenStatus120" role="status"></div><button id="gardenBack120">‹ Home</button></div>'+gardenBeetButton127(plots.beetroot),'AT HOME');
+ const scene=$('meadow305').getContext('2d');
+ let current=focusId||'carrot',ax=92,ay=238;
+ function tend(id,tip){
+   current=id;
+   $('gardenStatus120').textContent=tip;
+ }
+ function meadow(){
+  if(!live()||!$('meadow305'))return;
+  const i=gardenCrops120.findIndex(c=>c.id===current);
+  const y=257+i*169,x=i===1?422:87;
+  const moving=Math.abs(ay-y)+Math.abs(ax-x)>3;
+  ax+= (x-ax)*(motion184()?.105:1);ay+=(y-ay)*(motion184()?.105:1);
+  scene.imageSmoothingEnabled=false;
+  scene.clearRect(0,0,512,768);
+  if(gardenArt39.ready15)scene.drawImage(gardenArt39,0,0,512,768);
+  character(scene,Math.round(ax),Math.round(ay),profile.appearance,i===1?'left':'right',moving&&motion184()?clock*13:0,3.7);
+  if(motion184())drawHen39(scene,{x:380+Math.round(28*Math.sin(clock*.6)),y:120,age:0,action:'walk',dir:1},clock);
+  requestAnimationFrame(meadow);
+ }
  const owner = routine, slot = KEY, serial = modalSerial65;
  const live = () => owner === routine && slot === KEY && serial === modalSerial65 && gardenAvailable120() && !$('modal').classList.contains('hidden');
  $('gardenBack120').onclick = () => {if (live()) moreHome65.onclick();};
@@ -6861,9 +6882,11 @@ function openGarden120(message = '', focusId = null) {
    persist();
    return openGarden120(result, crop.id);
   };
-  gardenScene304(crop,live,()=>handlePlot(false));
+  gardenScene304(crop,live,()=>handlePlot(false),tip=>tend(crop.id,tip));
+  if(current===crop.id)tend(current,message||button.textContent);
   if(crop.id==='beetroot'&&action==='Harvest'&&canSaveBeet127()) $('supperBeet127').onclick=()=>handlePlot(true);
  }
+ requestAnimationFrame(meadow);
  if (focusId) ($('bed304-'+focusId) || $('gardenBack120')).focus({preventScroll:true});
  return true;
 }
@@ -7404,13 +7427,13 @@ function fieldSighting126() {
  const island=island99(),site=fieldSites126[island];
  if(!site||!reedState19().camera||!reedState19().introDone) return null;
  const {minute}=calendar();
- if(minute<420||minute>=1140||(minute+site.offset)%180>=50) return null;
+ if(minute<420||minute>=1140) return null;
  return site;
 }
 
 const fieldTap126=document.createElement('button');
 fieldTap126.id='fieldTap126';
-fieldTap126.type='button';
+fieldTap126.type='button';fieldTap126.innerHTML='<svg width="28" height="24" viewBox="0 0 28 24"><path fill="#493325" d="M1 5h6l2-4h10l2 4h6v17H1z"/><circle cx="14" cy="13" r="7" fill="#ffd887"/><circle cx="14" cy="13" r="5" fill="#32716c"/><circle cx="12" cy="11" r="2" fill="white"/></svg>Camera';
 fieldTap126.className='hidden';
 $('worldWrap').appendChild(fieldTap126);
 
@@ -7419,11 +7442,7 @@ function refreshFieldTap126() {
  fieldTap126.classList.toggle('hidden',!site);
  if (!site) {fieldTap126.onclick=null;return;}
  const owner=routine,slot=KEY,island=island99();
- Object.assign(fieldTap126.style,{
-  left:(layout.x+site.x/W*layout.w)+'px',
-  top:(layout.y+(site.y-5)/H*layout.h)+'px'
- });
- fieldTap126.setAttribute('aria-label','Photograph '+fieldSpecies126(site.species).toLowerCase());
+ fieldTap126.setAttribute('aria-label','Open island camera');
  fieldTap126.onclick=event=>{
   event?.stopPropagation();
   if(owner!==routine||slot!==KEY||island!==island99()||fieldSighting126()!==site) return false;
@@ -7444,6 +7463,19 @@ function openFieldCamera126() {
   field:{owner:routine,slot:KEY,island:island99()}
  };
  $('photo19').classList.add('field-camera126');
+ const swap=$('swap305');
+ if(swap){
+ const views=[site,fieldSubjects126()[1]];
+ const names={home:['Otter shore','Puffin point'],pinewatch:['River bend','Robin glade'],reedhaven:['Dragonfly pool','Duck pond'],emberstone:['Heron bank','Wagtail trail']}[island99()];
+ let index=0;
+ function frame(){
+ const a=views[index];if(!a)return;
+ photoSession19.aim={x:Math.max(80,Math.min(W-80,a.x)),y:Math.max(60,Math.min(H-60,a.y))};
+ photoSession19.still=0;photoSession19.shot304=null;
+ $('view305').textContent=names[index];swap.textContent='↔ '+names[1-index];
+ }
+ swap.onclick=()=>{if(liveFieldCamera126()){index=1-index;frame();}};frame();
+ }
  $('photoEuan19').disabled=true;
  $('photoHint19').textContent='Drag to frame an animal. Lift your finger, then press the shutter when the frame turns green.';
  $('photoShutter19').disabled=false;
@@ -12235,6 +12267,7 @@ fieldSubjects126=function(){
 };
 const fieldDrawBefore179=drawFieldWildlife126;
 drawFieldWildlife126=function(g,land,a){
+ if(Object.hasOwn(birds179,a.id)&&guide280.ready15&&specimen280(g,a.id,a.x,a.y,34,a.pose*.3,!!a.pose))return;
  if(Object.hasOwn(birds179,a.id))return sprite179(g,a.id,a.x,a.y,46,a.pose);
  return fieldDrawBefore179(g,land,a);
 };
@@ -12369,7 +12402,11 @@ function paintVisitor181(btn,find){
   btn.style.opacity=String(.28+lift*.72);
   a.y+=Math.round(12-19*lift);
  }else{btn.style.clipPath='';btn.style.opacity='';}
- if(btn.spriteKey!==a.id+pose){
+ if(guide280.ready15&&crop280(a.id)){
+  if(btn.spriteKey!=='art'+a.id){btn.spriteKey='art'+a.id;btn.innerHTML='<canvas width="96" height="80" aria-hidden="true"></canvas>';}
+  const canvas=btn.firstElementChild;
+  if(canvas?.getContext){const g=canvas.getContext('2d');g.clearRect(0,0,96,80);specimen280(g,a.id,48,40,60,clock,motion184());}
+ }else if(btn.spriteKey!==a.id+pose){
   btn.spriteKey=a.id+pose;
   let body='';
   cells179(a.id,pose,(x,y,c)=>body+='<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="'+c+'"/>');
@@ -14472,9 +14509,9 @@ function share281(here,back){
 art.onload=()=>{scratch.width=W;scratch.height=H;const g=scratch.getContext('2d',{willReadFrequently:true});g.imageSmoothingEnabled=false;g.drawImage(art,0,0,W,H);pixels=g.getImageData(0,0,W,H).data;buildGrid();makeFoam();buildSeaLayers();buildCoastalDetail();try{const data=localStorage.getItem(KEY);if(data)load(JSON.parse(data));}catch(e){console.warn('Saved game unavailable:',e.message);}if(settings.ambient)prepareWaterFrames(scratch,seaMask,0);ready=true;$('loading').classList.add('hidden');show('menu');if(!return302())openStudio162();renderLabels();requestAnimationFrame(frame);};
 art.onerror=()=>{$('loadDetail').textContent='The island image could not load. Check assets/island.png was uploaded.';};art.src='assets/island-v34.png';
 document.addEventListener('visibilitychange',()=>{if(document.hidden){reeling=false;persist();}});window.addEventListener('pagehide',persist);window.addEventListener('blur',()=>{reeling=false;});
-if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js?v=0.304.0').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js?v=0.305.0').catch(()=>{});
 // The displayed build is set by the executing code, never by a potentially newer HTML shell.
-const BUILD_VERSION='0.304.0';
+const BUILD_VERSION='0.305.0';
 window.archipelagoBuild=BUILD_VERSION;
 $('buildVersion').textContent='Archipelago · v'+BUILD_VERSION;
 $('checkUpdates').onclick=async()=>{const b=$('checkUpdates');b.disabled=true;b.textContent='Checking…';try{const r=await fetch('./version.json?check='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('Update check unavailable');const v=await r.json();if(!/^\d+\.\d+\.\d+$/.test(v.version))throw Error('Invalid version');const registration=await navigator.serviceWorker?.getRegistration?.();if(registration)await registration.update();if(v.version!==BUILD_VERSION){const u=new URL('./',location.href);u.searchParams.set('update',v.version);u.searchParams.set('refresh',Date.now());location.replace(u.href);return;}b.textContent='You’re up to date';$('buildVersion').textContent='Archipelago · v'+BUILD_VERSION+' · up to date';}catch(e){b.textContent='Could not check · try again';}finally{b.disabled=false;}};
@@ -15222,7 +15259,7 @@ loadRoutine=function(data){
   for(const k of Object.keys(b))if(Number.isInteger(src[k])&&src[k]>=0&&src[k]<=7)b[k]=src[k];
  }
 };
-function gardenScene304(crop,live,commit){
+function gardenScene304(crop,live,commit,tend){let active=false;
  const c=$('bed304-'+crop.id),g=c.getContext('2d'),b=bed304(crop),plot=gardenPlots120()[crop.id];
  const green=gardenStatus120(crop,plot),label=$('garden120-'+crop.id);
  const stage=()=>plot?green.action==='Water'?'water':green.action==='Harvest'?'pick':'grow':b.weeds?'weed':b.soil!==7?'hoe':'seed';
@@ -15231,9 +15268,12 @@ function gardenScene304(crop,live,commit){
  function draw(){
   const step=stage(),rect=(x,y,w,h,f)=>{g.fillStyle=f;g.fillRect(x,y,w,h);};
   g.imageSmoothingEnabled=false;
-  rect(0,0,288,116,'#759a4b');
-  for(let i=0;i<125;i++)rect((i*73)%288,(i*i*3)%116,4,4,i%2?'#99ba59':'#557d48');
-  rect(10,12,268,99,'#603e30');rect(13,10,262,92,'#db9953');rect(19,16,250,80,'#78432b');
+  g.clearRect(0,0,288,116);
+  for(let j=0;j<26;j++){
+   const x=15+j*10,y=13+(j*7%5);
+   rect(x,y,11,87+j%4,'#553829');rect(x,y+3,11,78,'#814b30');
+   rect(x+2,y,6,3,'#bc8050');
+  }
   rect(22,21,244,72,'#a5653b');
   for(let i=0;i<96;i++)rect(24+i*43%235,24+i*i%64,5,3,i%3?'#884c31':'#ce8750');
   for(let i=0;i<3;i++){
@@ -15264,7 +15304,7 @@ function gardenScene304(crop,live,commit){
    if(step==='water'){rect(x-10,y-35,30,19,'#67afb4');rect(x-20,y-29,16,6,'#498f99');rect(x-19,y-19,4,10,'#a5eaff');}
   }
   const tip={weed:'Pull each weed upwards',hoe:'Drag across the soil',seed:'Tap each furrow to sow',water:'Sweep across to water',pick:'Pull a crop up to harvest',grow:green.text}[step];
-  label.textContent=tip; c.setAttribute('aria-label',crop.name+'. '+tip+'. Use Enter for one step.');
+  label.textContent=tip;if(active)tend(tip); c.setAttribute('aria-label',crop.name+'. '+tip+'. Use Enter for one step.');
  }
  function work(step,i){
   if(!live()||stage()!==step||step==='grow')return;
@@ -15282,7 +15322,7 @@ function gardenScene304(crop,live,commit){
  }
  const pt=e=>{const r=c.getBoundingClientRect();return {x:Math.round((e.clientX-r.left)*288/r.width),y:Math.round((e.clientY-r.top)*116/r.height)};};
  const col=x=>Math.max(0,Math.min(2,Math.floor((x-20)/82)));
- c.onpointerdown=e=>{
+ c.onpointerdown=e=>{active=true;tend(label.textContent);
   if(!live()||drag||stage()==='grow')return;
   const p=pt(e);drag={...p,id:e.pointerId,from:p.y,start:p.x,step:stage(),i:col(p.x)};
   c.setPointerCapture?.(e.pointerId);
@@ -15302,7 +15342,7 @@ function gardenScene304(crop,live,commit){
   if(live())draw();
  };
  c.onlostpointercapture=c.onpointercancel=c.onpointerup=e=>{if(drag?.id===e.pointerId){drag=null;if(live())draw();}};
- c.onkeydown=e=>{if(!e.repeat&&['Enter',' '].includes(e.key)){
+ c.onkeydown=e=>{active=true;tend(label.textContent);if(!e.repeat&&['Enter',' '].includes(e.key)){
   e.preventDefault();const s=stage(),mask=s==='weed'?b.weeds:7^(b[{hoe:'soil',seed:'seeds',water:'water'}[s]]||0);
   work(s,[0,1,2].find(i=>mask&(1<<i))||0);
  }};

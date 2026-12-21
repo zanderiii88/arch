@@ -1,3 +1,11 @@
+# Archipelago 0.305.0 - Out in the garden
+
+Extract over v0.296.0 through v0.304.0. Keep existing assets. Include the unchanged golf-v304.js.
+
+- Tend three rows in the outdoor garden. Touch a row to bring your character over and see the next gesture.
+- Once you own the camera and complete Euan’s introduction, tap Camera on the map from 07:00 until 19:00. Switch viewpoints beside the shutter.
+- Slower river washes with eased motion. Larger egg marker. Detailed animated shore and land visitors.
+
 # Archipelago 0.304.0 - Hands in the soil
 
 Extract over 0.296.0 through 0.303.0. Keep existing assets and saves. Upload golf-v304.js alongside game.js, index.html, style.css, version.json and sw.js.
