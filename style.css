@@ -278,7 +278,7 @@ h1,h2,h3,.conversation-name15{font-weight:400;letter-spacing:0}
 
 /* Scenery and the dock floor are world-space pixel art. */
 canvas{image-rendering:pixelated}
-#dockBack15{display:none!important}
+
 /* Compact touch controls for grid furniture placement. */
 #homeEditControls58>.action{width:auto;flex:1 1 0;min-width:0;min-height:44px;padding:8px 6px;font-size:14px;margin:0;white-space:nowrap;line-height:1.2}
 
@@ -1398,7 +1398,7 @@ details.field180 summary{cursor:pointer;font-size:20px;color:#24584b;padding:7px
 #app #lifeHUD #lifeClock{display:grid!important;grid-template-columns:auto auto;gap:0 4px;align-items:center;justify-content:start;min-width:0}
 #lifeClock .clock-date71{grid-column:1/-1}
 #lifeClock .coins296{display:block!important;font-size:12px!important;color:#70441d;font-weight:bold;line-height:1;max-width:38px;overflow-wrap:anywhere}
-#app #workshop20 #workshopBack20{display:none!important}
+
 #app #potAddBait25 .food-values45{display:none!important}
 #app #potChoices25 #potAddBait25{display:flex;gap:10px;align-items:center;justify-content:center}
 #app #potAddBait25 .item-art{width:40px;height:40px}
@@ -1417,3 +1417,19 @@ details.field180 summary{cursor:pointer;font-size:20px;color:#24584b;padding:7px
 #app #modal .kitchen38 .portion220 :is(img,svg,.item-art,.food-icon45){width:min(6vw,25px)!important;height:24px!important;min-width:0!important}
 #app #modal .kitchen38 .kitchen-shelves38{grid-template-columns:none!important;grid-auto-columns:calc((100% - 12px) / 3)!important;overflow-x:auto!important}
 #app #modal .kitchen38 [data-ingredient38]{min-width:0!important;width:100%!important}
+
+/* Woodland survey and shared return controls */
+#app #forage #forestHint13{display:block!important;left:8px;bottom:6px;width:65%;font-size:16px;line-height:1.12;background:#24453be8;color:#fff6d6;border-radius:12px;padding:6px 10px;pointer-events:none}
+#app .screen>.game-head.returnHead297>div{min-width:0;padding-left:0!important}
+#app .screen>.game-head.returnHead297>button.return297:not(.hidden){position:relative!important;inset:auto!important;transform:none!important;order:-5;display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 44px!important;width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;margin:0!important;padding:4px!important;background:linear-gradient(#fff9df,#f6d793);border:2px solid #956737;border-radius:15px;box-shadow:0 3px #67402a}
+#app .return297 .exit-arrow36{width:30px;height:30px;animation:none!important}
+#app #modal .modal-card:has(.topic-speaker143){max-width:390px;padding:20px 16px;max-height:80dvh;overflow-y:auto}
+#app #modal .modal-card:has(.topic-speaker143) #modalTitle{font-size:25px;line-height:1.1;margin:4px 0 10px}
+#app #modal .modal-card:has(.topic-speaker143) #modalBody button{font-size:18px;min-height:44px;margin:3px 0;padding:7px}
+
+#app #modal .animal297{text-align:center;background:#e1e8cb;border:2px solid #b9b97c;border-radius:18px;margin:4px 0 10px}
+#app #modal .animal297 svg{width:90px;height:90px;margin:8px}
+#app #house .returnHead297 #houseExit{max-width:44px!important}
+#app #forage .returnHead297 span{white-space:normal;line-height:1.05}
+#app #workshopExitHit20 .exit-arrow36,#app #cottageExitHit27 .exit-arrow36{visibility:hidden}
+#app .screen>.game-head.returnHead297>button.return297{top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;align-self:center}

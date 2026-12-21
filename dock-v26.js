@@ -8,7 +8,7 @@ function boat(kind,{progress=0,phase='away'}={},time=0,ambient=true){
  const info=boatInfo[kind],p=clamp(progress,0,1),sail=clamp(p/.70,0,1),ease=sail*sail*(3-2*sail),pull=clamp((p-.70)/.30,0,1),dock=pull*pull*(3-2*pull),x=-440+(berths[kind]+440)*ease,bob=ambient?Math.sin(time*1.25+info.row)*1.2:0,y=215+260*dock+bob,scale=360/1024,top=y-info.bottom*scale;
  return {kind,phase,progress:p,x,y,top,width:360,scale,personX:x-180+info.personX*scale,waist:top+info.waist*scale,footY:y+23,info};
 }
-function floor(x,y,iris=false){const blocks=[[660,740,492,517],[423,477,492,515],[923,977,492,512],[877,923,493,516],[607,709,569,596],[694,790,569,596],[892,968,570,596]];return x>=20&&x<=1256&&y>=488&&y<=605&&!(x>=1124&&x<=1180&&y>=488&&y<=521)&&!(x>=1009&&x<=1085&&y>=488&&y<=521)&&!(iris&&Math.hypot(x-925,y-568)<23)&&!blocks.some(([l,r,t,b])=>x>=l&&x<=r&&y>=t&&y<=b);}
+function floor(x,y,iris=false){const blocks=[[660,740,492,517],[423,477,492,515],[923,977,492,512],[877,923,493,516],[607,709,569,596],[694,790,569,596],[892,968,570,596]];return x>=150+(605-y)*.29&&x<=1256&&y>=488&&y<=605&&!(x>=1124&&x<=1180&&y>=488&&y<=521)&&!(iris&&Math.hypot(x-925,y-568)<23)&&!blocks.some(([l,r,t,b])=>x>=l&&x<=r&&y>=t&&y<=b);}
 function route(from,to,iris=false){
  const nodes=[],unit=8;for(let y=492;y<=604;y+=unit)for(let x=24;x<=1256;x+=unit)if(floor(x,y,iris))nodes.push({x,y});
  const near=p=>nodes.reduce((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)<=Math.hypot(b.x-p.x,b.y-p.y)?a:b),start=near(from),goal=near(to),key=p=>p.x+':'+p.y,set=new Set(nodes.map(key)),queue=[start],prev=new Map([[key(start),null]]);let end=null;

@@ -1,3 +1,18 @@
+# Archipelago 0.298.0 - Euan’s field notes
+
+Extract over the existing 0.296.0 checkpoint or 0.297.0. Includes the woodland notebook update. Keep the existing save and assets.
+
+Euan asks to see your journal at the hide and invites you to keep recording wildlife. Earlier discoveries count. Show my journal displays the available reward at the hide or completed field hut. The payment button now sits above the list and Euan acknowledges your contribution. The existing milestone amounts and single-payment records are preserved. Players who have met Euan can show him the journal on a return visit. Pinewatch shows survey fees after you meet him.
+
+# Archipelago 0.297.0 - The woodland notebook
+
+Apply over the confirmed 0.296.0 checkpoint. Extract the files into the existing game root, keeping the other files and your save. This update includes dock-v26.js for the new walkable pier edge.
+
+- Pinewatch woodland sightings count towards the existing 55-coin survey. Tap a creature for its field note and leave it in place. Take completed field notes to the Reedhaven hide. Old sightings, paid surveys and carried animals are preserved. Pine cones, feathers and mushrooms can still be dragged to the basket. New daily patches shuffle their positions.
+- Seven neighbours have spoken questions, lunch follow-ups and more specific prompts during longer stories. Existing delayed replies and gifts keep their save keys. The bench plan and later exchanges no longer reference parents.
+- Sixteen scenes share a top-left return control. Walking through a doorway still works. The pier ends with a timber beam and two mooring posts. The removed dock freezer no longer blocks movement.
+- Checked a fresh journey through credits, the opening, timber and cooking interactions, delayed replies, post, the ferry bench and the woodland survey. The new qa/woodland-297.js runs with node qa/check.cjs . qa/woodland-297.js in the development tree. Isolated narrow-screen checks covered nine headers and the pier. Live Android interactions still need playtesting.
+
 # Archipelago 0.296.0 - Back at the harbour
 
 Extract the contents into the existing game root over 0.284.0 through 0.295.0. Keep the existing assets, save data and site address. This is a cumulative update, not a standalone game. Refresh after deployment and check version.json if the old interface persists.
