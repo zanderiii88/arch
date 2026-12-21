@@ -1,3 +1,20 @@
+# Archipelago 0.304.0 - Hands in the soil
+
+Extract over 0.296.0 through 0.303.0. Keep existing assets and saves. Upload golf-v304.js alongside game.js, index.html, style.css, version.json and sw.js.
+
+- Pull weeds upwards, sweep the soil, tap the furrows, water and harvest. Tap an awake hen to pet her.
+- Hold to raise the axe. Drag the pan sideways. Follow the ripples to clear channels. Tap rocks to swing the pickaxe.
+- Camera prints preserve the framing. Try the four field photography shortcuts in developer mode.
+- Golf adds yardages, bends, coastal scenery and spectator boats. A thrown-back ball costs only the original stroke.
+
+# Archipelago 0.303.0 - One more go
+
+Extract over any checkpoint from 0.296.0 through 0.302.0. Keep your other game files and assets. Existing save keys are unchanged.
+
+Developer · Mini-game tests now groups the 22 activities by location and adds a single-hole picker for Coastal Nine. Retry reloads the current test with fresh supplies. Tests returns to the list near the last selection. Exit returns to the title. Returning directly to a test requires session storage. If the browser blocks it, the game reloads at the title.
+
+The gardening test includes an empty carrot plot, thirsty potatoes and ripe beetroot. In all modes, harvesting beetroot now adds two to the pantry, or three with Mini’s wider rows. Putting one aside for supper still uses one from that harvest. Earlier missing harvests cannot be reconstructed.
+
 # Archipelago 0.302.0 - Mini-game practice
 
 Extract over 0.296.0 through 0.301.0. Keep your existing assets. This is a cumulative update.

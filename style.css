@@ -1461,3 +1461,16 @@ details.field180 summary{cursor:pointer;font-size:20px;color:#24584b;padding:7px
 #modalBody .games302{flex:none;padding-bottom:10px}
 @media(max-height:620px){#menu .menu-actions{gap:5px}#menu .brand{max-height:22vh}#menu .menu-actions button{min-height:39px}}
 
+
+#bar302 #title302{font-size:15px;min-width:0;line-height:1.05}
+#bar302:not(.hidden) button{padding:3px 9px;min-width:48px;min-height:40px;flex:none;font-size:16px}
+#modal .games302 h3{grid-column:1/-1;font-size:19px;color:#346758;margin:8px 0 0;border-bottom:1px solid #cfa86c;padding:2px 0}
+#modal .games302 details{grid-column:1/-1}
+#modal .games302 summary{cursor:pointer;font-size:18px;padding:12px 8px;text-align:center;border:2px solid #895333;border-radius:12px;background:#346758;color:#fff1ca}
+#modal .games302 details button{display:block;width:100%;margin:8px 0;text-align:left;padding-left:12px;min-height:44px}
+
+#modal .garden-grid120{display:grid;grid-template-columns:1fr;gap:9px}
+.bed304{background:#fae6b7;border:2px solid #b28354;border-radius:12px;overflow:hidden;padding:5px 6px;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4px;font-size:17px}
+.bed304 span{text-align:right;color:#285949;font-size:15px}
+.bed304 canvas{grid-column:1/-1;width:100%;height:auto;image-rendering:pixelated;touch-action:none;border-radius:7px}
+#panCanvas75{touch-action:none}
