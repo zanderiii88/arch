@@ -1,3 +1,35 @@
+# Archipelago 0.296.0 - Back at the harbour
+
+Extract the contents into the existing game root over 0.284.0 through 0.295.0. Keep the existing assets, save data and site address. This is a cumulative update, not a standalone game. Refresh after deployment and check version.json if the old interface persists.
+
+## What changed
+
+- The clock shows the coin balance. Timetable is restricted to the map and dock. The personal map mailbox stays home. The freezer opens from the home fridge, with existing contents preserved.
+- Fish caught at home can go directly into the dock crate for a quoted 08:00 payment. Take them back at your home mailbox before collection. Eligible request fish keep their special action. Releasing keeps the discovery. No new catches are automatically released or marked for Bruce.
+- Kit explains bait. The first two neighbour catches stay free. Crab pots use one coastal bait or one explicitly selected spare fish, showing the cheapest eligible fish and avoiding held items. Either option takes three hours. Existing pots still load.
+- Backpack finds are grouped by category. Food actions stay in view. Fruit now reads Apple using the same save key. The pan can discover recipes independently of the selected card. Ingredient requirements share the available width.
+- Katie has a longer introduction. Ben no longer gets a repeated introduction. Jamie's lunch, forestry and follow-up conversations fit together. The scallop shell holds loose change.
+- A first timber lesson can be started in conversation. Hold the swing button and release in the green for two cuts, or tap for one. The tree falls at a fixed scale. The upright saw accepts drags across the saw panel and keeps the buttons. The workshop uses its doorway exit.
+- Returning home during the wheel search gives a beach reminder. The checklist suggests the detector while waiting for Katie. Low needs can prompt a breakfast reminder on waking. Ferry journeys use night lighting, the dolphin surfaces periodically and fresh forage patches use staggered positions.
+
+## Verification
+
+The game logic tests include the opening, a fresh save through credits, timed and ordinary chopping, pot reload and retrieval, direct sale and single payout, requests, inventory stacks, kitchen mixing, board delivery and wildlife. New checks are in qa/harbour-296.js, qa/play-296.js and qa/timber-296.js. Run with node qa/check.cjs . qa/harbour-296.js from the game root, substituting the relevant test name.
+
+Layout checks used isolated phone-sized renders. On a phone, check a long island name, the coin display, ingredient scrolling, the axe timing, live saw drag, ferry at night and returning from Pinewatch. Existing fruit is treated as apples. More fruit varieties, a full navigation and dialogue pass, the pier end and a wider audit of island-name references remain open.
+
+# Archipelago 0.295.0 - Wildlife on the move
+
+Extract over 0.284.0 through 0.294.0. Keep your existing save.
+
+Shore and meadow animals remain visible while you choose a destination, walk and pass nearby. Taps go through to the map until you stop, when the animal can be observed again. Time windows and species rotations are unchanged.
+
+Phone check - While a rabbit or seal is present, walk towards the shack and redirect midway. Stop and tap the animal to open its field note.
+
+# Archipelago 0.294.0 - Gran’s good cups
+
+Extract over 0.284.0 through 0.293.0. On the first visit to the shack, Hannah notices the familiar smell as she spots Gran’s cups. The four stops and unpacking choice are unchanged. Existing saves past the tour will not repeat it.
+
 # Archipelago 0.293.0 - At the pier
 
 Extract over 0.284.0 through 0.292.0. Replace matching files, including the assets folder contents. Existing saves continue.

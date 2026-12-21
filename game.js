@@ -124,7 +124,7 @@ function load(data){if(data.version!==1||typeof data.name!=='string'||!data.name
 function modal(title,body,kicker='ARCHIPELAGO'){ $('modal').classList.remove('inventory-full','inventory-fridge','inventory-chest','inventory-bag','inventory-delivery','inventory-freezer','mail-reading','paper-article','paper-letter'); $('modalTitle').textContent=title;$('modalBody').innerHTML=body;$('modalKicker').textContent=kicker;$('modal').classList.remove('hidden');$('closeModal').focus();}
 function close(){ $('modal').classList.add('hidden');leavingRecap=false;if(screen==='fishing'&&fishState==='caught')fishMode('idle'); }
 $('closeModal').onclick=close;$('modal').onclick=e=>{if(e.target===$('modal'))close();};document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
-function settingsPanel(){modal('A moment ashore',`<label class="setting">Scene animation<input id="ambientToggle" type="checkbox" ${settings.ambient?'checked':''}></label><label class="setting">Interaction markers<input id="labelToggle" type="checkbox" ${settings.labels?'checked':''}></label><label class="setting">Always show place names<input id="names173" type="checkbox" ${settings.fullNames173?'checked':''}></label><label class="setting">Bite & sleep sounds<input id="soundToggle" type="checkbox" ${settings.sound?'checked':''}></label><label class="setting">Bite vibration<input id="vibrationToggle" type="checkbox" ${settings.vibration?'checked':''}></label><button class="action" id="testBiteCue">Try bite alert</button><p class="mini-note">Vibration and audio depend on your phone and browser.</p><div class="save-downloads151">${saveDownloadSlots151.map(slot=>'<button class="action" id="'+slot.id+'" '+((slot.key===KEY&&profile||localStorage.getItem(slot.key))?'':'disabled')+'>'+slot.label+'</button>').join('')}</div><button class="action" id="importSave">Import into ${KEY==='archipelago-story-test-v45'?'Story test':'Main save'}</button>${screen==='game'?'<button class="action" id="returnMenu">Save & return to title</button>':''}<p class="mini-note">Progress is saved on this device. Export a backup before clearing browser data or changing phones.</p><p class="mini-note">v0.293.0 · Small island signals</p>`,'SETTINGS');$('names173').onchange=e=>{settings.fullNames173=e.target.checked;persist();};$('ambientToggle').onchange=e=>{settings.ambient=e.target.checked;persist();};$('labelToggle').onchange=e=>{settings.labels=e.target.checked;renderLabels();persist();};$('soundToggle').onchange=e=>{settings.sound=e.target.checked;if(settings.sound)unlockBiteAudio();persist();};$('vibrationToggle').onchange=e=>{settings.vibration=e.target.checked;persist();};$('testBiteCue').onclick=()=>{Promise.resolve(unlockBiteAudio()).then(biteAlert);};for(const slot of saveDownloadSlots151)bindNeighbour143(slot.id,()=>true,()=>downloadSlot151(slot));$('importSave').onclick=()=>$('importFile').click();if($('returnMenu'))$('returnMenu').onclick=()=>{persist();path=[];close();show('menu');};}
+function settingsPanel(){modal('A moment ashore',`<label class="setting">Scene animation<input id="ambientToggle" type="checkbox" ${settings.ambient?'checked':''}></label><label class="setting">Interaction markers<input id="labelToggle" type="checkbox" ${settings.labels?'checked':''}></label><label class="setting">Always show place names<input id="names173" type="checkbox" ${settings.fullNames173?'checked':''}></label><label class="setting">Bite & sleep sounds<input id="soundToggle" type="checkbox" ${settings.sound?'checked':''}></label><label class="setting">Bite vibration<input id="vibrationToggle" type="checkbox" ${settings.vibration?'checked':''}></label><button class="action" id="testBiteCue">Try bite alert</button><p class="mini-note">Vibration and audio depend on your phone and browser.</p><div class="save-downloads151">${saveDownloadSlots151.map(slot=>'<button class="action" id="'+slot.id+'" '+((slot.key===KEY&&profile||localStorage.getItem(slot.key))?'':'disabled')+'>'+slot.label+'</button>').join('')}</div><button class="action" id="importSave">Import into ${KEY==='archipelago-story-test-v45'?'Story test':'Main save'}</button>${screen==='game'?'<button class="action" id="returnMenu">Save & return to title</button>':''}<p class="mini-note">Progress is saved on this device. Export a backup before clearing browser data or changing phones.</p><p class="mini-note">v0.296.0 · Small island signals</p>`,'SETTINGS');$('names173').onchange=e=>{settings.fullNames173=e.target.checked;persist();};$('ambientToggle').onchange=e=>{settings.ambient=e.target.checked;persist();};$('labelToggle').onchange=e=>{settings.labels=e.target.checked;renderLabels();persist();};$('soundToggle').onchange=e=>{settings.sound=e.target.checked;if(settings.sound)unlockBiteAudio();persist();};$('vibrationToggle').onchange=e=>{settings.vibration=e.target.checked;persist();};$('testBiteCue').onclick=()=>{Promise.resolve(unlockBiteAudio()).then(biteAlert);};for(const slot of saveDownloadSlots151)bindNeighbour143(slot.id,()=>true,()=>downloadSlot151(slot));$('importSave').onclick=()=>$('importFile').click();if($('returnMenu'))$('returnMenu').onclick=()=>{persist();path=[];close();show('menu');};}
 $('menuSettings').onclick=settingsPanel;$('pause').onclick=settingsPanel;
 $('importFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>2000000)throw Error('Too large');const data=JSON.parse(await file.text());load(data);persist();close();renderLabels();show('game');notify('Your island save is ready.');}catch(err){modal('Could not load that save','<p>Please choose a valid Archipelago save exported from Settings.</p>');}e.target.value='';};
 $('newGame').onclick=()=>{if(profile){modal('Start a new island story?','<p>This replaces the save on this device. You can export your current save in Settings first.</p><button class="action" id="confirmNew">Create a new character</button>');$('confirmNew').onclick=()=>{close();openCreator();};}else openCreator();};
@@ -300,7 +300,7 @@ function visitorBoat(kind,t,force=false){const active=boatState(kind).active;if(
 const START_DATE=Date.UTC(2026,5,1),DAY=1440,TIME_SPEED=2;
 function freshRoutine(){return {food:100,water:100,location:'game',room:{x:256,y:580,dir:'up'},fridge:{bread:24,fruit:18,meal:12,water:30},bedMeal:false,pendingWake:0,collapseAt:1560,creatures:[],poolRecords:{crab:0,hermit:0,octopus:0},spoiledFood:0};}
 let routine=freshRoutine(),sleeping=null,wakeBounce=0,lastLifeUI=-1,roomPath=[],roomTarget=null,roomWalking=false;
-const foodTypes={food:{name:'Picnic snack',food:35,water:0},bread:{name:'Bread',food:30,water:0},fruit:{name:'Fruit',food:22,water:12},meal:{name:'Simple meal',food:50,water:5},water:{name:'Water',food:0,water:45}};
+const foodTypes={food:{name:'Picnic snack',food:35,water:0},bread:{name:'Bread',food:30,water:0},fruit:{name:'Apple',food:22,water:12},meal:{name:'Simple meal',food:50,water:5},water:{name:'Water',food:0,water:45}};
 function absoluteMinute(){return 480+economy.time;}
 function calendar(min=absoluteMinute()){const day=Math.floor(min/DAY),m=Math.floor(min%DAY),d=new Date(START_DATE+day*86400000);return {day,weekday:d.getUTCDay(),hour:m/60,minute:m,date:d,clock:`${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`,short:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getUTCDay()]};}
 function dateText(min=absoluteMinute()){const c=calendar(min);return `${c.short} ${c.date.getUTCDate()} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][c.date.getUTCMonth()]} · ${c.clock}`;}
@@ -978,14 +978,17 @@ const harvest10=harvestSale;harvestSale=function(service,commit=false){let resul
 const loadStorage10=loadRoutine;loadRoutine=function(d){loadStorage10(d);for(const k of Object.keys(foodTypes))if(Number.isSafeInteger(d?.fridge?.[k])&&d.fridge[k]>=0)routine.fridge[k]=d.fridge[k];routine.coldStores={fridge:{fish:[],creatures:[]},freezer:{fish:[],creatures:[]}};routine.freezerFood={};for(const s of ['fridge','freezer'])for(const kind of ['fish','creatures']){const a=d?.coldStores?.[s]?.[kind];if(Array.isArray(a))routine.coldStores[s][kind]=a.filter(c=>kind==='fish'?validCatch(c):['crab','prawn'].includes(c.species)&&Number.isFinite(c.size)&&c.size>0&&typeof c.caughtAt==='string');}for(const k of Object.keys(foodTypes)){const n=d?.freezerFood?.[k];if(Number.isSafeInteger(n)&&n>=0)routine.freezerFood[k]=n;}for(const kind of ['fish','creatures']){const old=routine.chest[kind].splice(0);for(const c of old){if(!c.spoiled&&(kind==='fish'||['crab','prawn'].includes(c.species)))coldBox('freezer')[kind].push(c);else (kind==='fish'?bucket:routine.creatures).push(c);}}};
 transferCatches=function(kind,fromChest,all=false){if(!fromChest)return false;const a=routine.chest[kind];if(!a?.length)return false;(kind==='fish'?bucket:routine.creatures).push(...a.splice(0,all?a.length:1));persist();return true;};
 
-openInventory=function(mode='bag',message=''){cleanInventoryDrag();if(poolHeld)releasePool(true);if(beachHeld||beachPointer)releaseBeach(true);inventoryMode=mode;inventorySelected=null;const other=mode==='bag'?null:mode==='delivery'?'parcel':mode;const active=routine.post.requests.filter(r=>['finding','ready','shipped'].includes(r.status));if(!active.some(r=>r.id===deliveryRequest))deliveryRequest=active[0]?.id;const req=active.find(r=>r.id===deliveryRequest);const titles={bag:'Your backpack',fridge:'The fridge',chest:'Your wooden chest',delivery:'Your mailbox',freezer:'Dock freezer'};
+openInventory=function(mode='bag',message=''){cleanInventoryDrag();if(poolHeld)releasePool(true);if(beachHeld||beachPointer)releaseBeach(true);inventoryMode=mode;inventorySelected=null;const other=mode==='bag'?null:mode==='delivery'?'parcel':mode;const active=routine.post.requests.filter(r=>['finding','ready','shipped'].includes(r.status));if(!active.some(r=>r.id===deliveryRequest))deliveryRequest=active[0]?.id;const req=active.find(r=>r.id===deliveryRequest);const titles={bag:'Your backpack',fridge:'The fridge',chest:'Your wooden chest',delivery:'Your mailbox',freezer:'The freezer'};
  const container=(source,title)=>`<section class="inventory-container ${['fridge','freezer'].includes(source)?'fridge-appliance':''} ${source==='pack'?'backpack-panel':''}" data-inventory-container="${source}" tabindex="0" aria-label="${source==='pack'?'Backpack':source}">${source==='fridge'?'<div class="open-fridge-door" aria-hidden="true"><i></i><i></i><i></i></div><div class="fridge-light" aria-hidden="true"></div>':''}<h3>${uiIcon(source==='pack'?'bag':source==='freezer'?'freezer':source==='fridge'?'fridge':source==='chest'?'chest':'mail')} ${title}<small>${source==='pack'?packUsed()+'/12':['fridge','freezer'].includes(source)?coldUsed(source)+'/'+(source==='fridge'?24:source==='freezer'?48:COLD_SLOTS):''}</small></h3><div class="inventory-grid" id="inventory-${source}"></div>${source==='fridge'?'<div class="crisper-drawers" aria-hidden="true"><i></i><i></i></div>':''}</section>`;
  modal(titles[mode],`${mode==='delivery'?mailboxTabs('outbox'):''}${message?`<p class="trade-message" role="status">${message}</p>`:''}${mode==='delivery'?`<label class="request-selector">Request<select id="deliveryRequest">${active.map(r=>`<option value="${r.id}" ${r.id===deliveryRequest?'selected':''}>${requestKinds[r.kind].title} · ${requestStatus(r)}</option>`).join('')}</select></label><p class="outbox-status">${req?requestKinds[req.kind].need:'New requests arrive by post.'}</p>`:''}<div class="inventory-panes ${other?'':'single-pane'}">${other?container(other,other==='parcel'?'Outbox':other==='chest'?'Storage':other==='freezer'?'Freezer':'Fridge'):''}${container('pack','Backpack')}<section class="inventory-container bucket-panel" data-inventory-container="pack"><h3>${artIcon('bucket')} Buckets & beach finds</h3><div id="inventory-catches"></div></section>${mode==='delivery'?'<section class="inventory-container"><h3>Cold storage</h3><div class="inventory-grid" id="cold-request-items"></div></section>':''}</div><div id="inventoryDetail" class="inventory-detail"></div>${mode==='delivery'&&req?`<p class="outbox-status">${req.status==='ready'?'Sealed and safe until collection.':req.status==='shipped'?'Collected. Your reply will arrive by ferry.':'The ferry will collect the sealed parcel on its next mail run.'}</p>`:''}`,'');
  $('modal').classList.add('inventory-full','inventory-'+mode);if(mode==='delivery')wireMailboxTabs();const entries=[];
  for(const source of ['pack',...(other?[other]:[]),...(mode==='delivery'?['fridge','freezer']:[])]){const list=inventoryEntries(source),tile=e=>{const i=entries.push(e)-1,eligible=other==='parcel'&&inventoryValid(e,'parcel');return `<button class="inventory-tile ${eligible?'eligible':''} ${e.ref?.spoiled?'spoiled':''}" data-entry="${i}" aria-label="${htmlText(inventoryName(e))}, ${tags200[category200(e)][0]}, ${e.count}${e.ref?.spoiled?', spoiled':''}">${tag200(e)}${inventoryArt(e)}${e.kind==='stock'||e.refs292&&e.count>1?`<b>×${e.count}</b>`:e.ref?.size?`<small>${e.ref.size.toFixed(1)} cm</small>`:''}${eligible?'<i aria-label="Matches this request">✉</i>':''}${e.ref?.spoiled?'<i>!</i>':''}</button>`;};
  const supplies=source==='pack'?list.filter(e=>e.kind==='stock'):list,min=source==='pack'?12:source==='fridge'?24:source==='freezer'?48:source==='parcel'?1:18;
  const target=mode==='delivery'&&['fridge','freezer'].includes(source)?$('cold-request-items'):$('inventory-'+source);target.innerHTML+=(mode==='delivery'&&['fridge','freezer'].includes(source)?supplies.filter(e=>inventoryValid(e,'parcel')):supplies).map(tile).join('')+Array.from({length:mode==='delivery'&&['fridge','freezer'].includes(source)?0:Math.max(0,min-supplies.length)},()=>'<div class="inventory-slot" aria-hidden="true"></div>').join('');
- if(source==='pack'){const catches=list.filter(e=>e.kind!=='stock');$('inventory-catches').innerHTML=catches.length?`<div class="catch-pocket-grid">${catches.map(tile).join('')}</div>`:'<p class="mini-note">Your buckets are empty.</p>';}}
+ if(source==='pack'){const catches=list.filter(e=>e.kind!=='stock');$('inventory-catches').innerHTML='<p class="mini-note">No backpack slots needed. Store fresh catches in the fridge or freezer at home before bed.</p>'+['Fish','Shore creatures','Woodland finds','Beach finds'].map((name,i)=>{
+ const rows=catches.filter(e=>(e.kind==='fish'?0:e.kind==='creature'?(forestSpecies13.some(s=>s.id===e.ref.species)?2:1):e.kind==='find'&&!['pinecone','feather'].includes(e.key)?3:2)===i);
+ return rows.length?'<h4>'+name+' · '+rows.reduce((n,e)=>n+(e.count||1),0)+'</h4><div class="catch-pocket-grid">'+rows.map(tile).join('')+'</div>':'';
+ }).join('')+(catches.length?'':'<p class="mini-note">Your buckets are empty.</p>');}}
  const select=e=>{if(e.key==='outfit201'&&inventoryStock(e.source).outfit201)return outfits200(false);inventorySelected=e;document.querySelectorAll('.inventory-tile').forEach(b=>b.classList.toggle('selected',entries[Number(b.dataset.entry)]===e));$('inventoryDetail').innerHTML=`${inventoryArt(e)}<b>${inventoryName(e)}${e.ref?.spoiled?' · spoiled':''}</b>${e.kind==='stock'&&foodTypes[e.key]&&e.source!=='chest'?'<button id="inventoryEat" aria-label="Eat or drink now">'+uiIcon('eat')+'</button>':''}${['fish','creature'].includes(e.kind)&&!e.ref?.spoiled?'<button id="releaseCatch">Put back</button>':''}${e.ref?.spoiled?'<button id="inventoryDiscard" aria-label="Discard spoiled item">'+uiIcon('trash')+'</button>':''}`;if($('releaseCatch'))$('releaseCatch').onclick=()=>{modal('Put this catch back?',inventoryArt(e)+'<p>'+htmlText(inventoryName(e))+'</p><button id="confirmRelease" class="action gold">Release</button><button id="keepCatch" class="action">Keep</button>');$('confirmRelease').onclick=()=>{releaseCatch(e);openInventory(mode);};$('keepCatch').onclick=()=>openInventory(mode);};if($('inventoryEat'))$('inventoryEat').onclick=()=>{consume(e.key,e.source);openInventory(mode);};if($('inventoryDiscard'))$('inventoryDiscard').onclick=()=>{const a=inventoryArray(e.source,e.kind),i=a.indexOf(e.ref);if(i>=0)a.splice(i,1);persist();openInventory(mode);};};
  document.querySelectorAll('[data-entry]').forEach(b=>{const e=entries[Number(b.dataset.entry)];b.onclick=()=>select(e);b.onpointerdown=p=>{b.dataset.skipClick38='0';if(p.button&&p.button!==0)return;inventoryDrag={entry:e,x:p.clientX,y:p.clientY,active:false,node:b,pointer:p.pointerId};b.setPointerCapture?.(p.pointerId);};b.onpointermove=p=>{const d=inventoryDrag;if(!d||d.node!==b)return;if(!d.active&&Math.hypot(p.clientX-d.x,p.clientY-d.y)>9){d.active=true;d.ghost=document.createElement('div');d.ghost.className='inventory-ghost';d.ghost.innerHTML=inventoryArt(e);document.body.append(d.ghost);}if(d.active){p.preventDefault();d.ghost.style.left=p.clientX+'px';d.ghost.style.top=p.clientY+'px';document.querySelectorAll('[data-inventory-container]').forEach(c=>c.classList.toggle('drop-ready',inventoryValid(e,c.dataset.inventoryContainer)));}};b.onpointerup=p=>{const d=inventoryDrag;if(!d||d.node!==b)return;if(d.active){const dest=document.elementFromPoint(p.clientX,p.clientY)?.closest('[data-inventory-container]')?.dataset.inventoryContainer;cleanInventoryDrag();if(dest&&dest!==e.source)requestInventoryMove(e,dest);p.preventDefault();}else cleanInventoryDrag();};b.onpointercancel=cleanInventoryDrag;});
  document.querySelectorAll('[data-inventory-container]').forEach(c=>{const move=p=>{if(p.target.closest?.('[data-entry]'))return;if(inventorySelected&&c.dataset.inventoryContainer!==inventorySelected.source)requestInventoryMove(inventorySelected,c.dataset.inventoryContainer);};c.onclick=move;c.onkeydown=p=>{if(p.key==='Enter'&&inventorySelected){p.preventDefault();requestInventoryMove(inventorySelected,c.dataset.inventoryContainer);}};});if(mode==='delivery')$('deliveryRequest').onchange=e=>{deliveryRequest=e.target.value;openInventory('delivery');};}
@@ -1175,7 +1178,7 @@ let forestHeld13=null,forestPointer13=null,forestPatch13=null;
 $('beach').insertAdjacentHTML('afterend','<section id="forage" class="screen hidden"><header class="game-head"><button id="forestExit13" class="icon-button" aria-label="Leave woodland">'+uiIcon('back')+'</button><div><h2>The woodland floor</h2><span>Brush, look, discover</span></div><button id="forestBucket13" class="icon-button" aria-label="Open woodland bucket">'+artIcon('bucket')+'</button></header><div id="forestWrap13"><canvas id="forestCanvas13" width="512" height="768" aria-label="Brush leaves aside to uncover woodland finds, then drag them to the basket at the bottom right."></canvas><p id="forestHint13" class="hint-muted" role="status">Brush the leaves aside.</p></div></section>');
 const forestCanvas13=$('forestCanvas13'),forestG13=forestCanvas13.getContext('2d');new ResizeObserver(()=>resizeScene(forestCanvas13,$('forestWrap13'))).observe($('forestWrap13'));
 function validForestPatch13(p){return !!p&&Array.isArray(p.items)&&p.items.length===9&&p.items.every(i=>i&&['pinecone','feather','mushroom','beetle','woodlouse','gardenSnail'].includes(i.type)&&Number.isFinite(i.x)&&i.x>=45&&i.x<=450&&Number.isFinite(i.y)&&i.y>=120&&i.y<=590&&Number.isFinite(i.cover)&&i.cover>=0&&i.cover<=1&&typeof i.collected==='boolean');}
-function makeForestPatch13(){const types=['pinecone','feather','mushroom','beetle','woodlouse','gardenSnail','pinecone','feather','mushroom'];return {items:types.map((type,i)=>({type,x:100+i%3*146+(Math.random()-.5)*36,y:190+Math.floor(i/3)*151+(Math.random()-.5)*35,cover:1,collected:false,recorded:false,size:Math.round((woodlandRects[type]?(()=>{const a=forestSpecies13.find(s=>s.id===type);return a.min+Math.random()*(a.max-a.min);})():1)*10)/10,leafX:0,leafY:0}))};}
+function makeForestPatch13(){const types=['pinecone','feather','mushroom','beetle','woodlouse','gardenSnail','pinecone','feather','mushroom'];return {items:types.map((type,i)=>({type,x:[83,219,386,145,305,426,69,214,363][i]+(Math.random()-.5)*32,y:[211,145,198,342,281,385,486,526,493][i]+(Math.random()-.5)*34,cover:1,collected:false,recorded:false,size:Math.round((woodlandRects[type]?(()=>{const a=forestSpecies13.find(s=>s.id===type);return a.min+Math.random()*(a.max-a.min);})():1)*10)/10,leafX:0,leafY:0}))};}
 function startForage13(){if(!isPine13())return false;const p=pineState13();if(p.forageDay!==calendar().day||!validForestPatch13(p.patch)){p.forageDay=calendar().day;p.patch=makeForestPatch13();}forestPatch13=p.patch;forestHeld13=null;forestPointer13=null;show('forage');resizeScene(forestCanvas13,$('forestWrap13'));persist();return true;}
 function brushForest13(x,y,dy=0){if(!forestPatch13)return;for(const i of forestPatch13.items){if(i.collected||Math.hypot(i.x-x,i.y-y)>56||i.cover===0)continue;i.cover=Math.max(0,i.cover-.12);i.leafX=(i.leafX||0)+3;i.leafY=(i.leafY||0)+Math.sign(dy||1)*6;if(i.cover<.24&&!i.recorded&&woodlandRects[i.type]){i.recorded=true;routine.poolRecords[i.type]=(routine.poolRecords[i.type]||0)+1;notify(poolSpecies.find(s=>s.id===i.type).name+' · recorded in your journal');persist();}}}
 function collectForest13(i,keep=true){if(!forestPatch13?.items.includes(i)||i.collected||i.cover>=.24)return false;if(i.type==='mushroom'){if(!packFits('mushroom')){notify('Your snack stack is full. Make room in your backpack.');return false;}economy.stock.mushroom=(economy.stock.mushroom||0)+1;}else if(woodlandRects[i.type]){if(!i.recorded){routine.poolRecords[i.type]=(routine.poolRecords[i.type]||0)+1;i.recorded=true;}if(keep)routine.creatures.push({species:i.type,size:i.size,caughtAt:new Date().toISOString()});}else routine.beachBucket.push({type:i.type,foundAt:new Date().toISOString()});if(!woodlandRects[i.type])routine.beachRecords[i.type]=(routine.beachRecords[i.type]||0)+1;i.collected=true;pineState13().patch=forestPatch13;persist();playFX('drop');updateChecklist(true);return true;}
@@ -1997,7 +2000,7 @@ const loadBefore25=loadRoutine;loadRoutine=function(d){
   const v=d?.potGear25?.[i],g=routine.potGear25[i];g.condition=Number.isFinite(v?.condition)?Math.max(20,Math.min(100,v.condition)):100;
   const o=v?.operation,p=routine.pots[i];
   if(o&&Number.isFinite(o.depth)&&['lowering','raising','catch'].includes(o.phase)){
-   if(o.phase==='lowering'&&!p&&foodTypes[o.baitKey]&&o.baitKey!=='water')g.operation={phase:'lowering',depth:Math.max(0,Math.min(1,o.depth)),baitKey:o.baitKey,outcome:validPotCatch25(o.outcome)?{species:o.outcome.species,size:o.outcome.size,caughtAt:typeof o.outcome.caughtAt==='string'?o.outcome.caughtAt:new Date().toISOString(),tone:Number.isFinite(o.outcome.tone)?o.outcome.tone:0}:null};
+   if(o.phase==='lowering'&&!p&&(foodTypes[o.baitKey]||['bait','scraps'].includes(o.baitKey))&&o.baitKey!=='water')g.operation={phase:'lowering',depth:Math.max(0,Math.min(1,o.depth)),baitKey:o.baitKey,outcome:validPotCatch25(o.outcome)?{species:o.outcome.species,size:o.outcome.size,caughtAt:typeof o.outcome.caughtAt==='string'?o.outcome.caughtAt:new Date().toISOString(),tone:Number.isFinite(o.outcome.tone)?o.outcome.tone:0}:null};
    else if(o.phase!=='lowering'&&p&&p.readyAt<=absoluteMinute())g.operation={phase:o.phase,depth:o.phase==='catch'?0:Math.max(0,Math.min(1,o.depth))};
   }
  }
@@ -2018,9 +2021,17 @@ openPots=function(){
  potScene25={index:active>=0?active:Math.max(0,ready),phase:'walking',age:0,walk:0,physics:null,dust:0,splash:0,landingWear:0};potUIKey25='';show('pots25');resizeScene(potCanvas25,$('potWrap25'));renderPotControls25();
 };
 function leavePots25(){savePotMotion25();brakePot25();potScene25=null;show('game');persist();}
-function baitPotGame25(key){
- const q=potScene25;if(!q||q.phase!=='bait'||routine.pots[q.index]||gear25()[q.index].operation||!foodTypes[key]||key==='water'||!(economy.stock[key]>0))return false;
- economy.stock[key]--;gear25()[q.index].operation={phase:'lowering',depth:0,baitKey:key,outcome:potOutcome()};q.phase='lowering';q.age=0;q.physics=CrabPot25.create('lowering',0);q.splash=1;potUIKey25='';playFX('drop');persist();renderPotControls25();return true;
+function scraps296(){
+ return candidates268().filter(e=>e.kind==='fish'&&!e.ref.mail240).sort((a,b)=>a.price-b.price)[0];
+}
+function baitPotGame25(key,fish=null){
+ const q=potScene25;if(!q||q.phase!=='bait'||routine.pots[q.index]||gear25()[q.index].operation)return false;
+ if(key==='scraps'){
+  if(!fish||scraps296()?.ref!==fish||!bucket.includes(fish))return false;
+  bucket.splice(bucket.indexOf(fish),1);bucketButton('fishBucket',bucket.length);
+ }else if(key==='bait'&&economy.stock.bait>0)economy.stock.bait--;
+ else return false;
+ gear25()[q.index].operation={phase:'lowering',depth:0,baitKey:key,outcome:potOutcome()};q.phase='lowering';q.age=0;q.physics=CrabPot25.create('lowering',0);q.splash=1;potUIKey25='';playFX('drop');persist();renderPotControls25();return true;
 }
 function beginHaul25(){const q=potScene25,p=q&&routine.pots[q.index];if(!q||!p||absoluteMinute()<p.readyAt||q.phase!=='soaking')return false;gear25()[q.index].operation={phase:'raising',depth:1};q.phase='raising';q.age=0;q.physics=CrabPot25.create('raising',1);brakePot25();potUIKey25='';persist();renderPotControls25();return true;}
 function finishLanding25(){
@@ -2037,7 +2048,7 @@ function potReadyText25(p){
  return 'Soaking · '+[h?h+'h':'',m?m+'m':''].filter(Boolean).join(' ')+' left';
 }
 function renderPotControls25(){
- const q=potScene25;if(!q)return;const p=routine.pots[q.index],g=gear25()[q.index],ready=!!p&&absoluteMinute()>=p.readyAt,foodKeys=Object.keys(foodTypes).filter(k=>k!=='water'&&(economy.stock[k]||0)>0),c=p?.catch;
+ const q=potScene25;if(!q)return;const p=routine.pots[q.index],g=gear25()[q.index],ready=!!p&&absoluteMinute()>=p.readyAt,foodKeys=['bait'],c=p?.catch;
  const key=[q.phase,q.index,g.condition,ready,q.phase==="soaking"&&!ready?Math.ceil(p.readyAt-absoluteMinute()):0,foodKeys.map(k=>k+economy.stock[k]),routine.creatures.length,routine.chest.items.timber||0].join('|');
  $('potCondition25').value=g.condition;$('potCondition25').setAttribute('aria-label','Pot condition '+Math.round(g.condition)+' percent');$('potConditionValue25').textContent=Math.round(g.condition)+'%';
  for(let i=0;i<2;i++){const b=$('potSlot25-'+i),r=routine.pots[i];b.setAttribute('aria-pressed',String(i===q.index));b.disabled=['walking','lowering','raising','landing'].includes(q.phase);b.classList.toggle('pot-ready25',!!r&&absoluteMinute()>=r.readyAt);b.setAttribute('aria-label','Pot '+(i+1)+(gear25()[i].operation?' · in progress':r?(absoluteMinute()>=r.readyAt?' · ready to lift':' · soaking'):' · empty'));}
@@ -2046,9 +2057,18 @@ function renderPotControls25(){
  if(key===potUIKey25)return;potUIKey25=key;const panel=$('potChoices25');
  if(q.phase==='walking'){panel.innerHTML='<p class="pot-note25">Out to the rocks…</p>';return;}
  if(q.phase==='choose'){
-  panel.innerHTML=(!routine.guides?.pot244?'<p class="pot-note25">I’ll lower it gently, then give it three hours. Plenty of time for a wander.</p>':'')+'<button id="potAddBait25" class="gold">'+foodIcon('food')+' Add bait</button>'+(g.condition<100?'<button id="potRepair25" '+((routine.chest.items.timber||0)<1?'disabled':'')+'>Repair · 1 wood</button>':'');$('potAddBait25').onclick=()=>{q.phase='bait';potUIKey25='';renderPotControls25();};if(g.condition<100)$('potRepair25').onclick=repairPot25;
+  panel.innerHTML=(!routine.guides?.pot244?'<p class="pot-note25">I’ll lower it gently, then give it three hours. Plenty of time for a wander.</p>':'')+'<button id="potAddBait25" class="gold">'+foodIcon('bait')+' Add bait · '+(economy.stock.bait||0)+' portions</button>'+(g.condition<100?'<button id="potRepair25" '+((routine.chest.items.timber||0)<1?'disabled':'')+'>Repair · 1 wood</button>':'');$('potAddBait25').onclick=()=>{q.phase='bait';potUIKey25='';renderPotControls25();};if(g.condition<100)$('potRepair25').onclick=repairPot25;
  }else if(q.phase==='bait'){
-  panel.innerHTML=(foodKeys.length?'<p class="pot-note25">Choose one portion from your backpack.</p>':'')+'<div class="pot-bait25">'+foodKeys.map(k=>`<button id="potFood25-${k}" aria-label="Use one ${foodTypes[k].name} as bait, ${economy.stock[k]} available">${foodIcon(k)}<b>${htmlText(foodTypes[k].name)}</b><strong>×${economy.stock[k]}</strong></button>`).join('')+'</div>'+(foodKeys.length?'':'<p class="pot-note25">I’ll move some food from the fridge into my backpack.</p>')+'<button id="potBaitBack25">Back</button>';for(const k of foodKeys)$('potFood25-'+k).onclick=()=>baitPotGame25(k);$('potBaitBack25').onclick=()=>{q.phase='choose';potUIKey25='';renderPotControls25();};
+  const n=economy.stock.bait||0,scrap=scraps296(),owner=q,slot=KEY;
+  panel.innerHTML='<p class="pot-note25">One portion sets the pot for three hours. Both baits attract the same catch.</p>'+
+   '<button id="potFood25-bait" '+(n?'':'disabled')+'>Coastal bait ×'+n+' · Use one</button>'+
+   (!n?'<p class="pot-note25">Katie sells coastal bait on the shop boat.</p>':'')+
+   (scrap?'<button id="scraps296">Cut up one '+htmlText(label268(scrap))+' for bait</button>':'')+
+   '<button id="potBaitBack25">Back</button>';
+  const live=()=>potScene25===owner&&KEY===slot&&owner.phase==='bait';
+  $('potFood25-bait').onclick=()=>live()&&baitPotGame25('bait');
+  if(scrap)$('scraps296').onclick=()=>live()&&baitPotGame25('scraps',scrap.ref);
+  $('potBaitBack25').onclick=()=>{if(live()){q.phase='choose';potUIKey25='';renderPotControls25();}};
  }else if(q.phase==='soaking'){
   panel.innerHTML='<p class="pot-note25">'+(ready?'Ready to bring up.':potReadyText25(p))+'</p>'+(ready?'<button id="potHaul25" class="gold">'+objectIcon11('crabpot')+' Haul up</button>':'<button id="potComeBack25">Come back later</button>');if(ready)$('potHaul25').onclick=beginHaul25;else $('potComeBack25').onclick=leavePots25;
  }else if(q.phase==='landing')panel.innerHTML='<p class="pot-note25">'+(q.landingWear?'A bump · '+q.landingWear+'% wear':'Softly onto the sand.')+'</p>';
@@ -2137,7 +2157,7 @@ const crewBefore26=presentNPCs15;presentNPCs15=function(){return screen==='dock'
 const positionBefore26=npcPosition15;npcPosition15=function(id){if(screen!=='dock')return positionBefore26(id);if(id==='iris')return {x:1200,y:589};if(merchant26[id]){const p=dockPose26(merchant26[id]);return {x:p.personX,y:p.footY};}return positionBefore26(id);};
 const targetsBefore26=localTargets15;localTargets15=function(){if(screen!=='dock')return targetsBefore26();return [
  {id:'mail',x:1132,y:501,approach:{x:1132,y:558},visible:true},
- {id:'freezer',x:1027,y:563,approach:{x:1084,y:563},visible:true},
+
  {id:'sail',x:Dock26.berths.ferry,y:523,approach:{x:Dock26.berths.ferry,y:536},visible:true},
  ...dockCrew26().map(id=>{const p=npcPosition15(id);return {id,x:p.x,y:p.y,approach:id==='iris'?{x:1168,y:566}:{x:p.x,y:536},visible:true};}),
  {id:'exit18',x:1232,y:536,approach:{x:1232,y:536},visible:true}
@@ -2601,7 +2621,7 @@ const markerBefore36=smallMarker18;smallMarker18=function(g,x,y,selected=false,e
 // Keep only meaningful visible markers. Object taps cover their actual artwork.
 const drawLocalBase36=drawLocal15;
 drawLocal15=function(t){if(screen!=='dock')return drawLocalBase36(t);const g=$('dockCanvas15').getContext('2d');g.imageSmoothingEnabled=false;g.save();g.beginPath();g.rect(0,0,W,H);g.clip();g.translate(-dockCamera26,0);drawHarbour26(g,t);for(const k of ['ferry','shop','trader'])drawBoat26(g,k,t);drawDockProps26(g,t);if(settings.labels)for(const p of localTargets15()){if(['mail','freezer','sail'].includes(p.id))continue;const q=markerPoint18(p);smallMarker18(g,q.x,q.y,sceneTarget15===p.id,p.id==='exit18');}const actors=[{y:sceneActor15.y,draw:()=>character(g,sceneActor15.x,sceneActor15.y,profile.appearance,sceneActor15.dir,scenePath15.length&&settings.ambient?t*13:0,3.1)}];if(dockCrew26().includes('iris'))actors.push({y:589,draw:()=>drawIllustrated22(g,1200,589,irisLook26,'down',0,3.1)});actors.sort((a,b)=>a.y-b.y).forEach(a=>a.draw());drawDockProps26(g,t,true);g.restore();drawNight(g);updateDockActions15();syncLocalMarkers18();};
-const syncBefore36=syncLocalMarkers18;syncLocalMarkers18=function(){syncBefore36();if(screen!=='dock')return;for(const id of ['mail','freezer']){const b=$('sceneHit18-dock-'+id);b.classList.add('prop-hit36');b.setAttribute('aria-label',id==='mail'?'Open mailbox':'Open cold storage');}const sail=$('sceneHit18-dock-sail');if(sail)sail.classList.add('hidden');};
+const syncBefore36=syncLocalMarkers18;syncLocalMarkers18=function(){syncBefore36();if(screen!=='dock')return;for(const id of ['mail']){const b=$('sceneHit18-dock-'+id);if(!b)continue;b.classList.add('prop-hit36');b.setAttribute('aria-label',id==='mail'?'Open mailbox':'Open cold storage');}const sail=$('sceneHit18-dock-sail');if(sail)sail.classList.add('hidden');};
 function serviceIcon36(k){const paths={ferry:'<path d="M4 18h25l-4 7H9zM8 10h16v8H8zM12 5h9v5h-9z"/><path d="M12 13h3m3 0h3M4 29h6m5 0h6m5 0h4"/>',shop:'<path d="M6 12h22v16H6zM4 12l4-7h18l5 7zM11 18h8v10"/>',trader:'<path d="M7 12h20v16H7zM11 6h12v6H11zM5 17h24M14 15h6v6h-6z"/>',research:'<path d="M8 4h19v25H8zM12 4v25M16 10h7m-7 6h7m-7 6h5"/>'};return `<svg class="service-icon36" viewBox="0 0 34 34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round">${paths[k]}</svg>`;}
 updateDockActions15=function(){if(screen!=='dock')return;const crew=dockCrew26(),sig='v36:'+crew.join();if(sceneLast15.dock===sig)return;sceneLast15.dock=sig;const services=[['nell','ferry','Ferry','sail'],['pip','shop','Shop boat','pip'],['mara','trader','Trader boat','mara'],['iris','research','Wildlife research','iris']].filter(([id])=>crew.includes(id));$('dockActions15').innerHTML=services.map(([id,k,label])=>`<button id="service36-${id}" aria-label="${label}">${serviceIcon36(k)}</button>`).join('');for(const [id,k,label,target]of services)$('service36-'+id).onclick=()=>moveLocal15(target);};
 function exitIcon36(dir){const rotation={right:0,down:90,left:180,up:270}[dir];return `<svg viewBox="0 0 40 40" class="exit-arrow36" aria-hidden="true"><g transform="rotate(${rotation} 20 20)"><path d="M5 15h14V7h4v4h4v4h4v4h4v5h-4v4h-4v4h-4v4h-4v-9H5z" fill="#174f68"/><path d="M5 12h14V4h4v4h4v4h4v4h4v5h-4v4h-4v4h-4v4h-4v-9H5z" fill="#2a9fc5"/><path d="M7 13h12v3H7zM20 8h3v7h-3z" fill="#8bd6db"/></g></svg>`;}
@@ -2622,7 +2642,7 @@ const decor37=[{k:0,x:658,y:595,size:116},{k:1,x:742,y:595,size:110},{k:2,x:450,
 function drawDecor37(g,a){if(!dockProps37.ready15)return;const w=a.size;g.save();g.imageSmoothingEnabled=false;g.drawImage(dockProps37,a.k%3*192,Math.floor(a.k/3)*192,192,192,Math.round(a.x-w/2),Math.round(a.y-w*176/192),w,w);g.restore();}
 drawHarbour26=function(g,t){const im=routine.activeIsland==='pinewatch'&&pineHarbour37.ready15?pineHarbour37:harbour26;if(!im.ready15){g.fillStyle='#257d91';g.fillRect(0,0,Dock26.WIDTH,H);g.fillStyle='#95754d';g.fillRect(0,480,Dock26.WIDTH,145);return;}const sw=im.width,sh=im.height,a=sh*560/1086,b=sh*640/1086;g.drawImage(im,0,0,sw,a,0,0,Dock26.WIDTH,480);g.drawImage(im,0,a,sw,b-a,0,480,Dock26.WIDTH,145);g.drawImage(im,0,b,sw,sh-b,0,625,Dock26.WIDTH,143);if(settings.ambient){g.save();g.beginPath();g.rect(0,145,1095,325);g.clip();for(let y=155;y<466;y+=12){const shift=Math.sin(t*1.2+y*.05)*1.8;g.drawImage(im,0,y/480*a,sw,12/480*a,shift,y,Dock26.WIDTH,12);}g.restore();}};
 function drawDockObject37(g,t,k){g.save();const active=k==='mailbox'?mailNeeds36():freezerNeeds36();if(active){g.shadowColor='#fff0a2';g.shadowBlur=settings.ambient?8+Math.sin(t*2)*3:8;}if(k==='mailbox')sprite(g,k,1152,482,61,78);else islandObject11(g,k,1047,521,76,62);g.restore();}
-function drawHarbourScene37(g,t){drawHarbour26(g,t);for(const k of ['ferry','shop','trader'])drawBoat26(g,k,t);if(settings.labels)for(const p of localTargets15()){if(['mail','freezer','sail'].includes(p.id))continue;const q=markerPoint18(p);smallMarker18(g,q.x,q.y,sceneTarget15===p.id,p.id==='exit18');}const actors=decor37.map(a=>({y:a.y>570?10000:-1000,draw:()=>drawDecor37(g,a)}));actors.push({y:521,draw:()=>drawDockObject37(g,t,'mailbox')},{y:521,draw:()=>drawDockObject37(g,t,'freezer')},{y:sceneActor15.y,draw:()=>character(g,sceneActor15.x,sceneActor15.y,profile.appearance,sceneActor15.dir,scenePath15.length&&settings.ambient?t*13:0,3.1)});if(dockCrew26().includes('iris'))actors.push({y:karaPose90().y,draw:()=>drawKyra90(g,t)});actors.sort((a,b)=>a.y-b.y).forEach(a=>a.draw());}
+function drawHarbourScene37(g,t){drawHarbour26(g,t);for(const k of ['ferry','shop','trader'])drawBoat26(g,k,t);if(settings.labels)for(const p of localTargets15()){if(['mail','freezer','sail'].includes(p.id))continue;const q=markerPoint18(p);smallMarker18(g,q.x,q.y,sceneTarget15===p.id,p.id==='exit18');}const actors=decor37.map(a=>({y:a.y>570?10000:-1000,draw:()=>drawDecor37(g,a)}));actors.push({y:521,draw:()=>drawDockObject37(g,t,'mailbox')},{y:sceneActor15.y,draw:()=>character(g,sceneActor15.x,sceneActor15.y,profile.appearance,sceneActor15.dir,scenePath15.length&&settings.ambient?t*13:0,3.1)});if(dockCrew26().includes('iris'))actors.push({y:karaPose90().y,draw:()=>drawKyra90(g,t)});actors.sort((a,b)=>a.y-b.y).forEach(a=>a.draw());}
 const originalLocal37=drawLocal15;drawLocal15=function(t){if(screen!=='dock')return originalLocal37(t);const g=$('dockCanvas15').getContext('2d');g.save();g.imageSmoothingEnabled=false;g.beginPath();g.rect(0,0,W,H);g.clip();g.translate(-dockCamera26,0);drawHarbourScene37(g,t);g.restore();drawNight(g);updateDockActions15();syncLocalMarkers18();};
 // If the new fishing art finishes while that scene is open, retain the fishing state.
 const pineFishLoaded37=pineFishing37.onload;pineFishing37.onload=function(){pineFishLoaded37?.call(this);if(screen==='fishing'&&routine.activeIsland==='pinewatch'){const g=fishBase.getContext('2d');g.clearRect(0,0,W,H);g.drawImage(pineFishing37,0,0,W,H);waterCaches.delete(fishBase);}};
@@ -2674,7 +2694,7 @@ function kitchenIngredients38(){const allowed=['egg','oil','salt','pepper','carr
 }
 function ingredientLeft38(e){return e.count-cooking38.pan.filter(p=>p.source===e.source&&p.key===e.key&&(e.kind!=='fish'||p.ref===e.ref)).length;}
 function addIngredient38(e){if(!e||cooking38.phase!=='idle'||cooking38.pan.length>=6||ingredientLeft38(e)<=0)return false;cooking38.pan.push({...e,count:1});cooking38.message='';playFX('drop');renderCooking38();return true;}
-function cookingPlan38(){const r=Kitchen38.match(cooking38.pan,kitchenState38().known);if(!r)return {ok:false,message:cooking38.pan.length?'Those ingredients need a different recipe.':'Choose a recipe and add its ingredients.'};
+function cookingPlan38(){const r=Kitchen38.match(cooking38.pan,kitchenState38().known);if(!r)return {ok:false,message:cooking38.pan.length?'Those ingredients need a different recipe.':'Add ingredients freely or follow a recipe.'};
  const stocks=new Map(),fish=[];for(const e of cooking38.pan){if(e.kind==='fish'){if(e.ref?.spoiled||e.ref?.forBruce174||activeHold240(e.ref)||e.key!=='fish:'+e.ref?.species||!inventoryArray(e.source,'fish').includes(e.ref)||fish.includes(e.ref))return {ok:false,message:'That fish is no longer available.'};fish.push(e.ref);}else{const k=e.source+':'+e.key;stocks.set(k,(stocks.get(k)||0)+1);}}
  for(const [k,n]of stocks){const [s,key]=k.split(':');if((inventoryStock(s)[key]||0)<n)return {ok:false,message:'An ingredient is no longer available.'};}
  const fridge={...routine.fridge};for(const [k,n]of stocks){const [s,key]=k.split(':');if(s==='fridge')fridge[key]-=n;}
@@ -2923,7 +2943,7 @@ openYard42=function(){if(!atPine20()||intro||sleeping)return false;close();if(di
 const drawYardBefore43=drawYard42;drawYard42=function(t){const s=pineHelp42(),saved={...s};s.cleared=true;s.repaired=true;s.recognised=true;try{drawYardBefore43(t);}finally{Object.assign(s,saved);}};
 openGate42=function(){openSaw43();};
 talkYard42=function(id){if(!yard42||!workingDay20())return false;routine.npcMet||={};routine.npcMet[id]=true;workshopState20()[id+'Met']=true;persist();startDialogue15(id,id==='jamie'?['The marked pines are ready for cutting. We plant again and leave the younger trees alone.','Ten boards will get our first community order on its way. Any extras you leave with us earn you two coins each, by post in two days.']:['Bruce has an old saw guide that will help us cut straight boards. He’s taken an interest in pirate coins, apparently.','After that, bring your logs to the table. Long, steady strokes. There’s no timer to race.'],null,[{label:'Sawing table',action:openSaw43},{label:'Marked trees',action:openTimberTrees43},{label:'Board orders',action:openBoardOrders43},{label:'See you soon',action:()=>{}}]);return true;};
-function openSaw43(){if(!yard42||screen!=='pineyard42')return false;const s=timber43();cleanSaw43();modal('A board at a time',`<div class="saw43"><canvas id="sawCanvas43" width="512" height="380" aria-label="Your character holding a hand saw at a timber bench"></canvas><div class="saw-status43"><b id="sawCount43"></b><span id="sawLogs43"></span></div><div id="sawStroke43" role="group" aria-label="Sawing area. Drag your thumb up and down, or use the two stroke buttons."><span aria-hidden="true">↕</span><progress id="sawProgress43" max="100" value="${s.progress}"></progress></div><div id="cutCue253" role="status"></div><div class="saw-buttons43"><button id="sawUp43" aria-label="Upward saw stroke">Up</button><button id="sawDown43" aria-label="Downward saw stroke">Down</button></div><button id="loadLog43" class="action gold" ${!s.guide||s.credit||!materialCount('timber')?'disabled':''}>${s.guide?'Load one log · 2 boards':'Saw guide needed · Bruce'}</button><div class="saw-links43"><button id="donateBoards43" ${!s.boards||s.donated>=10?'disabled':''}>Community ${s.donated}/10</button><button id="sellBoards43" ${s.donated<10||!s.boards?'disabled':''}>Leave extras · ${Timber43.price} coins each</button><button id="treesSaw43">Marked trees</button></div></div>`,'BEN’S SAWING TABLE');$('modal').classList.add('saw-modal43');
+function openSaw43(){if(!yard42||screen!=='pineyard42')return false;const s=timber43();cleanSaw43();modal('A board at a time',`<div class="saw43"><canvas id="sawCanvas43" width="512" height="380" aria-label="Your character holding a hand saw at a timber bench"></canvas><div class="saw-status43"><small class="drag296">↕ Drag the saw up and down</small><b id="sawCount43"></b><span id="sawLogs43"></span></div><div id="sawStroke43" role="group" aria-label="Sawing area. Drag your thumb up and down, or use the two stroke buttons."><span aria-hidden="true">↕</span><progress id="sawProgress43" max="100" value="${s.progress}"></progress></div><div id="cutCue253" role="status"></div><div class="saw-buttons43"><button id="sawUp43" aria-label="Upward saw stroke">Up</button><button id="sawDown43" aria-label="Downward saw stroke">Down</button></div><button id="loadLog43" class="action gold" ${!s.guide||s.credit||!materialCount('timber')?'disabled':''}>${s.guide?'Load one log · 2 boards':'Saw guide needed · Bruce'}</button><div class="saw-links43"><button id="donateBoards43" ${!s.boards||s.donated>=10?'disabled':''}>Community ${s.donated}/10</button><button id="sellBoards43" ${s.donated<10||!s.boards?'disabled':''}>Leave extras · ${Timber43.price} coins each</button><button id="treesSaw43">Marked trees</button></div></div>`,'BEN’S SAWING TABLE');$('modal').classList.add('saw-modal43');
  $('loadLog43').onclick=loadLog43;$('donateBoards43').onclick=donateBoards43;$('sellBoards43').onclick=openBoardOrders43;$('treesSaw43').onclick=openTimberTrees43;
  const area=$('sawStroke43');area.onpointerdown=e=>{if(e.button&&e.button!==0)return;unlockGameAudio();saw43={pointer:e.pointerId,path:Timber43.contact(e.clientY),lastButton:0};area.setPointerCapture?.(e.pointerId);e.preventDefault();};area.onpointermove=e=>{if(!saw43||saw43.pointer!==e.pointerId)return;if(Timber43.stroke(saw43.path,e.clientY))sawStroke43();};area.onpointerup=area.onpointercancel=()=>{saw43=null;};
  $('sawUp43').onclick=()=>buttonSaw43(-1);$('sawDown43').onclick=()=>buttonSaw43(1);updateSaw43();return true;}
@@ -2965,8 +2985,30 @@ function readTimberMail43(id){const o=timber43().orders.find(o=>o.id===id);if(!o
 function claimTimber43(id){const o=timber43().orders.find(o=>o.id===id);if(!o||o.claimed||calendar().day<o.due)return false;o.claimed=true;economy.coins+=o.count*2;persist();updateBoatBoard();return true;}
 // Three marked mature pines. Each regrows after three game days, with five forgiving swings.
 const woodBefore43=openWoodcutting;openWoodcutting=function(){if(atPine20())return openTimberTrees43();return woodBefore43();};
-function openTimberTrees43(){if(!atPine20())return false;cleanSaw43();const s=timber43();modal('The marked pines',`<canvas id="treeCanvas43" width="512" height="440" aria-label="Your character beside a marked mature pine"></canvas><div class="tree-choice43">${s.trees.map((t,i)=>`<button id="chooseTree43-${i}" aria-pressed="${i===tree43}">Pine ${i+1}${calendar().day-t.day<3?' · growing':''}</button>`).join('')}</div><button id="swingTree43" class="action gold"></button><p class="mini-note">Only the marked mature trees. Jamie replants each one; a new tree is ready in three days. Two logs per tree.</p><button id="treeYard43" class="action">Back to the workyard</button>`,'JAMIE’S TIMBER PATCH');$('modal').classList.add('tree-modal43');for(let i=0;i<3;i++)$('chooseTree43-'+i).onclick=()=>{tree43=i;openTimberTrees43();};$('swingTree43').onclick=chopTree43;$('treeYard43').onclick=()=>{close();if(screen!=='pineyard42')openYard42();else renderYard42();};updateTree43();return true;}
+function openTimberTrees43(){if(!atPine20())return false;cleanSaw43();const s=timber43();modal('The marked pines',`<canvas id="treeCanvas43" width="512" height="440" aria-label="Your character beside a marked mature pine"></canvas><div class="tree-choice43">${s.trees.map((t,i)=>`<button id="chooseTree43-${i}" aria-pressed="${i===tree43}">Pine ${i+1}${calendar().day-t.day<3?' · growing':''}</button>`).join('')}</div><button id="swingTree43" class="action gold"></button><p class="mini-note">Hold and release in the green for a double cut. Taps make small cuts. Two logs per tree. Regrows in three days.</p><button id="treeYard43" class="action">Back to the workyard</button>`,'JAMIE’S TIMBER PATCH');$('modal').classList.add('tree-modal43');for(let i=0;i<3;i++)$('chooseTree43-'+i).onclick=()=>{tree43=i;openTimberTrees43();};bindSwing296($('swingTree43'));$('treeYard43').onclick=()=>{close();if(screen!=='pineyard42')openYard42();else renderYard42();};updateTree43();return true;}
 function chopTree43(){const t=timber43().trees[tree43];if(!atPine20()||!$('modal').classList.contains('tree-modal43')||calendar().day-t.day<3||clock-treeLast43<.45)return false;treeLast43=clock;t.hits++;pulse43(22);playFX('wood');if(t.hits>=5){t.hits=0;t.day=calendar().day;routine.chest.items.timber=(routine.chest.items.timber||0)+2;}persist();updateTree43();return true;}
+function bindSwing296(b){
+ let hold=null,frame=0,skip=false;
+ const serial=modalSerial65,owner=routine;
+ function reset(){cancelAnimationFrame(frame);hold=null;b.style.backgroundImage='';}
+ function paint(){
+  if(!hold||serial!==modalSerial65||owner!==routine||b.disabled||document.hidden){reset();return;}
+  const pct=Math.min(100,(performance.now()-hold.start)/10);
+  b.style.backgroundImage='linear-gradient(90deg,transparent '+pct+'%,#694127 '+pct+'% '+(pct+2)+'%,transparent '+(pct+2)+'%),linear-gradient(90deg,#ffde99 60%,#91c58f 60% 90%,#f0b576 90%)';
+  frame=requestAnimationFrame(paint);
+ }
+ b.onpointerdown=e=>{
+  if(hold||e.button!==0||b.disabled)return;
+  skip=false;hold={id:e.pointerId,start:performance.now()};b.setPointerCapture?.(e.pointerId);paint();
+ };
+ b.onpointerup=e=>{
+  if(!hold||hold.id!==e.pointerId)return;
+  const ms=performance.now()-hold.start;reset();skip=true;
+  if(serial===modalSerial65&&owner===routine&&chopTree43())treeSwing44.strong=ms>=600&&ms<=900;
+ };
+ b.onpointercancel=b.onlostpointercapture=e=>{if(hold?.id===e.pointerId)reset();};
+ b.onclick=e=>{if(skip&&e?.detail){skip=false;return false;}return chopTree43();};
+}
 function updateTree43(){const t=timber43().trees[tree43],growing=calendar().day-t.day<3;$('swingTree43').disabled=growing;$('swingTree43').textContent=growing?'Ready '+dayLabel(t.day+3)+' · '+materialCount('timber')+' logs stored':'Swing axe · '+t.hits+'/5';drawTree43();}
 function drawTree43(){if(!player29)return;const g=$('treeCanvas43').getContext('2d'),t=timber43().trees[tree43],growing=calendar().day-t.day<3;g.imageSmoothingEnabled=false;if(yardArt42.ready15)g.drawImage(yardArt42,0,0,512,440);else{g.fillStyle='#69815a';g.fillRect(0,0,512,440);}g.save();g.translate(315,338);if(!growing){g.fillStyle='#5a4435';g.fillRect(-11,-195,23,195);g.fillStyle='#a37d4e';g.fillRect(-8,-190,8,190);for(let i=0;i<5;i++){const y=-295+i*41,w=33+i*14;g.fillStyle=i%2?'#33594a':'#294c42';g.beginPath();g.moveTo(0,y-37);g.lineTo(w,y+48);g.lineTo(-w,y+48);g.closePath();g.fill();g.fillStyle='#668657';g.fillRect(-w+8,y+41,w*1.4,4);}g.fillStyle='#d9b76c';g.fillRect(-14,-72,28,8);}else{g.fillStyle='#795b3a';g.fillRect(-17,-17,36,18);g.fillStyle='#cfaa71';g.fillRect(-17,-19,36,6);g.fillStyle='#4d784c';g.fillRect(35,-21,5,24);g.fillRect(25,-25,25,6);}g.restore();treeRig43||=Construction40.create({player:player29,createCanvas:()=>document.createElement('canvas')});treeRig43.draw(g,249,347,profile.appearance,{time:settings.ambient?Math.min(1.1,Math.max(0,clock-treeLast43)):1,ambient:settings.ambient,height:114,mirror:false,tool:'axe'});}
 // Bruce's protected quest coins use the detector, never the rake alone.
@@ -3060,7 +3102,7 @@ function shelf284(){
 }
 const enterHouseBefore45=enterHouse;enterHouse=function(){const first=!opening45().houseSeen&&(routine.activeIsland||'home')==='home';if(first)homeStory14().houseSeen=true;enterHouseBefore45();if(first&&screen==='house'){opening45().houseSeen=true;persist();const owner201=routine,slot201=KEY;startDialogue15('self',[
  'Fresh bread. Eggs too. Whoever came over knew I’d be hungry.',
- 'Gran’s good cups, both drying by the sink. I’ll put them back on the bottom shelf.',
+ 'Gran’s good cups, drying by the sink. The house still smells of biscuits, love and pot pourri.',
  'My clothes used to go in that chest. I could leave them there and free up some space in my bag.',
  'Fresh sheets as well. Whoever made that bed tucked the corners in just like Gran did.'
  ],null,economy.stock.outfit201?[{label:'Unpack spare clothes',action:()=>settle284(owner201,slot201,'chest')},
@@ -3232,7 +3274,7 @@ function drawCelebration47(){if(!celebration47)return;const g=$('celebrateCanvas
 function drawTimberStore47(g){if(!atPine20())return;g.save();g.imageSmoothingEnabled=false;if(!project47().complete){g.translate(267,350);g.scale(.22,.18);PineHelp42.branches(g,false);}else{for(let row=0;row<3;row++){g.fillStyle='#715035';g.fillRect(316,402-row*5,29,5);g.fillStyle='#c49d62';g.fillRect(317,402-row*5,27,2);}g.fillStyle='#514a36';g.fillRect(315,406,33,3);g.fillStyle='#c4b279';g.fillRect(320,411,19,3);g.fillStyle='#69825a';g.fillRect(323,415,3,3);g.fillRect(335,415,3,3);}g.restore();}
 const drawBefore47=draw;draw=function(t){drawBefore47(t);drawTimberStore47(ctx);};
 // Add a small community stockpile to the finished yard; no new collision over existing paths.
-function drawYardStock47(g){if(!project47().complete){g.save();g.translate(14,90);g.scale(.7,.7);PineHelp42.branches(g,false);g.restore();}else for(let i=0;i<4;i++){g.fillStyle='#715035';g.fillRect(76,554-i*8,92,8);g.fillStyle='#c49d62';g.fillRect(78,554-i*8,88,4);g.fillStyle='#e1bd7e';g.fillRect(80,554-i*8,84,1);}}
+function drawYardStock47(g){if(!project47().complete){g.save();g.translate(236,240);g.scale(.48,.48);PineHelp42.branches(g,false);g.restore();}else for(let i=0;i<4;i++){g.fillStyle='#715035';g.fillRect(76,554-i*8,92,8);g.fillStyle='#c49d62';g.fillRect(78,554-i*8,88,4);g.fillStyle='#e1bd7e';g.fillRect(80,554-i*8,84,1);}}
 $('closeModal').onclick=()=>close();
 const yardOpenBefore47=openYard42;openYard42=function(){const ok=yardOpenBefore47();if(ok&&project47().complete&&!project47().celebrationSeen&&!celebration47)beginCelebration47();else if(ok&&project47().complete&&pineHelp42().cutPending&&!dialogue15)beginPineShrine42();return ok;};
 function drawWorkshopFloor47(g){g.fillStyle='#324f3f';g.fillRect(228,450,112,91);g.fillStyle='#547552';g.fillRect(232,454,104,83);g.fillStyle='#91a174';g.fillRect(236,458,96,2);g.fillRect(236,531,96,2);for(let y=461;y<530;y+=8){g.fillStyle='#63805b';g.fillRect(238,y,92,2);}for(let x=230;x<338;x+=6){g.fillStyle='#b8b58c';g.fillRect(x,447,2,4);g.fillRect(x,541,2,4);}}
@@ -4226,10 +4268,15 @@ requestInventoryMove=function(...args){const result=requestBeforeTap65(...args),
  }return result;};
 const inventoryBefore65=openInventory;openInventory=function(mode='bag',message=''){const result=inventoryBefore65(mode,message);$('modal').classList.add('inventory65');
  const serial=modalSerial65;
+ if(mode==='fridge'||mode==='freezer'){
+  const cold=mode==='fridge'?'freezer':'fridge',owner=routine;
+  $('modalBody').insertAdjacentHTML('afterbegin','<button id="cold296" class="action">Open the '+cold+' · '+coldUsed(cold)+'/'+(cold==='freezer'?48:24)+'</button>');
+  $('cold296').onclick=()=>{if(serial===modalSerial65&&routine===owner&&inventoryMode===mode&&!$('modal').classList.contains('hidden'))openInventory(cold);};
+ }
  const detail=$('inventoryDetail');detail?.setAttribute('aria-live','polite');if(detail)detail.innerHTML='<span class="inventory-help65">Tap an item for details'+(mode==='bag'?'.':', then move it across.')+'</span>';
  const panes=document.querySelector('.inventory-panes');if(!panes)return result;
  for(const b of panes.querySelectorAll('.inventory-tile')){b.querySelectorAll('.food-values45').forEach(n=>n.remove());const art=b.querySelector('.food-icon45');if(art){art.removeAttribute('aria-label');art.setAttribute('aria-hidden','true');}if(!b.querySelector(':scope > b'))b.insertAdjacentHTML('beforeend','<b>×1</b>');
-  const click=b.onclick;b.onclick=e=>{if(b.dataset.skipClick65==='1'){b.dataset.skipClick65='0';return;}click?.(e);const item=inventorySelected;if(!item)return;const box=$('inventoryDetail');box.querySelectorAll('.food-values45').forEach(n=>n.remove());const v=item.kind==='stock'&&foodTypes[item.key];const facts=[tags200[category200(item)][0],v?(v.food?'Food +'+v.food:''):'',v?(v.water?'Water +'+v.water:''):'',v&&!v.food&&!v.water?'Cooking ingredient':'',item.ref?.size?item.ref.size.toFixed(1)+' cm':'',item.ref?.weight?item.ref.weight.toFixed(0)+' g':''].filter(Boolean).join(' · ');if(facts)box.insertAdjacentHTML('beforeend','<small class="nutrition65">'+htmlText(facts)+'</small>');const dest=mode==='bag'?null:mode==='delivery'?'parcel':mode,to=item.source===dest?'pack':dest;if(to){box.insertAdjacentHTML('beforeend','<button class="transfer65" id="transfer65" '+(!inventoryValid(item,to)?'disabled':'')+'>'+ (to==='pack'?'To backpack':to==='parcel'?'Move to Outbox':'Store here')+'</button>');$('transfer65').onclick=()=>requestInventoryMove(item,to);}};
+  const click=b.onclick;b.onclick=e=>{if(b.dataset.skipClick65==='1'){b.dataset.skipClick65='0';return;}click?.(e);const item=inventorySelected;if(!item)return;const box=$('inventoryDetail');box.querySelectorAll('.food-values45').forEach(n=>n.remove());const v=item.kind==='stock'&&foodTypes[item.key];if(v&&mode==='bag')box.scrollIntoView?.({block:'nearest'});const facts=[tags200[category200(item)][0],v?(v.food?'Food +'+v.food:''):'',v?(v.water?'Water +'+v.water:''):'',v&&!v.food&&!v.water?'Cooking ingredient':'',item.ref?.size?item.ref.size.toFixed(1)+' cm':'',item.ref?.weight?item.ref.weight.toFixed(0)+' g':''].filter(Boolean).join(' · ');if(facts)box.insertAdjacentHTML('beforeend','<small class="nutrition65">'+htmlText(facts)+'</small>');const dest=mode==='bag'?null:mode==='delivery'?'parcel':mode,to=item.source===dest?'pack':dest;if(to){box.insertAdjacentHTML('beforeend','<button class="transfer65" id="transfer65" '+(!inventoryValid(item,to)?'disabled':'')+'>'+ (to==='pack'?'To backpack':to==='parcel'?'Move to Outbox':'Store here')+'</button>');$('transfer65').onclick=()=>requestInventoryMove(item,to);}};
   const up=b.onpointerup;b.onpointerup=e=>{const d=inventoryDrag,active=d?.active;
    if(active&&e.pointerType==='touch'){const dest=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-inventory-container]')?.dataset.inventoryContainer;cleanInventoryDrag();b.dataset.skipClick65='1';e.preventDefault();
     // Let the native touchend finish before replacing the captured tile's DOM.
@@ -4269,14 +4316,14 @@ const fishModeBefore66=fishMode;fishMode=function(state){fishModeBefore66(state)
 const startFishingBefore66=startFishing;startFishing=function(...args){castRig66=null;const result=startFishingBefore66(...args);refreshRod48();return result;};
 const showBefore66=show;show=function(id){if(id!=='fishing')castRig66=null;return showBefore66(id);};
 function requirement66(id){const p=Fishing66.profiles[id];if(!p)return '';return(p.rod?Collection48.rods[p.rod].name+' or better':'Any rod')+' · '+(p.bait==='any'?'Any bait or simple lure':Fishing66.baits[p.bait])+' · '+p.label.toLowerCase();}
-function openFishingKit66(){if(fishingBusy66())return false;const kit=readyKit66(),list=Collection48.habitats[routine.activeIsland||'home']||Collection48.habitats.home;modal('A little fishing kit',`<p class="kit-rod66">${rodIcon48()}<b>${Collection48.rods[kit.rod].name}</b><button id="kitRods66">Rods</button></p><div class="bait-choices66">${Object.entries(Fishing66.baits).map(([key,name])=>`<button id="bait66-${key}" aria-pressed="${kit.bait===key}" ${key!=='none'&&!(economy.stock[key]>0)?'disabled':''}>${key==='none'?rodIcon48():foodIcon(key)}<span>${name}</span><small>${key==='none'?'No supplies used':'×'+(economy.stock[key]||0)}</small></button>`).join('')}</div><p class="mini-note">One portion per cast, even if it escapes. Bread uses food from your backpack. A simple lure always works for some fish.</p>${gentleGift48()?'<p class="gift-note45">Your first two neighbour fish need no bait and cannot break the line.</p>':''}<div class="fish-notes66">${list.map(([id])=>{const known=foundSpecies16(id),s=fishSpecies.find(f=>f.id===id);return '<div><i class="fish-note-art66">'+(Collection48.rects[id]&&art48()?art48().icon(id,!known):uiIcon('help'))+'</i><section class="fish-note-copy66"><b>'+htmlText(known?(s?.name||id):'Unrecorded fish')+'</b><small>'+(known?htmlText(requirement66(id)):'Still a mystery')+'</small><span>'+ (!known?'':Fishing66.eligible(id,kit)?'Ready with this kit':'Different kit needed')+'</span></section></div>';}).join('')}</div><p class="mini-note">Watch for the twitch before a struggle. Release briefly to relax the line; reel again in a steady moment. Leaving it slack too long lets the fish slip free. Observing the water does not use bait or require a rod upgrade.</p>`,'WHAT MIGHT BITE HERE');$('modal').classList.add('fishing-kit66');for(const key of Object.keys(Fishing66.baits))$('bait66-'+key).onclick=()=>{if(setBait66(key))openFishingKit66();};$('kitRods66').onclick=openRods48;return true;}
+function openFishingKit66(){if(fishingBusy66())return false;const kit=readyKit66(),list=Collection48.habitats[routine.activeIsland||'home']||Collection48.habitats.home;modal('A little fishing kit',`<p class="kit-rod66">${rodIcon48()}<b>${Collection48.rods[kit.rod].name}</b><button id="kitRods66">Rods</button></p><div class="bait-choices66">${Object.entries(Fishing66.baits).map(([key,name])=>`<button id="bait66-${key}" aria-pressed="${kit.bait===key}" ${key!=='none'&&!(economy.stock[key]>0)?'disabled':''}>${key==='none'?rodIcon48():foodIcon(key)}<span>${name}</span><small>${key==='none'?'No supplies used':'×'+(economy.stock[key]||0)}</small></button>`).join('')}</div><p class="mini-note">A bare hook is free. Bread helps a little. Coastal bait gets faster, more frequent bites. Each baited cast uses one portion, even on a miss.</p>${gentleGift48()?'<p class="gift-note45">Your first two neighbour fish need no bait and cannot break the line.</p>':''}<div class="fish-notes66">${list.map(([id])=>{const known=foundSpecies16(id),s=fishSpecies.find(f=>f.id===id);return '<div><i class="fish-note-art66">'+(Collection48.rects[id]&&art48()?art48().icon(id,!known):uiIcon('help'))+'</i><section class="fish-note-copy66"><b>'+htmlText(known?(s?.name||id):'Unrecorded fish')+'</b><small>'+(known?htmlText(requirement66(id)):'Still a mystery')+'</small><span>'+ (!known?'':Fishing66.eligible(id,kit)?'Ready with this kit':'Different kit needed')+'</span></section></div>';}).join('')}</div><p class="mini-note">Watch for the twitch before a struggle. Release briefly to relax the line; reel again in a steady moment. Leaving it slack too long lets the fish slip free. Observing the water does not use bait or require a rod upgrade.</p>`,'WHAT MIGHT BITE HERE');$('modal').classList.add('fishing-kit66');for(const key of Object.keys(Fishing66.baits))$('bait66-'+key).onclick=()=>{if(setBait66(key))openFishingKit66();};$('kitRods66').onclick=openRods48;return true;}
 const rodsBefore66=openRods48;openRods48=function(){
  rodsBefore66();
  const next=[1,2].find(i=>!collection48().owned.includes(i)&&(i===1||project47().complete));
  if(next){const r=Collection48.rods[next];$('modalBody').insertAdjacentHTML('beforeend',`<p class="mini-note">Katie sells the ${r.name} for ${r.price} coins.</p>`);}
  if(screen==='fishing'){$('modalBody').insertAdjacentHTML('beforeend','<button id="backKit66" class="action">Back to fishing kit</button>');$('backKit66').onclick=openFishingKit66;}
 };
-itemNames.bait='Coastal bait';for(const item of [...STORE_CATALOG,...traderItems])if(item.id==='bait')item.detail='Select Coastal bait in your fishing kit. One portion per cast.';
+itemNames.bait='Coastal bait';for(const item of [...STORE_CATALOG,...traderItems])if(item.id==='bait')item.detail='Faster, more likely bites. One portion per cast or crab pot.';
 $('fishHelp').textContent='Kit';$('fishHelp').setAttribute('aria-label','Fishing kit, rods, bait and species hints');$('fishHelp').onclick=openFishingKit66;
 window.archipelagoFishing66={profiles:Fishing66.profiles,kit:readyKit66,rig:()=>castRig66,selectBait:setBait66,open:openFishingKit66};
 
@@ -4374,21 +4421,21 @@ updateReeling48=function(dt){if(document.hidden||document.visibilityState==='hid
 // One stable timetable, below the visible day/date/clock, across gameplay scenes.
 $('pause').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>';
 $('pause').setAttribute('aria-label','Open menu');
-const travelButton71=document.createElement('button');travelButton71.id='travelToggle71';travelButton71.className='hidden';travelButton71.textContent='Boats ▾';travelButton71.setAttribute('aria-controls','boatPopup');travelButton71.setAttribute('aria-expanded','false');$('app').appendChild(travelButton71);
+const travelButton71=document.createElement('button');travelButton71.id='travelToggle71';travelButton71.className='hidden';travelButton71.textContent='Timetable ▾';travelButton71.setAttribute('aria-controls','boatPopup');travelButton71.setAttribute('aria-expanded','false');$('app').appendChild(travelButton71);
 $('app').appendChild($('boatPopup'));$('boatPopup').setAttribute('aria-label','Boat timetable');const heading71=$('boatPopup').querySelector('b'),footer71=$('boatPopup').querySelector('small');if(heading71)heading71.textContent='Boat timetable';if(footer71)footer71.textContent='Times follow your island clock.';
 function nextService71(id){const now=absoluteMinute(),c=calendar(),days=serviceDays(id);let delta=Infinity;for(const d of days){let n=(d-c.weekday+7)%7;if(!n&&c.minute>=720)n=7;delta=Math.min(delta,n*DAY+480-c.minute);}return now+delta;}
 function travelRow71(id){const schedule=scheduledBoat(id),motion=motions[id],q={...schedule,active:schedule.scheduled&&motion.phase==='docked',arriving:schedule.scheduled&&motion.phase!=='docked',departing:motion.phase==='leaving'},island=routine.activeIsland||'home',remote=id!=='ferry'&&island!=='home',who=id==='ferry'?'Nat · Ferry':id==='shop'?'Katie · Shop boat':'Bruce · Trader';let when;
  if(!remote&&q.departing)when='Departing now';else if(!remote&&q.active)when='Here now · leaves '+quarterClock(absoluteMinute()+q.left);else if(!remote&&q.arriving)when='Docking now · leaves '+quarterClock(absoluteMinute()+q.left);else{const next=Number.isFinite(q.in)?absoluteMinute()+q.in:nextService71(id),c=calendar(next),diff=c.day-calendar().day,relative=diff===0?'Today · ':diff===1?'Tomorrow · ':'';const recall=id==='ferry'&&opening45().recall?.island===island&&Math.abs(opening45().recall.arrives-next)<.01;when=relative+dayLabel(c.day)+' · '+quarterClock(next)+'-'+(recall?quarterClock(opening45().recall.leaves):'12:00');}
  return {who,when,where:id==='ferry'?destinationName19(island):destinationName19('home')};
 }
-function refreshTravel71(){if(!profile)return;const c=calendar();$('lifeClock').innerHTML='<span class="clock-date71">'+htmlText(dayLabel(c.day))+'</span><b>'+quarterClock()+'</b>';$('lifeClock').setAttribute('aria-label',dayLabel(c.day)+' '+quarterClock()+'. Date and needs');for(const s of boatServices){const row=travelRow71(s.id),b=$('visit-'+s.id);b.innerHTML='<strong>'+htmlText(row.who)+'</strong><span>'+htmlText(row.when)+'</span><small>'+htmlText(row.where)+'</small>';b.setAttribute('aria-label',row.who+'. '+row.when+'. '+row.where);} }
+function refreshTravel71(){if(!profile)return;const c=calendar();$('lifeClock').innerHTML='<span class="clock-date71">'+htmlText(dayLabel(c.day))+'</span><b>'+quarterClock()+'</b><small class="coins296">'+economy.coins+' coins</small>';$('lifeClock').setAttribute('aria-label',dayLabel(c.day)+' '+quarterClock()+'. '+economy.coins+' coins. Date and needs');for(const s of boatServices){const row=travelRow71(s.id),b=$('visit-'+s.id);b.innerHTML='<strong>'+htmlText(row.who)+'</strong><span>'+htmlText(row.when)+'</span><small>'+htmlText(row.where)+'</small>';b.setAttribute('aria-label',row.who+'. '+row.when+'. '+row.where);} }
 function closeTravel71(){$('boatPopup').classList.add('hidden');travelButton71.setAttribute('aria-expanded','false');}
 function toggleTravel71(){refreshTravel71();const open=$('boatPopup').classList.contains('hidden');$('boatPopup').classList.toggle('hidden',!open);travelButton71.setAttribute('aria-expanded',String(open));}
 travelButton71.onclick=toggleTravel71;$('boatToggle').onclick=toggleTravel71;
 const lifeBefore71=updateLifeUI;updateLifeUI=function(){lifeBefore71();refreshTravel71();};
 const boardBefore71=updateBoatBoard;updateBoatBoard=function(){boardBefore71();refreshTravel71();};
 const showBefore71=show;show=function(id){const result=showBefore71(id);closeTravel71();return result;};
-const interfaceBefore71=tickInterface;tickInterface=function(dt){interfaceBefore71(dt);const visible=profile&&!['menu','creator'].includes(screen)&&!intro&&!dialogue15&&!sleeping&&$('modal').classList.contains('hidden')&&!$('lifeHUD').classList.contains('hidden');travelButton71.classList.toggle('hidden',!visible);if(!visible)closeTravel71();else travelButton71.setAttribute('aria-expanded',String(!$('boatPopup').classList.contains('hidden')));};
+const interfaceBefore71=tickInterface;tickInterface=function(dt){interfaceBefore71(dt);const visible=profile&&['game','dock'].includes(screen)&&!intro&&!dialogue15&&!sleeping&&$('modal').classList.contains('hidden')&&!$('lifeHUD').classList.contains('hidden');travelButton71.classList.toggle('hidden',!visible);if(!visible)closeTravel71();else travelButton71.setAttribute('aria-expanded',String(!$('boatPopup').classList.contains('hidden')));};
 document.addEventListener('pointerdown',e=>{if(!$('boatPopup').classList.contains('hidden')&&!$('boatPopup').contains(e.target)&&!travelButton71.contains(e.target)&&!$('boatToggle').contains(e.target))closeTravel71();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeTravel71();});
 
@@ -4472,7 +4519,7 @@ const startFishBefore73=startFishing;startFishing=function(...args){if(!ownRod73
 const castBefore73=castAt;castAt=function(p){if(!ownRod73()){openRepair73();return false;}return castBefore73(p);};
 const baitBefore73=currentBait66;currentBait66=function(){return rodStory73().bait?baitBefore73():'none';};
 const selectBaitBefore73=setBait66;setBait66=function(key){if(key!=='none'&&!rodStory73().bait)return false;return selectBaitBefore73(key);};
-const kitBefore73=openFishingKit66;openFishingKit66=function(){if(!ownRod73())return openRepair73();if(!rodStory73().bait){if(fishingBusy66())return false;modal('A little fishing kit','<p class="kit-rod66">'+rodIcon48()+'<b>'+htmlText(Collection48.rods[readyKit66().rod].name)+'</b><button id="kitRods66">Rods</button></p><p>A simple lure is all I need for now. I can watch the water without casting, too. Tap the eye, then a ripple.</p>','YOUR FIRST CASTS');$('kitRods66').onclick=()=>openRods48();return true;}return kitBefore73();};$('fishHelp').onclick=()=>openFishingKit66();
+const kitBefore73=openFishingKit66;openFishingKit66=function(){if(!ownRod73())return openRepair73();if(!rodStory73().bait){if(fishingBusy66())return false;modal('A little fishing kit','<p class="kit-rod66">'+rodIcon48()+'<b>'+htmlText(Collection48.rods[readyKit66().rod].name)+'</b><button id="kitRods66">Rods</button></p><p>My first two catches need no bait. Later I can choose coastal bait here for quicker bites. Tap the eye, then a ripple.</p>','YOUR FIRST CASTS');$('kitRods66').onclick=()=>openRods48();return true;}return kitBefore73();};$('fishHelp').onclick=()=>openFishingKit66();
 const landBefore73=landFish;landFish=function(...args){const n=sessionCatches.length,result=landBefore73(...args),s=rodStory73();if(!s.bait&&sessionCatches.length>n){s.catches=Math.min(2,s.catches+1);if(s.catches>=2){s.bait=true;notify('Getting the hang of it! You can explore bait in your fishing kit when you feel ready.');}persist();}return result;};
 const checklistBefore73=updateChecklist;updateChecklist=function(...args){const result=checklistBefore73(...args);if(profile&&!ownRod73()){const task=$('openingTask45');if(task){task.innerHTML='<b>'+ (repairReady73()?'Repair your fishing rod':'Explore the storm driftwood')+'</b><small>'+rodStory73().found.length+'/3 fishing-kit pieces found. No hurry.</small>';task.onclick=()=>{toggleChecklist(false);openRepair73();};}}return result;};
 const refreshRodBefore73=refreshRod48;refreshRod48=function(){refreshRodBefore73();if(!rodStory73().bait)$('rodNote').textContent='Starter rod · simple lure';};
@@ -5308,9 +5355,25 @@ function currentTrip90(s=trip90){return !!s&&s===trip90&&s.owner===routine&&s.sl
 const startCrossBefore90=startCrossing13;startCrossing13=function(to){if(trip90||sceneTravel90)return false;const r=startCrossBefore90(to);if(crossing13){trip90={owner:routine,slot:KEY,from:routine.activeIsland||'home',to,stage:'sea',age:0};$('crossing13').classList.add('trip90');$('crossingDestination13').textContent='';$('skipCrossing13').textContent='Skip crossing';paintTrip90();}return r;};
 const finishCrossBefore90=finishCrossing13;finishCrossing13=function(){const s=trip90;if(!s)return finishCrossBefore90();if(!currentTrip90())return cancelTrip90();if(s.stage!=='sea')return false;s.stage='landing';const ok=finishCrossBefore90();if((routine.activeIsland||'home')!==s.to){s.stage='sea';return ok;}crossing13={to:s.to,elapsed:0,landing90:true};$('crossing13').classList.remove('hidden');$('crossing13').classList.add('trip90');const f=spots.find(p=>p.id==='ferry'),start=f?.dest||point(nearest(player.x,player.y));Object.assign(player,start,{dir:'right'});let points=[];for(const[dx,dy]of [[44,-8],[0,-44],[32,-24]]){const p=point(nearest(start.x+dx,start.y+dy)),q=route(p.x,p.y);if(q.length>1){points=q;break;}}s.points=points;s.age=0;s.end=points.at(-1)||{...player};walking=!!points.length;cue70('bell');paintTrip90();return true;};
 function cancelTrip90(){trip90=null;crossing13=null;walking=false;$('crossing13').classList.add('hidden');$('crossing13').classList.remove('trip90');return false;}
-function endTrip90(){const s=trip90;if(!currentTrip90())return cancelTrip90();Object.assign(player,s.end);trip90=null;crossing13=null;walking=false;path=[];target=null;arrived=null;$('crossing13').classList.add('hidden');$('crossing13').classList.remove('trip90');persist();updateChecklist(true);notify(destinationName19(routine.activeIsland)+' · a little time ashore.');return true;}
+function beachHint296(){
+ const p=project47();
+ return island99()==='home'&&p.briefed&&!p.complete&&!p.driveWheel&&!p.benDelivered&&countDoubloons43()<3;
+}
+function endTrip90(){const s=trip90;if(!currentTrip90())return cancelTrip90();Object.assign(player,s.end);trip90=null;crossing13=null;walking=false;path=[];target=null;arrived=null;$('crossing13').classList.add('hidden');$('crossing13').classList.remove('trip90');persist();updateChecklist(true);if(beachHint296())notify('I’ll try the detector down on the beach. I still need '+(3-countDoubloons43())+' doubloon'+(countDoubloons43()===2?'':'s')+'.');
+ else notify(destinationName19(routine.activeIsland)+' · a little time ashore.');return true;}
 function skipTrip90(){if(!currentTrip90())return cancelTrip90();if(trip90.stage==='sea')finishCrossing13();if(trip90?.stage==='landing')return endTrip90();return false;}$('skipCrossing13').onclick=skipTrip90;
-function paintTrip90(){if(!currentTrip90())return;const g=$('crossingCanvas90').getContext('2d');g.imageSmoothingEnabled=false;if(trip90.stage==='sea')paintJourney68(g,clock);else{draw(clock);g.drawImage(canvas,0,0,512,768);}}
+function paintTrip90(){if(!currentTrip90())return;const g=$('crossingCanvas90').getContext('2d');g.imageSmoothingEnabled=false;if(trip90.stage==='sea'){paintJourney68(g,clock);
+ const n=nightLevel();
+ if(n>0){
+  g.save();g.globalAlpha=Math.min(1,n*2);
+  const sky=g.createLinearGradient(0,0,0,278);
+  sky.addColorStop(0,'#101d46');sky.addColorStop(1,'#52698b');g.fillStyle=sky;g.fillRect(0,0,512,278);
+  g.fillStyle='#fff1bb';for(const [x,y,w,h] of [[90,80,30,52],[80,90,50,32],[84,84,42,44]])g.fillRect(x,y,w,h);
+  for(let j=0;j<42;j++)g.fillRect(j*137%512,j*j*11%228,2+j%2,2+j%2);
+  g.fillStyle='#06154094';g.fillRect(0,278,512,490);
+  g.fillStyle='#ffeab17a';for(let j=0;j<15;j++)g.fillRect(94+Math.round(14*Math.sin(j*3+clock)),288+j*5,11+j,2);
+  g.restore();
+ }}else{draw(clock);g.drawImage(canvas,0,0,512,768);}}
 // A reachable doorway comes before a scene change. Dependent activity actions wait for it.
 function beginSceneTravel90(to,action){if(sceneCommit90)return action();if(sceneTravel90)return true;if(!atPine20()||intro||sleeping||trip90)return false;const from=screen;let actor,points,speed,goal;
  if(from==='workshop20'){actor=workshopPlayer20;goal=workshopEntry20;points=residentRoute20(actor,goal,'workshop20',Object.values(residents20).filter(a=>a.space==='workshop20'));speed=140;workshopPath20=points;workshopTarget20=null;}
@@ -5430,7 +5493,7 @@ function potCue197(g,q,x,y,t){
 }
 
 // Validate pack capacity before ingredients are committed; keep the native one-time commit.
-cookingPlan38=function(){const ingredients=cookingFood122(),r=Kitchen38.match(ingredients,kitchenState38().known);if(!r)return {ok:false,message:cooking38.pan.length?'Those ingredients need a different recipe.':'Choose a recipe and add its ingredients.'};const stocks=new Map(),fish=[];for(const e of ingredients){if(e.kind==='fish'){if(e.ref?.spoiled||e.ref?.forBruce174||activeHold240(e.ref)||e.key!=='fish:'+e.ref?.species||!inventoryArray(e.source,'fish').includes(e.ref)||fish.includes(e.ref))return {ok:false,message:'That fish is no longer available.'};fish.push(e.ref);}else{const k=e.source+':'+e.key;stocks.set(k,(stocks.get(k)||0)+1);}}for(const[k,n]of stocks){const[source,key]=k.split(':');if((inventoryStock(source)[key]||0)<n)return {ok:false,message:'An ingredient is no longer available.'};}const meal=seasonMeal122(r);if(!meal.ok)return meal;return packFitsMeal124(meal.recipe.output,stocks)?{...meal,stocks,fish}:{ok:false,message:'Make a little room in your backpack first.'};};
+cookingPlan38=function(){const ingredients=cookingFood122(),r=Kitchen38.match(ingredients,kitchenState38().known);if(!r)return {ok:false,message:cooking38.pan.length?'Those ingredients need a different recipe.':'Add ingredients freely or follow a recipe.'};const stocks=new Map(),fish=[];for(const e of ingredients){if(e.kind==='fish'){if(e.ref?.spoiled||e.ref?.forBruce174||activeHold240(e.ref)||e.key!=='fish:'+e.ref?.species||!inventoryArray(e.source,'fish').includes(e.ref)||fish.includes(e.ref))return {ok:false,message:'That fish is no longer available.'};fish.push(e.ref);}else{const k=e.source+':'+e.key;stocks.set(k,(stocks.get(k)||0)+1);}}for(const[k,n]of stocks){const[source,key]=k.split(':');if((inventoryStock(source)[key]||0)<n)return {ok:false,message:'An ingredient is no longer available.'};}const meal=seasonMeal122(r);if(!meal.ok)return meal;return packFitsMeal124(meal.recipe.output,stocks)?{...meal,stocks,fish}:{ok:false,message:'Make a little room in your backpack first.'};};
 const cookBefore91=cookMeal38;cookMeal38=function(){if(cooking38.phase!=='idle')return false;const state=cooking38,owner=routine,slot=KEY,ok=cookBefore91();if(ok){state.owner91=owner;state.slot91=slot;state.finished91=false;}return ok;};
 const renderCookBefore91=renderCooking38;renderCooking38=function(){renderCookBefore91();if(cooking38.phase==='idle'&&cooking38.pan.length){const plan=cookingPlan38();if(!plan.ok)$('cookStatus38').textContent=plan.message;}if(cooking38.phase==='ready'){$('cookStatus38').textContent=cooking38.result.name+' added to backpack';const result=document.querySelector('.cook-result38 > span:last-child');if(result)result.innerHTML=uiIcon('bag')+' In your backpack';}};
 function cookingSparkle91(){if(!soundReady73())return false;try{const t=biteAudio.currentTime;for(const[f,d]of [[880,0],[1175,.07],[1568,.14],[2093,.21]]){const o=biteAudio.createOscillator(),g=biteAudio.createGain();o.type='sine';o.frequency.setValueAtTime(f,t+d);g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(.078,t+d+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d+.25);o.connect(g);g.connect(fxOutput());o.start(t+d);o.stop(t+d+.26);}return true;}catch{return false;}}
@@ -5462,7 +5525,9 @@ const finishSleepBefore92=updateSleep;updateSleep=function(dt){if(!sleep92)retur
 const pillowBefore92=pillow59;pillow59=function(p){return !p.facing?{x:p.x,y:p.y-p.h+28}:pillowBefore92(p);};
 function entryActor92(g,t){const s=sleep92;if(!s)return;const p=homeObject58('bed');if(!bedtime45||s.age>=s.entry*.7){tuckedBed59(g,p,t);return;}const total=s.route.reduce((n,q,i)=>n+Math.hypot(q.x-(i?s.route[i-1].x:s.start.x),q.y-(i?s.route[i-1].y:s.start.y)),0),distance=total*Math.min(1,s.age/(s.entry*.7));let left=distance,previous=s.start,at={...previous},dir='down';for(const q of s.route){const len=Math.hypot(q.x-previous.x,q.y-previous.y);if(left<=len){const f=len?left/len:1;at={x:previous.x+(q.x-previous.x)*f,y:previous.y+(q.y-previous.y)*f};dir=Math.abs(q.x-previous.x)>Math.abs(q.y-previous.y)?q.x>previous.x?'right':'left':q.y>previous.y?'down':'up';break;}left-=len;previous=q;at=q;}character(g,at.x,at.y,profile.appearance,dir,settings.ambient?t*13:0,2.75);}
 const layersBefore92=homeLayers58;homeLayers58=function(t){const layers=layersBefore92(t),a=layers.find(p=>p.id==='hannah'),b=homeObject58('bed');if(sleep92){a.y=(b.box?.[3]||b.y)+1;a.draw=()=>entryActor92(hg,t);}else if(wake92&&wakeAnimation>0){a.y=wake92.point.y;a.draw=()=>player29.draw(hg,wake92.point.x,wake92.point.y,profile.appearance,{time:0,pose:wakeAnimation>1?'fish-back':'idle',ambient:settings.ambient,height:114});}return layers.sort((a,b)=>a.y-b.y);};
-const lifeBefore92=tickLife;tickLife=function(dt){if(sleep92){updateSleep(dt);return true;}if(wake92){if(wake92.owner!==routine||wake92.slot!==KEY){clearSleep92();return true;}if(document.hidden)return true;wakeAnimation=Math.max(0,wakeAnimation-dt);routine.room={...wake92.point};if(!wakeAnimation){wake92=null;persist();}return true;}return lifeBefore92(dt);};
+const lifeBefore92=tickLife;tickLife=function(dt){if(sleep92){updateSleep(dt);return true;}if(wake92){if(wake92.owner!==routine||wake92.slot!==KEY){clearSleep92();return true;}if(document.hidden)return true;wakeAnimation=Math.max(0,wakeAnimation-dt);routine.room={...wake92.point};if(!wakeAnimation){wake92=null;persist();
+ const hungry=routine.food<45,thirsty=routine.water<45;
+ if(hungry||thirsty)notify(hungry&&thirsty?'I could do with breakfast and a drink.':hungry?'I’d better have some breakfast.':'I could do with a drink before I head out.');}return true;}return lifeBefore92(dt);};
 
 // Earned evenings and remembered sunsets, without advancing the world clock.
 const freshBefore94=freshRoutine;freshRoutine=function(){return {...freshBefore94(),quiet94:{version:1,offerDay:-1,reason:null}};};
@@ -5649,17 +5714,19 @@ meetBen46=function(){if(!atPine20())return false;if(!pine46().jamieMet)return me
 const residentBefore97=talkResident20;talkResident20=function(id){if(!atPine20()||!['jamie','ben'].includes(id))return residentBefore97(id);if(id==='jamie'&&!pine46().jamieMet)return meetJamie46();if(id==='ben'&&!pine46().benMet)return meetBen46();if(id==='jamie'&&!pine46().giftGiven&&opening45().fish.length===2)return meetJamie46();
  const s=pine46(),p=project47(),yard=screen==='pineyard42',choices=[];let words;
  if(!s.benMet)words=['Ben’s in our hut. He’d be glad of an excuse to put the tape measure down.'];
- else if(!s.chopLearned)words=[yard?(id==='jamie'?'Fancy a go? Choose Chop logs. I’ll take you through it.':'Jamie’s marked the pines. Choose Chop logs for a lesson with him.'):(id==='jamie'?'Come up to the Timber yard later. Choose Chop logs and I’ll show you how.':'The Timber yard’s just outside. Choose Chop logs there for Jamie’s lesson.')];
- else if(!s.sawLearned)words=[materialCount('timber')?(yard?(id==='ben'?'You’ve brought a log! Choose Saw boards at the bench. I’ll show you the next bit.':'A log already? Lovely. Choose Saw boards at the bench for Ben’s lesson.'):(id==='ben'?'Bring your log to the Timber yard and choose Saw boards. The bench is beside the marked pines.':'Ben’s saw bench is in the Timber yard, beside the marked pines. Take your log there and choose Saw boards.')):'Start with a marked pine in the Timber yard. Five steady swings give two logs. Then it’s over to the saw bench, right there.'];
+ else if(!s.chopLearned)words=[yard?(id==='jamie'?'Fancy a go? I’ll show you which pines are ready to cut.':'Jamie’s marked the pines. Choose Chop logs for a lesson with him.'):(id==='jamie'?'Come up to the Timber yard later. Choose Chop logs and I’ll show you how.':'The Timber yard’s just outside. Choose Chop logs there for Jamie’s lesson.')];
+ else if(!s.sawLearned)words=[materialCount('timber')?(yard?(id==='ben'?'You’ve brought a log! Choose Saw boards at the bench. I’ll show you the next bit.':'A log already? Lovely. Choose Saw boards at the bench for Ben’s lesson.'):(id==='ben'?'Bring your log to the Timber yard and choose Saw boards. The bench is beside the marked pines.':'Ben’s saw bench is in the Timber yard, beside the marked pines. Take your log there and choose Saw boards.')):'Start with a marked pine in the Timber yard. Hold and release in the green for a deeper cut. Then it’s over to the saw bench, right there.'];
  else {words=[p.complete?'The boards are on their way to the islands. Anything extra you make is yours. Keep it, use it, or leave it with us.':timber43().donated>=10?'That’s all ten boards safely delivered. Thank you! Just the remaining project parts to bring now.':'Those boards are yours until you choose to give them. We need ten for the community project.'];choices.push({label:'Community project',action:openProject47});}
  if(p.briefed&&p[id==='jamie'?'shopParts':'driveWheel']&&!p[id+'Delivered'])choices.unshift({label:id==='jamie'?'Give fixings and rope':'Give the brass wheel',action:()=>deliverPart47(id)});
+ if(yard&&s.benMet&&!s.chopLearned)choices.unshift({label:'Chop logs',action:()=>moveYard42('trees97')});
+ else if(yard&&s.chopLearned&&!s.sawLearned)choices.unshift(materialCount('timber')?{label:'Saw boards',action:()=>moveYard42('gate')}:{label:'Chop logs',action:()=>moveYard42('trees97')});
  choices.push({label:'See you soon',action:()=>{}});startDialogue15(id,words,null,choices);return true;
 };talkYard42=id=>talkResident20(id);
 const yardBefore97=openYard42;openYard42=function(){if(!pine46().benMet){notify('Say hello to both brothers in their hut first. They’ll invite you to the Timber yard.');return false;}return yardBefore97();};
 // The original opening wrapper called the captured yard function, so guard the map entrance as well.
 const goBefore97=goSpot;goSpot=function(s){if(s?.id==='yard42'&&!pine46().benMet){notify('Meet the neighbours in the orange-roofed hut first.');return false;}return goBefore97(s);};
 function lessonCurrent97(owner,slot){return owner===routine&&slot===KEY&&screen==='pineyard42'&&!!yard42;}
-learnChop46=function(){if(!atPine20()||!pine46().benMet||screen!=='pineyard42'||!workingDay20())return false;if(pine46().chopLearned)return openTimberTrees43();const owner=routine,slot=KEY;startDialogue15('jamie',['See the marked pines? Those are ready to cut. Leave the little trees and the wildlife trees standing.','Feet planted, both hands on the axe. Let its weight do the work. Give the axe time to come back up between swings. Five taps on Swing axe and you’ll have two logs.','Once you have a log, choose Saw boards at the bench here in the yard. Ben will take it from there.'],()=>{if(!lessonCurrent97(owner,slot))return;pine46().chopLearned=true;persist();updateChecklist(true);openTimberTrees43();});return true;};
+learnChop46=function(){if(!atPine20()||!pine46().benMet||screen!=='pineyard42'||!workingDay20())return false;if(pine46().chopLearned)return openTimberTrees43();const owner=routine,slot=KEY;startDialogue15('jamie',['See the marked pines? Those are ready to cut. Leave the little trees and the wildlife trees standing.','Feet planted, both hands on the axe. Let its weight do the work. Give the axe time to come back up between swings. Hold to lift the axe and release in the green for a stronger cut.','Once you have a log, choose Saw boards at the bench here in the yard. Ben will take it from there.'],()=>{if(!lessonCurrent97(owner,slot))return;pine46().chopLearned=true;persist();updateChecklist(true);openTimberTrees43();});return true;};
 learnSaw46=function(){if(!atPine20()||screen!=='pineyard42')return false;
  if(!workingDay20()){notify('Ben will be back at the bench at 8am.');return false;}
  if(!pine46().chopLearned){notify(pine46().benMet?'Choose Chop logs for Jamie’s lesson first.':'Meet Jamie and Ben before using the bench.');return false;}
@@ -5773,14 +5840,14 @@ function activityIcon99(id){if(id==='ferry')return uiIcon('anchor');if(id==='bea
 function freeMap99(){return !!profile&&!document.hidden&&screen==='game'&&!intro&&!dialogue15&&!sleeping&&!trip90&&!sceneTravel90&&!checklistOpen&&$('modal').classList.contains('hidden');}
 function visitActivity99(id){if(!freeMap99())return false;const item=activities99().find(q=>q.id===id),spot=spots.find(s=>s.id===id);if(!item||!spot)return false;playFX('ui');goSpot({...spot,auto72:true});return true;}
 function mapMail99(){
- if(!freeMap99())return false;
+ if(island99()!=='home'||!freeMap99())return false;
  const p=mailboxPlace99();playFX('ui');
  target={id:'walkMail198',owner:routine,island:island99(),dest:p};arrived=null;
  $('arrival').classList.add('hidden');path=route(p.x,p.y+14);
  if(!path.length)onArrival();return true;
 }
 let labelsSignature99='',mailSignature99='';
-renderLabels=function(){const el=$('labels');el.innerHTML='';el.style.display=settings.labels?'block':'none';const owner=routine,slot=KEY,island=island99();for(const a of [...activities99(),{id:'mail99',label:'Mail',...(function(){const p=activityPlaces99[island].mail99;return{x:p[0],y:p[1]};})()}]){const b=document.createElement('button');b.id='activity99-'+a.id;b.className='activity99';b.style.left=a.x/W*100+'%';b.style.top=a.y/H*100+'%';b.setAttribute('aria-label',a.id==='mail99'?'Open your mailbox':a.label+(a.blocked?'. Clear storm debris first.':''));b.innerHTML=(a.id==='mail99'?envelope87(false):activityIcon99(a.id))+'<span>'+htmlText(a.label)+'</span>'+(a.blocked?'<small>Clear</small>':'');b.onclick=e=>{e.stopPropagation();if(owner!==routine||slot!==KEY||island!==island99())return false;return pick173(a.id,b,()=>a.id==='mail99'?mapMail99():visitActivity99(a.id));};el.appendChild(b);}labelsSignature99=JSON.stringify([island,settings.labels,activities99()]);mailSignature99='';refreshMail99();refreshVisibility99();};
+renderLabels=function(){const el=$('labels');el.innerHTML='';el.style.display=settings.labels?'block':'none';const owner=routine,slot=KEY,island=island99();for(const a of [...activities99(),{id:'mail99',label:'Mail',...(function(){const p=activityPlaces99[island].mail99;return{x:p[0],y:p[1]};})()}]){if(a.id==='mail99'&&island!=='home')continue;const b=document.createElement('button');b.id='activity99-'+a.id;b.className='activity99';b.style.left=a.x/W*100+'%';b.style.top=a.y/H*100+'%';b.setAttribute('aria-label',a.id==='mail99'?'Open your mailbox':a.label+(a.blocked?'. Clear storm debris first.':''));b.innerHTML=(a.id==='mail99'?envelope87(false):activityIcon99(a.id))+'<span>'+htmlText(a.label)+'</span>'+(a.blocked?'<small>Clear</small>':'');b.onclick=e=>{e.stopPropagation();if(owner!==routine||slot!==KEY||island!==island99())return false;return pick173(a.id,b,()=>a.id==='mail99'?mapMail99():visitActivity99(a.id));};el.appendChild(b);}labelsSignature99=JSON.stringify([island,settings.labels,activities99()]);mailSignature99='';refreshMail99();refreshVisibility99();};
 function refreshMail99(){const state=mailState99(),signature=JSON.stringify([state,settings.ambient]),b=document.getElementById('activity99-mail99');if(!b)return;if(signature===mailSignature99&&b===mailButton169)return;mailSignature99=signature;mailButton169=b;b.classList.toggle('mail-attention99',state.attention);b.classList.toggle('mail-pack169',state.pack);b.classList.toggle('mail-motion99',state.attention&&settings.ambient);b.innerHTML=envelope87(!state.unread)+'<span>Mail</span>'+(state.attention?'<b class="mail-badge99">'+(state.unread||'!')+'</b>':'');b.setAttribute('aria-label','Open your mailbox. '+(state.unread?state.unread+' unread item'+(state.unread===1?'':'s')+'.':state.gift?'A gift is waiting to collect.':state.outbox?'A parcel is ready for collection.':state.pack?'You have an item for a request.':'All mail read.'));}
 function refreshVisibility99(){$('labels').classList.toggle('activities-hidden99',!freeMap99());}
 function refreshActivities99(){if(!profile)return;const signature=JSON.stringify([island99(),settings.labels,activities99()]);if(signature!==labelsSignature99)renderLabels();else{refreshMail99();refreshVisibility99();}}
@@ -5788,9 +5855,9 @@ const tickBefore99=tickInterface;tickInterface=function(dt){const result=tickBef
 const showBefore99=show;show=function(id){const result=showBefore99(id);if(profile&&id==='game')renderLabels();refreshVisibility99();return result;};
 const persistBefore99=persist;persist=function(...args){const result=persistBefore99(...args);if(profile)refreshActivities99();return result;};
 // The same approved open/closed mailbox sprite sits beside each existing landing.
-function drawMailbox99(t){if(!profile)return;const p=mailboxPlace99(),m=mailState99();drawCoast62(ctx,'mailbox',p.x,p.y,28,40,m.unread?0:1);if(m.attention&&!settings.labels){ctx.save();ctx.translate(p.x,p.y-34);const pulse=settings.ambient&&!matchMedia('(prefers-reduced-motion: reduce)').matches?1+Math.sin(t*2.3)*(m.pack?.1:.06):1;ctx.scale(pulse,pulse);ctx.fillStyle='#fff1bd';ctx.strokeStyle='#af8b57';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,14,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle='#526b56';ctx.font='bold 18px IslandRound';ctx.textAlign='center';ctx.fillText(m.unread?'✉':'!',0,6);ctx.restore();}};
+function drawMailbox99(t){if(!profile||island99()!=='home')return;const p=mailboxPlace99(),m=mailState99();drawCoast62(ctx,'mailbox',p.x,p.y,28,40,m.unread?0:1);if(m.attention&&!settings.labels){ctx.save();ctx.translate(p.x,p.y-34);const pulse=settings.ambient&&!matchMedia('(prefers-reduced-motion: reduce)').matches?1+Math.sin(t*2.3)*(m.pack?.1:.06):1;ctx.scale(pulse,pulse);ctx.fillStyle='#fff1bd';ctx.strokeStyle='#af8b57';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,14,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle='#526b56';ctx.font='bold 18px IslandRound';ctx.textAlign='center';ctx.fillText(m.unread?'✉':'!',0,6);ctx.restore();}};
 // Direct artwork access works even with activity labels disabled.
-const landmarkBefore99=landmark72;landmark72=function(x,y){const p=mailboxPlace99();if(Math.abs(x-p.x)<23&&Math.abs(y-p.y)<28)return {id:'mail99'};return landmarkBefore99(x,y);};
+const landmarkBefore99=landmark72;landmark72=function(x,y){const p=mailboxPlace99();if(island99()==='home'&&Math.abs(x-p.x)<23&&Math.abs(y-p.y)<28)return {id:'mail99'};return landmarkBefore99(x,y);};
 const goBefore99=goSpot;goSpot=function(s){if(s?.id==='mail99')return mapMail99();return goBefore99(s);};
 // Keep the arrival speaker/tour intact while introducing the neighbours' daily mail habit.
 const finishBefore99=finishArrival;finishArrival=function(){if(!intro)return false;const result=finishBefore99();if(dialogue15?.speaker==='nell'){dialogue15.lines.push('We’re fond of a letter around here. Check your mailbox each day, just beside the landing. I’ll bring the post over.');paintDialogue15();}return result;};$('skipWelcome').onclick=finishArrival;
@@ -6008,7 +6075,7 @@ $('houseCook38').innerHTML=foodIcon('friedEgg');
 function sawTop108(){return 44+(sawPosition44-.5)*72;}
 handleY44=function(){return sawTop108()+153;};
 drawSawHandle44=function(){const c=$('sawHandle44');if(!c?.getContext)return;const g=c.getContext('2d');g.imageSmoothingEnabled=false;g.fillStyle='#fff6df';g.fillRect(0,0,180,320);
- if(sawControl44.ready15){g.save();g.translate(180,sawTop108()+216);g.scale(-1,-1);g.drawImage(sawControl44,0,0,200,240,0,0,180,216);g.restore();}
+ if(sawControl44.ready15){g.save();g.translate(90,sawTop108()+108);g.rotate(-.66);g.scale(-1,-1);g.drawImage(sawControl44,0,0,200,240,-79,-95,158,190);g.restore();}
  g.fillStyle='#b08b40';for(const dy of [-1,1]){const yy=dy<0?8:282;g.fillRect(140,yy,4,18);g.fillRect(136,yy+(dy<0?4:10),12,4);g.fillRect(132,yy+(dy<0?8:6),20,4);}
  const progress=timber43().progress;for(let i=0;i<5;i++){g.fillStyle=progress>=(i+1)*20?'#78945b':'#decda5';g.fillRect(16+i*31,305,22,9);}c.setAttribute('aria-valuenow',Math.round(sawPosition44*100));
 };
@@ -6018,7 +6085,7 @@ const openSawBefore108=openSaw43;openSaw43=function(...a){cancelSaw108();const r
  const live=()=>owner===routine&&slot===KEY&&serial===modalSerial65&&screen==='pineyard42'&&!document.hidden&&!checklistOpen&&!keyScene101&&!$('modal').classList.contains('hidden')&&$('modal').classList.contains('saw-modal43');
  const move=c.onpointermove,keys=c.onkeydown;
  c.setAttribute('aria-label','Hand saw handle. Blade points up. Drag the wooden grip up and down, or use arrow keys.');
- c.onpointerdown=e=>{if(!live()||e.button&&e.button!==0||!timber43().guide||!timber43().credit)return false;const b=c.getBoundingClientRect(),x=(e.clientX-b.left)*180/b.width,y=(e.clientY-b.top)*320/b.height;if(x<0||x>115||Math.abs(y-handleY44())>50)return false;if(sawDrag108?.live()&&sawDrag108.drag===saw43)return false;cancelSaw108();unlockGameAudio();sawButtonStart44=-99;const drag=saw43={pointer:e.pointerId,path:Timber43.contact(y),origin:e.clientY,position:sawPosition44};sawDrag108={drag,live,canvas:c,serial};c.setPointerCapture?.(e.pointerId);e.preventDefault();return true;};
+ c.onpointerdown=e=>{if(!live()||e.button&&e.button!==0||!timber43().guide||!timber43().credit)return false;const b=c.getBoundingClientRect(),x=(e.clientX-b.left)*180/b.width,y=(e.clientY-b.top)*320/b.height;if(x<0||x>180||y<0||y>320)return false;if(sawDrag108?.live()&&sawDrag108.drag===saw43)return false;cancelSaw108();unlockGameAudio();sawButtonStart44=-99;const drag=saw43={pointer:e.pointerId,path:Timber43.contact(y),origin:e.clientY,position:sawPosition44};sawDrag108={drag,live,canvas:c,serial};c.setPointerCapture?.(e.pointerId);e.preventDefault();return true;};
  c.onpointermove=e=>{if(!sawDrag108||sawDrag108.canvas!==c||sawDrag108.serial!==serial||sawDrag108.drag!==saw43)return false;if(!live()){cancelSaw108();return false;}return move(e);};
  c.onpointerup=c.onpointercancel=c.onlostpointercapture=e=>{if(sawDrag108?.canvas===c&&sawDrag108.serial===serial&&sawDrag108.drag===saw43&&(e?.pointerId===undefined||e.pointerId===saw43.pointer))cancelSaw108();};
  c.onkeydown=e=>{if(!live())return false;return keys(e);};
@@ -6256,12 +6323,12 @@ let treeFall114=null,treeWork114=null,axeAudio114=false;
 function treeLive114(s){return !!s&&s.owner===routine&&s.slot===KEY&&s.serial===modalSerial65&&s.tree===tree43&&s.item===timber43().trees[s.tree]&&screen==='pineyard42'&&!document.hidden&&!checklistOpen&&!keyScene101&&!dialogue15&&!$('modal').classList.contains('hidden')&&$('modal').classList.contains('tree-modal43');}
 function cancelTree114(){treeSwing44=null;treeFall114=null;treeWork114=null;}
 const chopBefore114=chopTree43;chopTree43=function(){if(treeFall114||document.hidden||checklistOpen||keyScene101||screen!=='pineyard42')return false;const ok=chopBefore114();if(ok)treeWork114={owner:routine,slot:KEY,serial:modalSerial65,tree:tree43,item:timber43().trees[tree43],swing:treeSwing44};return ok;};
-const impactBefore114=impactTree44;impactTree44=function(){const s=treeWork114;if(!treeLive114(s)||s.swing!==treeSwing44){cancelTree114();return false;}if(treeSwing44.hit)return false;const final=s.item.hits===4;axeAudio114=true;try{impactBefore114();}finally{axeAudio114=false;}if(final&&calendar().day-s.item.day<3&&settings.ambient&&!matchMedia('(prefers-reduced-motion: reduce)').matches){treeFall114={...s,start:clock,landed:false};updateTree43();}return true;};
+const impactBefore114=impactTree44;impactTree44=function(){const s=treeWork114;if(!treeLive114(s)||s.swing!==treeSwing44){cancelTree114();return false;}if(treeSwing44.hit)return false;if(treeSwing44.strong&&s.item.hits<4)s.item.hits++;const final=s.item.hits===4;axeAudio114=true;try{impactBefore114();}finally{axeAudio114=false;}if(final&&calendar().day-s.item.day<3&&settings.ambient&&!matchMedia('(prefers-reduced-motion: reduce)').matches){treeFall114={...s,start:clock,landed:false};updateTree43();}return true;};
 function tickTreeFall114(){if(treeWork114&&!treeLive114(treeWork114)){cancelTree114();return;}if(!treeFall114)return;if(!treeLive114(treeFall114)){cancelTree114();return;}const age=clock-treeFall114.start;if(age>=1.12&&!treeFall114.landed){treeFall114.landed=true;axeAudio114=true;try{playFX('wood');}finally{axeAudio114=false;}}if(age>=1.8){treeFall114=null;updateTree43();}}
-const drawTreeBefore114=drawTree43;drawTree43=function(){const f=treeFall114;if(!f||!treeLive114(f))return drawTreeBefore114();const g=$('treeCanvas43').getContext('2d'),age=Math.max(0,clock-f.start),zoom=age<.22?1-.44*(age/.22):age>1.45?.56+.44*Math.min(1,(age-1.45)/.35):.56,turn=Math.max(0,Math.min(1,(age-.22)/.9)),angle=turn*turn*Math.PI/2;
+const drawTreeBefore114=drawTree43;drawTree43=function(){const f=treeFall114;if(!f||!treeLive114(f))return drawTreeBefore114();const g=$('treeCanvas43').getContext('2d'),age=Math.max(0,clock-f.start),zoom=1,turn=Math.max(0,Math.min(1,(age-.22)/.9)),angle=turn*turn*Math.PI/2;
  g.imageSmoothingEnabled=false;g.fillStyle='#739265';g.fillRect(0,0,512,440);if(yardArt42.ready15)g.drawImage(yardArt42,0,0,512,440);g.save();g.translate(256,220);g.scale(zoom,zoom);g.translate(-256,-220);timberProp44(g,'stump',289,325,100);
  if(age<1.45){g.save();g.translate(330,380);g.rotate(angle);timberProp44(g,'tree',-120,-330,240);g.restore();}
- tools44().draw(g,237,393,profile.appearance,{tool:'axe',frame:0,height:180});if(turn===1&&age<1.45){g.fillStyle='#92a469';for(let i=0;i<7;i++)g.fillRect(520+i*15,345+(i%3)*12-(age-1.12)*20,6,4);}g.restore();$('treeCanvas43').setAttribute('aria-label','The marked pine falls away from '+profile.name+'. Two logs stored.');};
+ tools44().draw(g,237,393,profile.appearance,{tool:'axe',frame:0,height:180});if(turn===1&&age<1.45){g.fillStyle='#92a469';for(let i=0;i<7;i++)g.fillRect(415+i*13,345+(i%3)*12-(age-1.12)*20,6,4);}g.restore();$('treeCanvas43').setAttribute('aria-label','The marked pine falls away from '+profile.name+'. Two logs stored.');};
 const updateTreeBefore114=updateTree43;updateTree43=function(){const out=updateTreeBefore114();if(treeFall114)$('swingTree43').textContent='Tree falling · two logs stored';
  const btn=$('treeSaw97');if(btn&&$('modal').classList.contains('tree-modal43'))btn.textContent=timber43().credit?'Resume sawing':materialCount('timber')?'Go to the saw bench · '+materialCount('timber')+' stored':'Go to the saw bench';return out;};
 const modalBefore114=modal;modal=function(...a){clearStoryMarker114();cancelTree114();return modalBefore114(...a);};
@@ -6400,15 +6467,15 @@ function tips244(){
  if(kitOwned116()||routine.guides?.beach)notes.push(['Beachcombing','Rake the sand for shallow finds. Sweep the detector until a circle appears, then dig there. Tap an uncovered find to collect it. Look in Little finds for your records.']);
  if(['beach','pools'].some(s=>bits170(s)&&remaining170(s)&&cleaning170(s)))notes.push(['After the storm','Tap each piece of rubbish or drag it to the bag. You can leave and finish another day.']);
  if(routine.guides?.pools)notes.push(['Rock pools','Slide a stone aside and drag a creature into the bucket. The rubbish bag is for storm debris.']);
- if(routine.guides?.potsVisited244||routine.pots?.some(Boolean))notes.push(['Crab pots','One portion of food from your backpack baits a pot. Hold to lower it and release to brake near the sand. You can explore while it soaks for three in-game hours. Return and hold to haul it up.']);
+ if(routine.guides?.potsVisited244||routine.pots?.some(Boolean))notes.push(['Crab pots','Use coastal bait from Katie or cut up one spare fish. Hold to lower it and release to brake near the sand. You can explore while it soaks for three in-game hours. Return and hold to haul it up.']);
  if(opening45().newsRead||routine.crate268)notes.push(['Dock sales','Open the crate at your home mailbox. Pack catches and shore finds for the next 08:00 collection. Take them back before then if you change your mind. The latest receipt stays in your journal.']);
  if(ownRod73()||routine.guides?.pier245)notes.push(['Fishing','Tap a ripple to cast. When a fish bites, hold your finger on the bright patch and follow it. Lift briefly when the fish runs.']);
- if(routine.guides?.pier245||ownRod73())notes.push(['At the pier','Choose Kit, then Rods to change rods between casts. Tap the eye and then a ripple to watch without using bait. Tap the eye again to fish.']);
+ if(routine.guides?.pier245||ownRod73())notes.push(['At the pier','Choose Kit to change rods or bait between casts. Coastal bait gets faster bites. A bare hook costs nothing. Tap the eye and then a ripple to watch without using bait. Tap the eye again to fish.']);
  if(routine.post?.requests?.length)notes.push(['Sending a catch','Save for request keeps the fish in your bucket. Go to the dock mailbox and pack it for collection. If you chose it instead of a welcome gift, catch another for the neighbours.']);
  if(hasNotes100()||routine.reed19?.camera||Object.keys(routine.reed19?.photos||{}).length)notes.push(['Wildlife photographs','Drag the frame over your subject. Lift your finger, then press the shutter when the frame turns green. The album keeps your best shot for each entry. Open a Photographed card in Island collection to see it again.']);
  if(Object.values(herbState50().seen).some(Boolean)||herbState50().introduced)notes.push(['Gathering herbs','Sprigs have their own space under Gatherings in your backpack. Leave the roots and the patch grows back in three days.'+(herbState50().introduced?' Check the cottage basket on Emberstone for Mona’s note.':'')]);
  if(routine.guides?.kitchen244||routine.kitchen38?.made)notes.push(['Cooking','Open the cookbook to see what you can make now. Try ingredients lets you discover new recipes. Clear the pan for free before cooking. Risk it uses the ingredients for a small snack.']);
- if(routine.pine46?.chopLearned)notes.push(['Jamie’s timber yard','Choose a marked mature pine. Tap Swing axe once per swing. Five swings put two logs in storage. Leave nesting trees alone.']);
+ if(routine.pine46?.chopLearned)notes.push(['Jamie’s timber yard','Choose a marked mature pine. Hold and release in the green for a double cut. Taps make single cuts. Five cuts give two logs. Leave nesting trees alone.']);
  if(routine.pine46?.sawLearned)notes.push(['Ben’s workbench','Load one log for two boards. Drag the grip up and down or alternate the arrows. Each board stays yours until you give it away or sell it.']);
  if(opening45().pineOpen)notes.push(['Catching the ferry','Check the timetable at the dock. If you call Nat for a pickup, she takes an hour to arrive and waits another hour.']);
  return notes;
@@ -6474,13 +6541,13 @@ const refreshRodBefore117=refreshRod48;refreshRod48=function(){
  refreshRodBefore117();
  const rig=castRig66||readyKit66(),name=Collection48.rods[rig.rod].name.replace(/ rod$/,'');
  const bait=castRig66?rig.bait:gentleGift48()?'none':rig.bait;
- $('rodNote').textContent=watchWater16?'Watching · no bait used':name+' · '+(fishState==='reeling'?'Follow the patch':Fishing66.baits[bait]);
+ $('rodNote').textContent=watchWater16?'Watching · no bait used':name+' · '+(fishState==='reeling'?'Follow the patch':gentleGift48()?'Free cast':Fishing66.baits[bait]+(bait==='none'?'':' ×'+(economy.stock[bait]||0)));
 };
 const kitBefore117=openFishingKit66;openFishingKit66=function(){const ok=kitBefore117();if(!fishingBusy66()&&ownRod73()&&!$('modal').classList.contains('hidden'))$('modalBody').insertAdjacentHTML('afterbegin','<p class="reel-help117">Hold the reel button and follow its bright patch. Release during strong pulls, then reel again before the line goes slack.</p>');return ok;};
 
 // Experiment with existing supplies. Stock commits and meal storage stay native.
 const matchBefore118=Kitchen38.match;
-Kitchen38.match=function(items,known){const experiment=cooking38?.experiment118===true,allowed=experiment?Kitchen38.recipes.map(r=>r.id):known,normal=matchBefore118(items,allowed);if(normal||!experiment)return normal;
+Kitchen38.match=function(items,known){const experiment=!!cooking38,allowed=experiment?Kitchen38.recipes.map(r=>r.id):known,normal=matchBefore118(items,allowed);if(normal||!experiment)return normal;
  const counts={};for(const e of items)counts[e.key]=(counts[e.key]||0)+1;
  for(const key of ['salt','pepper']){if((counts[key]||0)>1)return null;delete counts[key];}
  if(counts.water===1&&(counts.carrot||0)+(counts.potato||0)===2&&Object.keys(counts).every(k=>['water','carrot','potato'].includes(k))){const soup=Kitchen38.recipes.find(r=>r.id==='soup');return {...soup,cost:counts};}return null;
@@ -6498,7 +6565,7 @@ const renderBefore118=renderCooking38;renderCooking38=function(){renderBefore118
  if(state.phase==='ready'&&state.discovery118)$('cookStatus38').textContent='Recipe discovered: '+(state.result.baseName122||state.result.name)+'! Added to backpack.';
 };
 const cookBefore118=cookMeal38;cookMeal38=function(){if(!usableKitchen135()||document.hidden||sleeping||wakeAnimation||dialogue15||checklistOpen||keyScene101||!$('modal').classList.contains('kitchen-full38')||$('modal').classList.contains('hidden'))return false;
- const state=cooking38,experiment=state.experiment118===true,signature=combination118(state.pan),plan=cookingPlan38(),unknown=plan.ok&&!kitchenState38().known.includes(plan.recipe.id),made=kitchenState38().made;
+ const state=cooking38,experiment=true,signature=combination118(state.pan),plan=cookingPlan38(),unknown=plan.ok&&!kitchenState38().known.includes(plan.recipe.id),made=kitchenState38().made;
  const ok=cookBefore118();if(!ok||!experiment||kitchenState38().made!==made+1)return ok;
  const history=experiments118();if(!history.combinations.includes(signature)&&history.combinations.length<64)history.combinations.push(signature);
  if(unknown&&!plan.recipe.mishap){learnRecipes40([plan.recipe.id]);state.discovery118=true;}persist();return ok;
@@ -9244,8 +9311,8 @@ const friends143={
   story:['The photograph he missed','I spent a summer trying for a photograph of the first heron I ever drew. One morning I stayed so still it came right up beside me.','first heron I ever drew','Euan remembers a heron coming right up beside him. He sketched it from memory.','I never lifted the camera. I drew it from memory when I got home. Still have that drawing in the hut.']
  }},
  jamie:{name:'Jamie',gift:'fishStew',topics:{
-  lunch:['When the kettle goes on','You can tell it’s break time when Ben starts measuring the same plank twice. Give me a bowl of fish stew about then and I’m sorted for the afternoon.','bowl of fish stew','Likes fish stew at the yard.'],
-  trees:['The younger pines','Dad used to leave the crooked young pines where they stood. He said the straight ones had enough going for them already. I still leave those crooked ones be.','crooked young pines','Leaves young pines standing, including the crooked ones his dad favoured.'],
+  lunch:['What’s for lunch?','A bowl of fish stew if I’m lucky. Ben brings bread to mop up the last bit. He calls it doing the dishes.','bowl of fish stew','Likes fish stew at the yard.'],
+  trees:['How do you pick a tree?','See those young pines by the gate? We leave them to grow. I only mark the mature ones, and we plant a sapling for every tree we cut.','young pines','Jamie marks mature trees and replants after cutting.'],
   story:['The old orange roof','The first winter in the hut, a storm took half the roof. Ben and I set the old pots out to catch the drips. You could tell which ones were ours by the noise they made.','old pots','Jamie and Ben patched their hut together after their first winter storm.','Ben swore we’d fix it when the rain stopped. We waited three days, then climbed up in it anyway.']
  }},
  ben:{name:'Ben',gift:'eggyBread',topics:{
@@ -9383,9 +9450,9 @@ const replies225={
   ['How do you know when to try again?','I wait for the next mouthful. Then I lift the camera, settle the frame and give it a moment to focus.','That little bird was back this morning. I got a lovely sharp picture of it swallowing a worm twice the length of its beak.'],
   ['What do you do while you wait?','I sketch. Mostly feet. Have you ever really looked at a heron’s toes?','I went back with my sketchbook. Two hours it stood on one leg. I’ll have to go again for the other foot.']]],
 
- jamie:['trees','ben','The crooked pine',[
-  ['Could you make a swing for it?','There’s a good strong one beside the yard. I’ll ask Ben.','Jamie asked for a swing seat. He’s been out testing it for half an hour.'],
-  ['I’d draw it just as it is.','Dad used to do that on the backs of his orders.','Jamie dug out Dad’s drawings after you spoke. We found the same tree in six different winters.']]],
+ jamie:['trees','ben','The next planting',[
+  ['Who plants the saplings?','Ben digs the holes. I plant them. We swap when he starts complaining.','Jamie told you I do the digging? He forgot to mention who pushes the wheelbarrow.'],
+  ['Do you keep track of them all?','I draw a little map each spring. Otherwise I’d be counting the same tree twice.','Jamie showed me his planting map. He’s drawn every last pine, right down to the one by the gate.']]],
  ben:['repairs','jamie','Under the bench',[
   ['You should add your initials.','Just a little B, maybe.','Ben put a B underneath our bench. Then he handed me the pencil.'],
   ['Any old marks on your bench?','I’ve never actually looked. Give me a minute.','Ben had me crawling under the bench. Found the height marks Dad made when we were wee.']]],
@@ -9486,7 +9553,7 @@ function showFriendTalk143(id,here,back){
  const friend=friends143[id],state=friendState143(id),pack=inventoryStock('pack');
  const available=Object.entries(friend.topics).filter(([key])=>id!=='nell'||!['visitor','tea'].includes(key)||key===routine.natMemory224).filter(([key])=>key!=='story'||friendStars140(id)>=3);
  const canGift=state.heard.includes(favouriteTopics143[id])&&!state.gifted&&pack[friend.gift]>0;
- modal('A chat with '+friend.name,
+ modal('A chat with '+friend.name,'<span hidden id="chat296"></span>'+
   (id==='euan'&&list281(true).length?coveButton129('share281','Show a favourite from my journal'):'')+
   (seatOffer226(id)?coveButton129('seat226',id==='nell'?'How’s the new bench?':'A seat by the ferry'):'')+
   (fareTalk277(id)?coveButton129('cup277','The little blue ferry'):'')+
@@ -9604,6 +9671,7 @@ function offerFriendTalk143(id,here,back){
  const choices=(d.choices||[{label:'See you soon',action:()=>{}}]).filter(choice=>!choice.chat79);
  const exit=choices.findIndex(choice=>choice.label==='See you soon');
  choices.splice(exit<0?choices.length:exit,0,{label:'Stay for a chat',action:()=>showFriendTalk143(id,here,back)});
+ 
  d.choices=choices;
  paintDialogue15();
 }
@@ -11195,7 +11263,7 @@ const arrive170=finishArrival;finishArrival=function(){if(!intro)return false;co
  dialogue15.answerIndex260=landingLines260.indexOf(answer260);
  meeting178(landingLines260);}return out;};$('skipWelcome').onclick=finishArrival;
 const jamie170=meetJamie46;meetJamie46=function(){const first=!pine46().jamieMet,out=jamie170();if(first&&out)meeting178([['jamie','Hello! Could you put a foot on that board? It’s trying to go to sea. I’m Jamie, by the way.'],['self','Got it! I’m '+profile.name+'. What are all these boards for?'],['jamie','A roof, then someone’s front steps. We keep prices low so folk can afford the repairs.'],['self','Do you remember every order?'],['jamie','I remember the first two. My brother Ben remembers the rest. He’s in the orange-roofed workshop.'],['self','I’ll say hello. I’d quite like to see what you’re making.']]);return out;};
-const ben170=meetBen46;meetBen46=function(){const first=!pine46().benMet,out=ben170();if(out&&dialogue15?.speaker==='ben')(first?meeting178:exchange170)(first?[['ben','Hello! I’m Ben. Would you hold that end of the tape a second?'],['self','Here? I’m '+profile.name+', by the way. Jamie sent me.'],['ben',pine46().giftGiven?'Perfect. And thanks for the fish. We were down to toast.':'Perfect. That’s the first straight measurement I’ve had today.'],['self','Is that for one of the roofs?'],['ben','A doorstep. Come by the yard sometime and I’ll show you how we cut it to fit.']]:[['ben','Hello again. There’s always something on the bench.'],['self','I’ll leave you a bit of elbow room.']]);return out;};
+const ben170=meetBen46;meetBen46=function(){const first=!pine46().benMet,out=ben170();if(out&&dialogue15?.speaker==='ben')(first?meeting178:exchange170)(first?[['ben','Hello! I’m Ben. Would you hold that end of the tape a second?'],['self','Here? Jamie was just telling me you keep track of all the orders.'],['ben',pine46().giftGiven?'Perfect. And thanks for the fish. We were down to toast.':'Perfect. That’s the first straight measurement I’ve had today.'],['self','Is that for one of the roofs?'],['ben','A doorstep. Come by the yard sometime and I’ll show you how we cut it to fit.']]:[['ben','Hello again. There’s always something on the bench.'],['self','I’ll leave you a bit of elbow room.']]);return out;};
 
 // A catch can serve the neighbour gift or a posted request, never both.
 const caught170=landFish;landFish=function(...a){const before=sessionCatches.length,out=caught170(...a),c=sessionCatches.at(-1),s=opening45();if(sessionCatches.length===before||!s.fish.includes(c)||$('modal').classList.contains('hidden'))return out;
@@ -11247,7 +11315,7 @@ const katie173=talkNpc;talkNpc=function(id,after=null){
  {label:'I just came to say hello.',action:()=>{startDialogue15('pip',['Oh, good. Everyone else today has wanted eggs. How are you settling in?']);exchange170([['pip','Oh, good. Everyone else today has wanted eggs. How are you settling in?'],['self','Finding my way. It helps knowing there’s a friendly face at the dock.'],['pip','Then come back for a blether. You don’t have to buy a thing.']]);}},
  {label:'What do you keep on board?',action:()=>startDialogue15('pip',['Bread, eggs, and a few things for the house. There’s breakfast in that first lot, with a little oil. Here, have my recipe.'],()=>revealRecipes40(learnRecipes40(['eggyBread']),after||(()=>showStore('shop'))))}
  ]);
- meeting178([['pip','Oh, hello! I’m Katie. Come and sit down. That crate was meant to be my seat, but apparently the eggs have had a tiring crossing.'],['self','I’m '+profile.name+'. '+(calendar().day<=1?'I’ve only just arrived myself.':'I keep meaning to catch your boat.')],['pip','Well, I’m glad you did. What brings you down to the dock?']]);return true;
+ meeting178([['pip','Oh, hello! I’m Katie. Come and sit down. That crate was meant to be my seat, but apparently the eggs have had a tiring crossing.'],['self','I’m '+profile.name+'. '+(calendar().day<=1?'I’ve only just arrived myself.':'I keep meaning to catch your boat.')],['pip','How’s the house looking? I used to bring your gran her shopping.'],['self','There’s a fair bit to do. Did she really get through that many biscuits?'],['pip','She always ordered two packets. By the time we’d finished our tea I’d usually helped her through one.'],['self','I’d better get the kettle working, then.'],['pip','I’ll bring the biscuits. What can I do for you today?']]);return true;
 };
 // The path is open once the existing pickup transaction succeeds.
 const collectBefore173=collectStorm72;
@@ -11392,17 +11460,30 @@ const landing174=landFish;landFish=function(...args){const n=sessionCatches.leng
   return result;
  }
  if(req)$('catchHome170').textContent='Request · Mackerel 25 cm or longer. Save it now, then pack it at the dock mailbox.';
- const again=$('castAgain'),normal=again.onclick,auto=!canCook&&!req,live=()=>sameCatch174(c,owner,slot,serial);
- if(auto){releaseCatch({source:'pack',kind:'fish',ref:c});$('bucketCount').textContent=bucket.length;$('catchHome170').textContent='Going back into the water unless you choose to keep it.';fishHint('Discovery recorded.');}
- function keep(){if(!live())return false;if(!bucket.includes(c)){if(!auto)return false;bucket.push(c);}persist();$('bucketCount').textContent=bucket.length;return true;}
- function release(){if(!live())return;if(bucket.includes(c))releaseCatch({source:'pack',kind:'fish',ref:c});$('bucketCount').textContent=bucket.length;normal();}
- again.textContent=auto?'Release & keep fishing':req?'Save for request':'Keep in bucket';if(req)again.classList.add('match239');again.onclick=()=>{if(!live())return;if(auto)release();else {
-  if(req&&bucket.includes(c)&&catchRequest240(c)===req)c.mail240=req.id;
-  if(keep()){normal();if(c.mail240)notify('Saved in your bucket. Pack it at the dock mailbox.');}
- }};
- $('modalBody').insertAdjacentHTML('beforeend','<div class="catch-options174">'+(auto?'<button id="keep174">Keep in bucket</button>':'<button id="release174">Release</button>')+'<button id="trade174">Set aside for sale</button></div>');
- if($('keep174'))$('keep174').onclick=()=>{if(keep())normal();};if($('release174'))$('release174').onclick=release;
- $('trade174').onclick=()=>{if(!keep())return;c.forBruce174=true;persist();normal();};return result;
+ const again=$('castAgain'),normal=again.onclick,live=()=>sameCatch174(c,owner,slot,serial);
+ function release(){
+  if(!live()||!bucket.includes(c))return;
+  releaseCatch({source:'pack',kind:'fish',ref:c});$('bucketCount').textContent=bucket.length;normal();
+ }
+ again.textContent=req?'Save for request':'Keep in bucket';
+ if(req)again.classList.add('match239');
+ again.onclick=()=>{
+  if(!live()||!bucket.includes(c))return;
+  if(req&&catchRequest240(c)===req)c.mail240=req.id;
+  persist();normal();if(c.mail240)notify('Saved in your bucket. Pack it at the dock mailbox.');
+ };
+ const sale296=!req&&island99()==='home'&&candidates268().find(e=>e.kind==='fish'&&e.ref===c);
+ if(!req)$('catchHome170').textContent=(canCook?'Keep for cooking or requests. ':'Keep for sale or requests. ')+'Released fish still count in your journal.';
+ $('modalBody').insertAdjacentHTML('beforeend','<div class="catch-options174"><button id="release174">Release</button>'+(sale296?'<button id="trade174">Dock crate · '+sale296.price+' coins at 08:00</button>':'')+'</div>');
+ $('release174').onclick=release;
+ if(sale296)$('trade174').onclick=()=>{
+  if(!live()||island99()!=='home'||!bucket.includes(c)||!candidates268().some(e=>e.ref===c&&e.price===sale296.price))return false;
+  const crate=routine.crate268||={items:[],due:nextMorning()};
+  if(crate.items.length&&absoluteMinute()>=crate.due)return false;
+  if(!crate.items.length)crate.due=nextMorning();
+  bucket.splice(bucket.indexOf(c),1);crate.items.push({kind:'fish',key:c.species,ref:c,price:sale296.price});
+  $('bucketCount').textContent=bucket.length;persist();normal();notify('Packed for 08:00. Take it back at your home mailbox.');
+ };return result;
 };
 // Scope every quote to actual items; never sweep cold storage into an ordinary sale.
 function quote237(service,reserved=false){
@@ -11694,7 +11775,7 @@ renderCooking38=function(){
  const owner=routine,slot=KEY,state=cooking38,serial=modalSerial65;
  recipeChips220(state,owner,slot,serial);
  $('book176').onclick=()=>{if(cookLive118(state,owner,slot,serial))cookbook176();};
- if(!cooking38.experiment118)return;
+ if(!cooking38.experiment118){const plan=cookingPlan38();if(state.phase==='idle'&&plan.ok&&plan.recipe.id!==state.recipe)$('cookStatus38').textContent='In the pan · '+plan.recipe.name;return;}
  const status=$('cookStatus38');
  if(cooking38.phase==='idle'){
   const plan=cookingPlan38();
@@ -11743,6 +11824,8 @@ function cookbook176(readyOnly=false){
 const questBefore177=mainQuest97;
 mainQuest97=function(){
  const q=questBefore177();if(!q)return q;
+ if(q.id==='fixings'&&beachHint296()&&!project47().shopParts&&!boatState('shop').active)
+  return {...q,id:'wheel',next:'Search the beach with the detector and spade while you wait for Katie.',where:islandLabel()+' beach',counts:'Doubloons '+countDoubloons43()+'/3',hint:'Trade three for the brass wheel. You’ll also need Katie’s fixings and rope.'};
  if(q.id==='reed')return {...q,next:routine.npcMet?.euan?'Photograph the heron.':'Meet the photographer at the wildlife hide.',where:'Reedhaven · Wildlife hide',hint:'Borrow the camera for free and hold steady.'+(timber43().boards<2?' Later, the path needs '+(timber43().boards===1?'one more board.':'two spare boards.'):' You have both boards for the path.')};
  if(q.id==='ember'&&needsLanding177())return {...q,...landingStep213()};
  return q;
@@ -11953,13 +12036,12 @@ Object.assign(sprites179,{
 const watchBtn180=document.createElement('button');
 watchBtn180.id='shore180';watchBtn180.type='button';watchBtn180.className='hidden';$('worldWrap').appendChild(watchBtn180);
 function visitor180(){
- if(!freeMap99()||keyScene101||wakeAnimation||crossing13||walking||path.length||target||!layout.w)return null;
+ if(!freeMap99()||keyScene101||wakeAnimation||crossing13||!layout.w)return null;
  const {minute,day}=calendar(),pair=Object.entries(watch180).find(([,a])=>a[1]===island99());
  if(!pair||minute<420||minute>=1215)return null;
  const [id,[name,land,x,y]]=pair,phase=(minute+day*15)%90;
  if(phase>=60)return null;
  const px=x+(motion184()?Math.round(7*Math.sin(clock*.65)):0);
- if(Math.hypot(player.x-px,player.y-y)<58)return null;
  return {id,land,name,x:px,y};
 }
 const meadow181={
@@ -11995,13 +12077,12 @@ Object.assign(sprites179,{
 const landBtn181=document.createElement('button');
 landBtn181.id='land181';landBtn181.type='button';landBtn181.className='hidden';$('worldWrap').appendChild(landBtn181);
 function landVisitor181(){
- if(!freeMap99()||keyScene101||wakeAnimation||crossing13||walking||path.length||target||!layout.w)return null;
+ if(!freeMap99()||keyScene101||wakeAnimation||crossing13||!layout.w)return null;
  const {minute}=calendar(),night=minute>=1140||minute<120;
  if(!night&&minute<480)return null;
  const land=island99(),id=Object.keys(meadow181).find(k=>meadow181[k][1]===land&&dusk181.has(k)===night);
  if(!id)return null;
  const [name,,cx,cy]=meadow181[id],[dx,dy]=roam184(id,clock),x=cx+dx,y=cy+dy;
- if(Math.hypot(player.x-x,player.y-y)<65)return null;
  return {id,land,name,x,y};
 }
 
@@ -12009,11 +12090,24 @@ function refresh180(){
  paintVisitor181(watchBtn180,visitor180);
  paintVisitor181(landBtn181,landVisitor181);
 }
+// Walking affects observation input only. Keep the same live sprite and pose cycle.
+function passing295(){return !!(walking||path.length||target);}
 function paintVisitor181(btn,find){
  const a=find();btn.classList.toggle('hidden',!a);
  if(!a){btn.onclick=null;return;}
+ const passing=passing295();
+ if(btn.disabled!==passing){
+  btn.disabled=passing;
+  btn.style.pointerEvents=passing?'none':'';
+ }
  const owner=routine,slot=KEY;
  const pose=motion184()&&Math.floor(clock*(a.id==='bat181'||a.id==='butterfly181'?5:1.6))%2;
+ if(a.id==='dolphin180'){
+  const lift=motion184()?Math.max(0,Math.sin(clock*.88)):.45;
+  btn.style.clipPath='inset(0 0 '+(58-lift*28)+'% 0)';
+  btn.style.opacity=String(.28+lift*.72);
+  a.y+=Math.round(12-19*lift);
+ }else{btn.style.clipPath='';btn.style.opacity='';}
  if(btn.spriteKey!==a.id+pose){
   btn.spriteKey=a.id+pose;
   let body='';
@@ -12025,7 +12119,7 @@ function paintVisitor181(btn,find){
  btn.setAttribute('aria-label',foundSpecies16(a.id)?'Observe '+a.name:'Observe wildlife');
  btn.onclick=e=>{
   e?.stopPropagation();
-  if(slot!==KEY||owner!==routine||find()?.id!==a.id)return false;
+  if(passing295()||slot!==KEY||owner!==routine||find()?.id!==a.id)return false;
   const fresh=!foundSpecies16(a.id);
   noteCreature48(a.id);if(fresh)playFX('drop');
   record266(a.id);openSpecies48(a.id);
@@ -12606,7 +12700,7 @@ function sender267(id){return friends143[id==='capsule'?'nell':id].name;}
 const letters266={
  nell:{title:'A scallop for the sill',item:'shell',land:'home',where:'Home beach',
   eligible:()=>opening45().newsRead&&knownFriend140('nell'),
-  ask:'Your gran kept a scallop shell on the kitchen sill for loose buttons. If you find one on your beach, would you count the ridges for me? I’m trying to draw it from memory.',
+  ask:'Your gran kept a scallop shell on the kitchen sill for loose change. If you find one on your beach, would you count the ridges for me? I’m trying to draw it from memory.',
   task:'Pick up a scallop shell while beachcombing. Keep the shell.',
   answer:'I’ve drawn the shell. It was the buttons I’d forgotten. Your gran kept a big yellow one for my oilskins. I checked this morning. It’s still on my cuff.'},
  euan:{title:'The second voice',item:'owl181',land:'pinewatch',where:'Pinewatch · 7 pm to 10 pm',
@@ -14103,9 +14197,9 @@ function share281(here,back){
 art.onload=()=>{scratch.width=W;scratch.height=H;const g=scratch.getContext('2d',{willReadFrequently:true});g.imageSmoothingEnabled=false;g.drawImage(art,0,0,W,H);pixels=g.getImageData(0,0,W,H).data;buildGrid();makeFoam();buildSeaLayers();buildCoastalDetail();try{const data=localStorage.getItem(KEY);if(data)load(JSON.parse(data));}catch(e){console.warn('Saved game unavailable:',e.message);}if(settings.ambient)prepareWaterFrames(scratch,seaMask,0);ready=true;$('loading').classList.add('hidden');show('menu');openStudio162();renderLabels();requestAnimationFrame(frame);};
 art.onerror=()=>{$('loadDetail').textContent='The island image could not load. Check assets/island.png was uploaded.';};art.src='assets/island-v34.png';
 document.addEventListener('visibilitychange',()=>{if(document.hidden){reeling=false;persist();}});window.addEventListener('pagehide',persist);window.addEventListener('blur',()=>{reeling=false;});
-if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js?v=0.293.0').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js?v=0.296.0').catch(()=>{});
 // The displayed build is set by the executing code, never by a potentially newer HTML shell.
-const BUILD_VERSION='0.293.0';
+const BUILD_VERSION='0.296.0';
 window.archipelagoBuild=BUILD_VERSION;
 $('buildVersion').textContent='Archipelago · v'+BUILD_VERSION;
 $('checkUpdates').onclick=async()=>{const b=$('checkUpdates');b.disabled=true;b.textContent='Checking…';try{const r=await fetch('./version.json?check='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('Update check unavailable');const v=await r.json();if(!/^\d+\.\d+\.\d+$/.test(v.version))throw Error('Invalid version');const registration=await navigator.serviceWorker?.getRegistration?.();if(registration)await registration.update();if(v.version!==BUILD_VERSION){const u=new URL('./',location.href);u.searchParams.set('update',v.version);u.searchParams.set('refresh',Date.now());location.replace(u.href);return;}b.textContent='You’re up to date';$('buildVersion').textContent='Archipelago · v'+BUILD_VERSION+' · up to date';}catch(e){b.textContent='Could not check · try again';}finally{b.disabled=false;}};

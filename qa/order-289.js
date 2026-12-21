@@ -15,7 +15,7 @@
  applyIsland13('home');show('dock');routine.npcMet.pip=false;
  const service=boatState;boatState=id=>id==='shop'?{active:true}:service(id);presentNPCs15=()=>['pip'];
  assert.ok(talkNpc('pip'));assert.match(dialogue15.choices[0].label,/Jamie/);
- $('conversationNext15').click();$('conversationNext15').click();$('conversationChoice15-0').click();
+ for(let j=1;j<dialogue15.lines.length;j++)$('conversationNext15').click();$('conversationChoice15-0').click();
  assert.equal(currentMerchant,'shop');assert.ok(!p.shopParts);
  console.log('Lesson, interruption, storage, early boards, repeat and shop enquiry passed');
 })();
