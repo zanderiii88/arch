@@ -1,3 +1,13 @@
+# Archipelago 0.314.0 - Timber and trade
+
+Cumulative update for v0.296.0 through v0.313.0. Extract over the existing game and keep all other assets.
+
+The timber project now checks supplies on hand, deliveries, shop and trader visits, tree regrowth, coins and pending dock sales. Jamie explains the morning collection when money is tight. The crate suggests eligible items for a shortfall, aiming for the closest sufficient total then the fewest items. Packing is manual and reversible before collection. Existing prices and fares are unchanged.
+
+The Reedhaven clue now stops at the hide until Hannah meets Euan. Updated axe and saw instructions.
+
+Run node qa/run-310.cjs . qa/trade-314.js to check the shortfall and morning payment route. Mobile layout and play feel still need a device check.
+
 # Archipelago 0.313.0 - Photographs at home
 
 Cumulative update for v0.296.0 through v0.312.0. Extract over the existing game, keeping its other assets.
