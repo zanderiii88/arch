@@ -14,9 +14,8 @@
  start('stream');
  for(const w of wood85){
   const c=$('waterwayCanvas85');c.getBoundingClientRect=()=>({left:0,top:0,width:512,height:480});
-  c.onpointerdown(event(w.x,w.y));c.onpointerup(event(418,165));assert.ok(!waterwayScene85.pending);
+  c.onpointerdown(event(w.x,w.y));c.onpointerup(event(200,200));assert.ok(!waterwayScene85.pending);
   c.onpointerdown(event(w.x,w.y));
-  for(let i=0;i<runs304[w.id].length;i++){const r=eddy304(waterwayScene85,w.id,i);c.onpointermove(event(r.x,r.y));}
   c.onpointermove(event(418,165));c.onpointerup(event(418,165));assert.equal(waterwayScene85.pending,w.id);tickInterface(.01);
  }
  assert.ok(waterwayRestored85());

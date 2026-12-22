@@ -9,7 +9,7 @@
  assert.ok(panel().includes('potFood25-bait')&&!panel().includes('potFood25-water'));
  console.log(JSON.stringify({k:'bait',body:panel()}));
  $('potFood25-bait').click();assert.equal(economy.stock.bait,1);assert.equal(economy.stock.bread,2);assert.ok(!baitPotGame25('bread'));
- const run=phase=>{potAssist25=true;for(let n=0;n<600&&potScene25.phase===phase;n++)updatePots25(.05);};
+ const run=phase=>{for(let n=0;n<600&&potScene25.phase===phase;n++){clock+=.05;wheelKey310({key:phase==='lowering'?'ArrowRight':'ArrowLeft',preventDefault(){}});updatePots25(.05);}};
  run('lowering');assert.equal(potScene25.phase,'landing');for(let i=0;i<16;i++)updatePots25(.1);
  assert.ok(panel().includes('3h left'));economy.time+=179.5;updatePots25(.1);
  assert.ok(panel().includes('1m left'));assert.ok(!beginHaul25());

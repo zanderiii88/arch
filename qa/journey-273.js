@@ -124,10 +124,12 @@
  dockNat236();openPassenger115();click('boardSkiff129');
  close();assert.equal(onStuartIsland130(),true);assert.equal(dockScene26,null);
  assert.equal(storyTarget114().id,'stuartIsland130-survey');
- assert.equal(rowHome130(),true);
+ openCove129();click('checkCove129-steps');close();
+ assert.equal(rowHome130(),true);assert.match(mainQuest97().next,/1\/3/);
+ persist();load(save());close();show('game');openDock15();dismiss();assert.equal(coveProgress129().checked.length,1);
  assert.equal(screen,'dock');assert.ok(dockScene26);
  dockNat236();openPassenger115();click('boardSkiff129');openCove129();
- for(const find of coveFinds129)click('checkCove129-'+find.id);
+ assert.ok($('modalBody').innerHTML.includes('mooring ring'));for(const find of coveFinds129)click('checkCove129-'+find.id);
  click('secureCove129');close();assert.equal(storyTarget114().id,'stuartIslandBack130');rowHome130();
  briefNat129();click('saveCoveBrief129');close();
  openSounding131();
@@ -136,7 +138,7 @@
  assert.equal(landingState131().readings.length,1);assert.ok(mainQuest97().next.includes('1/3'));
  assert.equal(confirmStuartFerry132(),false);
  openSounding131();
- for(const reading of landingReadings131.slice(1))click('landingSound131-'+reading.id);
+ assert.ok($('modalBody').innerHTML.includes('middle water and the channel bend'));for(const reading of landingReadings131.slice(1))click('landingSound131-'+reading.id);
  close();dockNat236();openPassenger115();click('boardSkiff129');openCove129();
  assert.equal(storyTarget114().id,'stuartIsland130-survey');
  const once=$('repairLanding131').onclick;

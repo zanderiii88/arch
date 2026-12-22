@@ -1,3 +1,79 @@
+# Archipelago 0.313.0 - Photographs at home
+
+Cumulative update for v0.296.0 through v0.312.0. Extract over the existing game, keeping its other assets.
+
+Keep adds a new album entry even for a repeat species. Wildlife album shows the newest first. The journal species pages retain the best shots. Photos are reconstructed from saved scene data. Existing album entries and wall prints carry over. Earlier discarded shots cannot be recovered.
+
+After the introductory heron outing, use At home → Wildlife album. Choose Frame, then Hang in the shack. Up to three frames can be positioned independently. New personal prints cost 8 coins and Euan’s cost 20. When all three are in use, choose which thumbnail to replace or cancel. Previously paid prints can be reused for free.
+
+Automated checks include qa/album-313.js and qa/encounters-312.js via node qa/run-310.cjs . qa/album-313.js. Check frame placement and touch sizing on a phone.
+
+# Archipelago 0.312.0 - Coastal golf and wildlife
+
+Extract over v0.296.0 through v0.311.0. Keep existing assets. This is a cumulative update. Refresh the installed game to pick up the new cache.
+
+## Playtest
+
+- Coastal nine. Drag back from the ball. Iron, chip and putt have nominal limits of 200, 90 and 30 yards. Rough costs 10%, bunkers 35% and beach 40%. The club labels adjust. A boat strike returns the ball to land. Try the seventh for a bunker return. The five par fours need at least two strokes.
+- Camera. Frame animals yourself in normal play. Developer shortcuts remain available. Review photos before committing. The album keeps your best shot. In the Reedhaven hide the first kept photo of each distinct pair earns five coins. Discarding the first heron leaves the request open.
+- Waterway. Drop the wood directly on the highlighted bank and watch the minnows swim upstream. Back in the hide, tap Euan or the shutter.
+- Kitchen garden. The walk eases between beds. Watering tracks finger height. Added soil texture and crop shading.
+
+## Verification
+
+Run node qa/golf-312.cjs for the nine-hole simulation. Run node qa/run-310.cjs . qa/encounters-312.js for photo and hide checks. Developer practice intentionally bypasses normal saves. Automated checks use a simulated DOM and do not measure phone rendering or touch comfort.
+
+# Archipelago 0.311.0 - River discoveries
+
+Extract over v0.296.0 through v0.310.0. Keep existing assets.
+
+A completed pan briefly reveals the find before opening a close-up with its name, description and current pouch count. Keep or return it. Closing without deciding preserves the find. Use Take a closer look to reopen it. Marker progress is independent of the decision.
+
+## Photography idea for later
+
+Review the captured frame before choosing Keep or Discard. Consider a bonus from Euan for two clearly visible animals in one shot. Preserve the first heron story if the player discards a photograph.
+
+# Archipelago 0.310.0 - Along the channel
+
+Extract over 0.296.0 through 0.309.0. Keep existing artwork and audio. Upload the contents at the game root.
+
+- Mini-game tests now starts with four fishing locations and nine camera locations. Retry restores the selected venue. Fishing observations use one species roll per sighting.
+- Drag around the crab-pot reel clockwise to lower, anticlockwise to haul. Release to brake. For keyboard access, focus the reel and use right or left respectively.
+- The woodland invitation matches the next-day visit. Stuart remembers partial inspections and Nat resumes soundings with the missing sites. The journal distinguishes a missing board from two missing boards. Reedhaven points to the channel after the first briefing.
+
+## Notes for a later pass
+
+- Check garden row switching on a phone for jumps, including after the final seed, watering and harvesting. Add stronger soil texture and more distinct crops. Position a more detailed watering can just above the fingertip so its spout remains visible.
+- Consider the crab-pot reel design for a later fishing rod.
+
+# Archipelago 0.309.0 - Following the story
+
+Extract over v0.296.0 through v0.308.0. Keep existing assets. Include the unchanged golf-v304.js.
+
+- The rod bench has been removed. Assemble the starter rod when the final piece is found or later in Backpack > Craft.
+- Arrival thoughts follow the current objective and are remembered across saves. Ben introduces the timber lessons, Euan responds to landing supplies and the supper conversation recalls Ben’s story.
+
+# Archipelago 0.308.0 - Island activities
+
+Extract over v0.296.0 through v0.307.0. Keep existing assets. Include the unchanged golf-v304.js.
+
+- Home island - the rod bench near the house appears while collecting parts. The coop site beside the garden opens for construction after the timber project.
+- Reedhaven - tap the channel west of the hide after meeting Euan and completing his introduction.
+- Stuart’s clubhouse - tap the golf bag by the door once the route opens. Both courses remain on the noticeboard.
+- Existing venues include the kitchen at home, dock, beach, pools, crab pots, fishing pier, woodland garden, Pinewatch forage and timber yard, Reedhaven gravel bank and hide, and Emberstone mineral rocks.
+
+# Archipelago 0.307.0 - Behind the house
+
+Extract over v0.296.0 through v0.306.0. Keep existing assets. Include the unchanged golf-v304.js.
+
+- Clear the woodland path and tap the overgrown rows behind the house, left of the coop site. Discover the tools and pull up the weeds. The home shortcut stays available after discovery or the timber project. Existing gardens and coop requirements are preserved.
+
+# Archipelago 0.306.0 - Growing together
+
+Extract over v0.296.0 through v0.305.0. Keep existing assets. Include the unchanged golf-v304.js.
+
+- The character walks down a shared path. Row changes preserve walking progress. Added textured soil, distinct harvest crops and an animated watering can.
+
 # Archipelago 0.305.0 - Out in the garden
 
 Extract over v0.296.0 through v0.304.0. Keep existing assets. Include the unchanged golf-v304.js.

@@ -1500,3 +1500,17 @@ details.field180 summary{cursor:pointer;font-size:20px;color:#24584b;padding:7px
 #photo19.field-camera126 #swap305{display:block;font-size:16px;line-height:1.05}
 #worldWrap :is(#shore180,#land181) canvas{width:44px;height:auto;image-rendering:pixelated;pointer-events:none;filter:drop-shadow(0 2px 0 #352e2750)}
 #app #modal:has(.garden305) .modal-card,#app #modal:has(.garden305) #modalBody{grid-template:100% / 100%!important}
+.garden305 .bed304:nth-of-type(2){left:26%}#pour306{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;image-rendering:pixelated;z-index:2}
+#modal .games302 button:is([id^="try302-wild-"],[id^="try302-bird-"],#try302-photo){display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:62px;white-space:normal;line-height:1.1;padding:6px 3px}
+#modal .games302 button small{font-size:14px;color:#306553}
+#modal .find311{display:grid;gap:10px;text-align:center;color:#533b2b}
+#modal .find311 canvas{display:block;width:100%;max-width:min(370px,49dvh);height:auto;margin:auto;border:3px solid #a57140;border-radius:17px;image-rendering:pixelated;box-sizing:border-box}
+#modal .find311 p{font-size:19px;line-height:1.2;margin:0}
+#modal .find311 small{color:#306358;font-size:16px}
+#modal .find311 button{margin:0;min-height:45px;width:100%}
+
+#modal .golf-shot154 button{min-width:0;padding:3px;font-size:15px;line-height:1.1}
+#photo19.field-camera126 #swap305[hidden]{display:none!important}
+
+#modal .swapPrint313{display:flex;align-items:center;justify-content:flex-start;gap:12px;text-align:left;padding:7px 10px}
+.swapPrint313 canvas{width:27%;max-width:96px;height:auto;image-rendering:pixelated;border:3px solid #834827;box-shadow:0 2px #57311e;outline:2px solid #ffe7b1;outline-offset:-5px}

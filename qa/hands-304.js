@@ -22,15 +22,14 @@
  for(let i=0;i<2;i++){strike304(node);clock+=.25;drawMinerals27(clock);clock+=.4;drawMinerals27(clock);}
  assert.equal(node.clean,1);assert.ok(recordMineral27(0));assert.ok(!recordMineral27(0));
  close();applyIsland13('reedhaven');show('photo19');reedState19().camera=true;reedState19().introDone=true;settings.ambient=true;
- beginPhoto19();photoSession19.age=11;photoSession19.still=2;const a=subjects19().find(v=>v.id==='dragonfly');
+ beginPhoto19();photoSession19.age=1;photoSession19.still=2;const a=subjects19().find(v=>v.id==='dragonfly');
  photoSession19.aim={x:a.x,y:a.y};drawPhoto19(clock);assert.ok(takePhoto19());assert.equal(reedState19().photos.dragonfly.x,a.x);
  close();const site=fieldSites126.reedhaven,pos=dart304(3,site.x,site.y,.8);
  fieldPhotos126().reedhaven={island:'reedhaven',species:'dragonfly',quality:1,pose:0,day:1,aimX:site.x,aimY:site.y,...pos};
  persist();load(JSON.parse(localStorage.getItem(KEY)));assert.equal(fieldPhotos126().reedhaven.x,pos.x);
  for(const w of wood85){
   const s={age:1},d={id:w.id,p:w,step:0};
-  for(let i=0;i<runs304[w.id].length;i++)guide304(s,d,eddy304(s,w.id,i));
-  assert.ok(!d.blocked);assert.equal(d.step,runs304[w.id].length);
+  guide304(s,d,{x:410,y:160});assert.equal(d.p.x,410);
  }
  console.log('Garden cycle, hen, two strikes, photo capture, moving photo reload, current paths passed');
 })();
