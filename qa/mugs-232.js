@@ -18,8 +18,8 @@
  assert.ok(springCottage127());assert.match($('modalBody').innerHTML,/1 loose stone to lift/);close();
  Object.assign(springChapter127(),{cleared:[...channelStones127],restored:true});
  assert.ok(!visitorReady80());assert.ok(finishSpringSupper127(false));$('finishSpring127').click();
- assert.deepEqual(Array.from(dialogue15.voices170),['mini','self','mona','self','mona']);
- for(let j=0;j<5;j++)$('conversationNext15').click();
+ assert.deepEqual(Array.from(dialogue15.voices170),['mini','self','mini','self','mona','self','mini','self','mona']);
+ for(let j=0;j<9;j++)$('conversationNext15').click();
  assert.ok(visitorReady80());applyIsland13('home');show('game');persist();
  load(JSON.parse(localStorage.getItem(KEY)));close();show('woods');intro=null;
  assert.ok(visitorReady80());assert.ok(openSupperMemory127());assert.match($('modalBody').innerHTML,/bench by the stream/);assert.match($('modalBody').innerHTML,/Robin/);close();artReady29=true;player29={draw(){},track(){return {}},sprite(){return {}}};

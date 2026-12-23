@@ -1,0 +1,44 @@
+(()=>{
+ buildGrid();ready=true;load(fixture);close();show('game');intro=null;profile.name='Rowan';profile.islandName='Fern & Finch';
+ const click=id=>$(id).click(),body=()=>$('modalBody').innerHTML;
+ const savedQuest=mainQuest97;
+ mainQuest97=()=>({id:'wheel'});routine.letters266={mini:{state:'ready'}};
+ routine.thoughts309=[];assert.match(landingThought321(),/beach/);assert.match(landingThought321(),/mailbox/);
+ mainQuest97=savedQuest;routine.letters266={};
+ routine.npcMet={};
+ assert.ok(!news321('ben'));assert.ok(!news321('mona'));
+ stormState72().cleared=approaches96.map((_,i)=>i);
+ routine.beachBucket=[];routine.chest.beach=[];
+ assert.match(arrivalWords309('home','wheel'),/detector/);
+ routine.chest.beach.push({type:'doubloon'});assert.match(arrivalWords309('home','wheel'),/Two more/);
+ routine.beachBucket.push({type:'doubloon'});assert.match(arrivalWords309('home','wheel'),/One more/);
+ routine.beachBucket.push({type:'doubloon'});assert.match(arrivalWords309('home','wheel'),/trader/);
+ visitorState80().seen=true;
+ stuartFriend128().visits=3;
+ coveProgress129().checked=coveFinds129.map(f=>f.id);
+ Object.assign(coveProgress129(),{secured:true,briefed:true});
+ Object.assign(landingState131(),{readings:landingReadings131.map(r=>r.id),repaired:true});
+ routine.stuartRoute132=true;
+ Object.assign(pine46(),{jamieMet:true,benMet:true,chopLearned:true,sawLearned:true});
+ Object.assign(project47(),{briefed:true,shopParts:true,driveWheel:true,jamieDelivered:true,benDelivered:true,complete:true,celebrationSeen:true});
+ Object.assign(timber43(),{donated:10,guide:true,boards:3});
+ herbState50().deliveries=1;
+ Object.assign(springChapter127(),{started:true,traced:true,cleared:[...channelStones127],restored:true,supper:true,shared:true});
+ Object.assign(reedState19(),{introDone:true,camera:true,routeDelivered:1});
+ Object.assign(reedChapter125(),{repaired:true,finished:true});
+ waterwayState85().claimed=true;
+ emberState27().routeDelivered=1;
+ routeProject().delivered=2;
+ opening45().pineOpen=true;
+ routine.homecoming160='accepted';stuartFriend128().tea215=true;
+ const hall=()=>{close();stuartOuting130={owner:routine,slot:KEY,arrival132:'ferry'};show('stuartClubhouse134');};
+ routine.npcMet={nell:true,mini:true,mona:true,euan:true};
+ const ids=['jamie','ben','mini','mona','euan','nell','stuart'];
+ const before=ids.map(id=>news321(id)[0]);
+ routine.homecomingMemory162='table';routine.homecomingEnded163=true;persist();load(JSON.parse(localStorage.getItem(KEY)));close();show('game');
+ for(const [i,id] of ids.entries()){
+  const lines=news321(id);assert.notEqual(lines[0],before[i]);
+  showFriendTalk143(id,()=>true,close);assert.ok(body().includes('local321'));const stale=$('local321').onclick;click('local321');assert.ok(body().includes('Rowan'));assert.ok(body().includes(htmlText(lines[4])));assert.ok(!stale());click('return321');assert.ok(body().includes('local321'));close();
+ }
+ console.log('Seven contacts across restoration and credits, navigation, stale actions and doubloons passed');
+})();

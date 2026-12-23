@@ -124,14 +124,86 @@ function route(x,y){
 }
 function show(id){if(practice302&&id==='menu'){location.reload();return;}screen=id;for(const n of ['menu','creator','game','fishing','house','pools','beach','forage','dock','woods','photo19'])$(n).classList.toggle('hidden',n!==id);if(id==='game'){resize();$('greeting').textContent=`Welcome home, ${profile.name}.`;updateBoatBoard();}if(id==='menu')$('continueGame').disabled=!profile;if(id==='creator')renderPortrait();if(['game','house'].includes(id))routine.location=id;updateLifeUI();}
 function notify(text){clearTimeout(toastTimer);$('toast').textContent=text;$('toast').classList.add('visible');toastTimer=setTimeout(()=>$('toast').classList.remove('visible'),3000);}
-function persist(){if(!profile)return;normaliseLook(profile.appearance);try{localStorage.setItem(KEY,JSON.stringify({version:1,name:profile.name,islandName:profile.islandName,appearance:profile.appearance,player:{x:player.x,y:player.y,dir:player.dir},settings,visited:[...visited],bucket,economy,routine}));}catch(e){notify('Saving is unavailable. Export a backup in Settings.');}}
+let failedSlot324=null;
+function liveSave324(){
+ normaliseLook(profile.appearance);
+ return JSON.stringify({version:1,name:profile.name,islandName:profile.islandName,appearance:profile.appearance,player:{x:player.x,y:player.y,dir:player.dir},settings,visited:[...visited],bucket,economy,routine});
+}
+function persist(){
+ if(!profile||practice302||restoring325)return;
+ try{
+  localStorage.setItem(KEY,liveSave324());
+  if(failedSlot324===KEY)failedSlot324=null;
+ }catch(e){failedSlot324=KEY;notify('Saving is unavailable. Export a backup in Settings.');}
+}
+function backup324(slot){
+ if(practice302)return null;
+ if(slot.key===KEY&&profile)return liveSave324();
+ try{return localStorage.getItem(slot.key);}catch{return null;}
+}
+function available324(slot){
+ if(practice302)return false;
+ if(slot.key===KEY&&profile)return true;
+ return !!backup324(slot);
+}
+
 function load(data){if(data.version!==1||typeof data.name!=='string'||!data.name.trim()||data.name.length>20||!data.appearance)throw Error('Invalid save');for(const k of ['hair','skin','outfit','style'])if(!Number.isInteger(data.appearance[k])||data.appearance[k]<0||data.appearance[k]>=(k==='style'?7:palette[k].length))throw Error('Invalid appearance');profile={name:data.name,appearance:{...data.appearance}};profile.appearance.hat=[0,1,2,3].includes(profile.appearance.hat)?profile.appearance.hat:0;profile.appearance.facial=[0,1,2,3].includes(profile.appearance.facial)?profile.appearance.facial:0;profile.appearance.pattern=['plain','striped','tropical'].includes(profile.appearance.pattern)?profile.appearance.pattern:'plain';appearance={...profile.appearance};const x=Number(data.player?.x),y=Number(data.player?.y);player={...point(nearest(Number.isFinite(x)?x:303,Number.isFinite(y)?y:286)),dir:'down'};if(data.settings){settings.fullNames173=data.settings.fullNames173===true;settings.ambient=typeof data.settings.ambient==='boolean'?data.settings.ambient:settings.ambient;settings.labels=typeof data.settings.labels==='boolean'?data.settings.labels:true;settings.sound=typeof data.settings.sound==='boolean'?data.settings.sound:true;settings.vibration=typeof data.settings.vibration==='boolean'?data.settings.vibration:true;}visited.clear();if(Array.isArray(data.visited))data.visited.filter(id=>spots.some(s=>s.id===id)).forEach(id=>visited.add(id));bucket=Array.isArray(data.bucket)?data.bucket.filter(validCatch):[];loadEconomy(data.economy);loadRoutine(data.routine);normaliseLook(profile.appearance);if(!economy.owned.sunglasses)profile.appearance.glasses=false;if(profile.appearance.pattern!=='plain'&&!economy.owned[profile.appearance.pattern])profile.appearance.pattern='plain';path=[];target=null;arrived=null;}
 function modal(title,body,kicker='ARCHIPELAGO'){ $('modal').classList.remove('inventory-full','inventory-fridge','inventory-chest','inventory-bag','inventory-delivery','inventory-freezer','mail-reading','paper-article','paper-letter'); $('modalTitle').textContent=title;$('modalBody').innerHTML=body;$('modalKicker').textContent=kicker;$('modal').classList.remove('hidden');$('closeModal').focus();}
 function close(){ $('modal').classList.add('hidden');leavingRecap=false;if(screen==='fishing'&&fishState==='caught')fishMode('idle'); }
 $('closeModal').onclick=close;$('modal').onclick=e=>{if(e.target===$('modal'))close();};document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
-function settingsPanel(){modal('A moment ashore',`<label class="setting">Scene animation<input id="ambientToggle" type="checkbox" ${settings.ambient?'checked':''}></label><label class="setting">Interaction markers<input id="labelToggle" type="checkbox" ${settings.labels?'checked':''}></label><label class="setting">Always show place names<input id="names173" type="checkbox" ${settings.fullNames173?'checked':''}></label><label class="setting">Bite & sleep sounds<input id="soundToggle" type="checkbox" ${settings.sound?'checked':''}></label><label class="setting">Bite vibration<input id="vibrationToggle" type="checkbox" ${settings.vibration?'checked':''}></label><button class="action" id="testBiteCue">Try bite alert</button><p class="mini-note">Vibration and audio depend on your phone and browser.</p><div class="save-downloads151">${saveDownloadSlots151.map(slot=>'<button class="action" id="'+slot.id+'" '+((slot.key===KEY&&profile||localStorage.getItem(slot.key))?'':'disabled')+'>'+slot.label+'</button>').join('')}</div><button class="action" id="importSave">Import into ${KEY==='archipelago-story-test-v45'?'Story test':'Main save'}</button>${screen==='game'?'<button class="action" id="returnMenu">Save & return to title</button>':''}<p class="mini-note">Progress is saved on this device. Export a backup before clearing browser data or changing phones.</p><p class="mini-note">v0.314.0 · Small island signals</p>`,'SETTINGS');$('names173').onchange=e=>{settings.fullNames173=e.target.checked;persist();};$('ambientToggle').onchange=e=>{settings.ambient=e.target.checked;persist();};$('labelToggle').onchange=e=>{settings.labels=e.target.checked;renderLabels();persist();};$('soundToggle').onchange=e=>{settings.sound=e.target.checked;if(settings.sound)unlockBiteAudio();persist();};$('vibrationToggle').onchange=e=>{settings.vibration=e.target.checked;persist();};$('testBiteCue').onclick=()=>{Promise.resolve(unlockBiteAudio()).then(biteAlert);};for(const slot of saveDownloadSlots151)bindNeighbour143(slot.id,()=>true,()=>downloadSlot151(slot));$('importSave').onclick=()=>$('importFile').click();if($('returnMenu'))$('returnMenu').onclick=()=>{persist();path=[];close();show('menu');};}
+function settingsPanel(){modal('A moment ashore',`<label class="setting">Scene animation<input id="ambientToggle" type="checkbox" ${settings.ambient?'checked':''}></label><label class="setting">Interaction markers<input id="labelToggle" type="checkbox" ${settings.labels?'checked':''}></label><label class="setting">Always show place names<input id="names173" type="checkbox" ${settings.fullNames173?'checked':''}></label><label class="setting">Bite & sleep sounds<input id="soundToggle" type="checkbox" ${settings.sound?'checked':''}></label><label class="setting">Bite vibration<input id="vibrationToggle" type="checkbox" ${settings.vibration?'checked':''}></label><button class="action" id="testBiteCue">Try bite alert</button><p class="mini-note">Vibration and audio depend on your phone and browser.</p>${!practice302&&failedSlot324===KEY?'<p role="alert">Your latest changes are only on this device’s open game screen. Download the current save below before closing the game.</p>':''}<h3>Backups</h3><div class="save-downloads151">${saveDownloadSlots151.map(slot=>'<button class="action" id="'+slot.id+'" '+((available324(slot))?'':'disabled')+'>'+slot.label+'</button>').join('')}</div><button class="action" id="importSave" ${practice302?"disabled":""}>Choose backup for ${KEY==='archipelago-story-test-v45'?'Story test':'Main save'}</button>${screen==='game'?'<button class="action" id="returnMenu">Save & return to title</button>':''}<p class="mini-note">Progress is saved on this device. Export a backup before clearing browser data or changing phones.</p><p class="mini-note">v0.325.0 · Small island signals</p>`,'SETTINGS');$('names173').onchange=e=>{settings.fullNames173=e.target.checked;persist();};$('ambientToggle').onchange=e=>{settings.ambient=e.target.checked;persist();};$('labelToggle').onchange=e=>{settings.labels=e.target.checked;renderLabels();persist();};$('soundToggle').onchange=e=>{settings.sound=e.target.checked;if(settings.sound)unlockBiteAudio();persist();};$('vibrationToggle').onchange=e=>{settings.vibration=e.target.checked;persist();};$('testBiteCue').onclick=()=>{Promise.resolve(unlockBiteAudio()).then(biteAlert);};for(const slot of saveDownloadSlots151)bindNeighbour143(slot.id,()=>true,()=>downloadSlot151(slot));$('importSave').onclick=()=>$('importFile').click();if($('returnMenu'))$('returnMenu').onclick=()=>{persist();path=[];close();show('menu');};}
 $('menuSettings').onclick=settingsPanel;$('pause').onclick=settingsPanel;
-$('importFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>2000000)throw Error('Too large');const data=JSON.parse(await file.text());load(data);persist();close();renderLabels();show('game');notify('Your island save is ready.');}catch(err){modal('Could not load that save','<p>Please choose a valid Archipelago save exported from Settings.</p>');}e.target.value='';};
+let restoring325=false;
+function restoreError325(){
+ modal('Save unchanged','<p>Choose a complete Archipelago backup from Settings. If this device is low on space, free up space before trying again.</p>'+coveButton129('retry325','Back to Settings'),'BACKUPS');
+ $('retry325').onclick=settingsPanel;
+}
+function preview325(data){
+ if(practice302)return false;
+ const obj=x=>x&&typeof x==='object'&&!Array.isArray(x);
+ if(!obj(data)||data.version!==1||typeof data.name!=='string'||!data.name.trim()||data.name.length>20||
+    !obj(data.appearance)||!obj(data.routine)||!obj(data.economy)||!Array.isArray(data.visited)||!Array.isArray(data.bucket)||
+    ![data.economy.coins,data.economy.time].every(n=>Number.isFinite(n)&&n>=0&&n<=1e9)||
+    !['hair','skin','outfit','style'].every(k=>Number.isInteger(data.appearance[k])&&data.appearance[k]>=0&&data.appearance[k]<(k==='style'?7:palette[k].length)))throw Error('Incomplete backup');
+ const slot=saveDownloadSlots151.find(s=>s.key===KEY);
+ if(!slot)return false;
+ const previous=backup324(slot),target=slot===saveDownloadSlots151[0]?'Main save':'Story test';
+ const summary=d=>'<p style="overflow-wrap:anywhere">'+htmlText(d.name)+' · '+htmlText(typeof d.islandName==='string'?d.islandName:'Home island')+' · '+Math.floor(d.economy.coins)+' coins</p>';
+ let current='';
+ if(previous){try{current=summary(JSON.parse(previous));}catch{current='<p>Existing data</p>';}}
+ modal('Restore this backup?',(previous?'<b>Currently in '+target+'</b>'+current+coveButton129('protect325','Download current save first'):'')+
+  '<b>From your file</b>'+summary(data)+'<p>'+(previous?'Restoring replaces the progress in ':'This file will go into ')+target+'.</p>'+
+  coveButton129('cancel325','Cancel')+coveButton129('confirm325','Restore to '+target),'CHECK YOUR SAVE');
+ const live=()=>!practice302&&!restoring325;
+ if(previous)bindNeighbour143('protect325',live,()=>downloadSlot151(slot));
+ bindNeighbour143('cancel325',live,settingsPanel);
+ bindNeighbour143('confirm325',live,()=>{
+  const old=profile?liveSave324():null;
+  restoring325=true;
+  try{
+   load(data);
+   window.localStorage.setItem(KEY,liveSave324());
+   failedSlot324=null;
+  }catch(error){
+   if(old)load(JSON.parse(old));else profile=null;
+   restoreError325();return false;
+  }finally{restoring325=false;}
+  close();renderLabels();show('game');notify('Restored to '+target+'.');return true;
+ });
+ return true;
+}
+$('importFile').onchange=async e=>{
+ const file=e.target.files[0];if(!file||practice302)return;
+ const serial=modalSerial65,slot=KEY,owner=routine;
+ const live=()=>slot===KEY&&owner===routine&&serial===modalSerial65&&!practice302&&!$('modal').classList.contains('hidden');
+ try{
+  if(file.size>2000000)throw Error('Too large');
+  const data=JSON.parse(await file.text());
+  if(live())preview325(data);
+ }catch(err){if(live())restoreError325();}
+ finally{e.target.value='';}
+};
+
 $('newGame').onclick=()=>{if(profile){modal('Start a new island story?','<p>This replaces the save on this device. You can export your current save in Settings first.</p><button class="action" id="confirmNew">Create a new character</button>');$('confirmNew').onclick=()=>{close();openCreator();};}else openCreator();};
 function openCreator(){editingCharacter=false;$('setSail').textContent='Set sail';appearance={hair:0,skin:0,outfit:0,style:0,hat:0,facial:0,pattern:'plain'};$('name').value='Hannah';swatches();show('creator');}
 $('creatorBack').onclick=()=>{show(editingCharacter?'house':'menu');editingCharacter=false;};$('continueGame').onclick=()=>{renderLabels();show(routine.location==='house'?'house':'game');};
@@ -1522,7 +1594,7 @@ function euanLead299(){
   .filter(o=>o.left.length===1&&o.h.ids.length>1);
  for(const {h,left} of options){
   const land=places182(left[0])[0];
-  if(!land)continue;
+  if(!land||!knownLands198().includes(land))continue;
   const where=destinationName19(land);
   if(h.id==='pine-woods')return 'I’m one sighting short on the woodland page. Would you keep an eye out next time you’re on Pinewatch?';
   if(h.id==='home-pools')return 'One more sighting and we’ll have the whole rock pool survey. How about another look around '+where+'?';
@@ -1534,10 +1606,11 @@ function euanLead299(){
 function surveyRow299(m){
  const paid=research16().paid.includes(m.id);
  const h=researchHabitats16.find(h=>'habitat-'+h.id===m.id);
- const areas=h&&!m.ready?[...new Set(h.ids.filter(id=>!foundSpecies16(id)).flatMap(places182))].map(destinationName19):[];
+ const areas=h&&!m.ready?[...new Set(h.ids.filter(id=>!foundSpecies16(id)).flatMap(places182))].filter(k=>knownLands198().includes(k)).map(destinationName19):[];
  const progress=paid?'Paid by Euan':m.ready?'Ready to share':m.found+' / '+m.target;
  return '<div class="survey299 '+(paid?'paid299':m.ready?'ready299':'')+'"><div><b>'+htmlText(surveyLabel299(m))+'</b><small>'+progress+'</small>'+
-  (areas.length?'<small>Look on · '+htmlText(areas.join(' · '))+'</small>':'')+'</div><strong>'+(paid?'✓':m.coins+' coins')+'</strong></div>';
+  (h?.id==='local315'&&!m.ready?'<small>'+h.ids.map(id=>foundSpecies16(id)?'✓ '+coast315[id][0]:knownLands198().includes(coast315[id][1])?coast315[id][0]+' · '+htmlText(destinationName19(coast315[id][1])):'An island still to visit').join('<br>')+'</small><small>Keep or release your catch. Euan only needs the record.</small>':'')+
+  (areas.length&&h?.id!=='local315'?'<small>Look on · '+htmlText(areas.join(' · '))+'</small>':'')+'</div><strong>'+(paid?'✓':m.coins+' coins')+'</strong></div>';
 }
 function surveyList299(){
  const milestones=researchMilestones16(),r=research16(),paid=milestones.filter(m=>r.paid.includes(m.id)),open=milestones.filter(m=>!r.paid.includes(m.id));
@@ -1562,7 +1635,7 @@ function openResearch16(message=''){
   '<div class="surveyList299">'+rows+'</div><button id="researchBack16" class="action">Back</button>','WILDLIFE RESEARCH');
  if(here&&total)bindNeighbour143('claimResearch16',researchContact161,()=>{
   const paid=claimResearch16();if(!paid)return false;
-  const thanks=due.some(m=>m.id==='habitat-pine-woods')?'All three from Pinewatch! I can finish the woodland page now. ':due.some(m=>m.id==='habitat-home-pools')?'That’s the rock pools covered. I’d missed a few of those myself. ':'Thanks, '+profile.name+'. I’ve copied those into my survey. ';
+  const thanks=due.some(m=>m.id==='habitat-local315')?'All four! Mini’s going to love that little stickleback. I’ll put your name under the drawings. ':due.some(m=>m.id==='habitat-pine-woods')?'All three from Pinewatch! I can finish the woodland page now. ':due.some(m=>m.id==='habitat-home-pools')?'That’s the rock pools covered. I’d missed a few of those myself. ':'Thanks, '+profile.name+'. I’ve copied those into my survey. ';
   updateChecklist(true);openResearch16(thanks+'You’ve earned '+paid+' coins.');return true;
  });
  $('researchBack16').onclick=close;
@@ -1729,7 +1802,7 @@ const identity18=updateIslandIdentity;updateIslandIdentity=function(){identity18
 const boardReed18=updateBoatBoard;updateBoatBoard=function(){boardReed18();if(isReed19())$('islandTitle').textContent='Reedhaven';};
 function reedRouteOpen19(){return freeFerry15()||(routeBase14()&&reedState19().routeDelivered===1);}
 const names19={home:()=>islandLabel(),pinewatch:()=> 'Pinewatch',reedhaven:()=> 'Reedhaven'};
-function destinationName19(id){return names19[id]?.()||'Unknown shore';}
+function destinationName19(id){if(id==='cove316')return 'Stuart’s cove';return names19[id]?.()||'Unknown shore';}
 const crossing18=startCrossing13;startCrossing13=function(to){if(!names19[to]||to===routine.activeIsland||crossing13||sleeping||wakeAnimation||!profile||!ferryAvailable15())return false;if(to==='reedhaven'){if(!reedRouteOpen19())return openReedProject19();if(!reedReady19){notify('Reedhaven is still loading. Try again in a moment.');return false;}close();reeling=false;path=[];target=null;currentMerchant=null;crossing13={to,elapsed:0};drawCrossingBoat13(clock);$('crossing13').classList.remove('hidden');$('crossingDestination13').textContent='Across the water to Reedhaven';shipHorn();return true;}return crossing18(to);};
 finishCrossing13=function(){if(!crossing13)return false;const to=crossing13.to,position=to==='reedhaven'?{x:106,y:490}:to==='pinewatch'?{x:143,y:501}:{x:142,y:351};if(!applyIsland13(to,position))return false;crossing13=null;routine.location='game';show('game');$('crossing13').classList.add('hidden');persist();notify(destinationName19(to)+' · a little time ashore.');return true;};$('skipCrossing13').onclick=finishCrossing13;
 boardFerry15=function(to=null){if(!ferryAvailable15())return false;to||=isPine13()?'home':'pinewatch';if(to==='pinewatch'&&!routeOpen13()){openRouteProject();return false;}return startCrossing13(to);};
@@ -1791,16 +1864,17 @@ function talkEuan19(){
  startDialogue15('euan',intro.map(row=>row[1]),null,euanChoices19());meeting178(intro);
 }
 function beginPhoto19(loan=false){if(!isReed19()||(!reedState19().camera&&!loan))return false;close();photoLoan19=loan;photoSession19={age:0,still:0,aim:{x:256,y:410},lastShot:-10};$('photoHint19').textContent='Drag the frame over an animal, then lift your finger.';$('photoShutter19').disabled=false;return true;}
-function subjects19(){if(!photoSession19)return [];if(photoSession19.field){
- const list=fieldSubjects126();
- if(practice302||!settings.ambient)return list;
+function subjects19(){if(!photoSession19)return [];if(photoSession19.cove316)return visitors316(photoSession19);if(photoSession19.field){
+ const list=fieldSubjects126(),guests=wildlife316(photoSession19);
+ if(photoSession19.night316||photoSession19.solo316)return guests;
+ if(practice302||!settings.ambient)return list.concat(guests);
  return list.map((a,i)=>{
  const span=i?12:18,u=(photoSession19.age+(i?7:0))%(span+5);
  if(u>=span)return null;
  const k=Math.min(1,u/1.6,(span-u)/1.6),f=k*k*(3-2*k);
  if(a.id==='otter')return {...a,reveal312:f,surface312:a.y+17,y:a.y+40*(1-f)};
  return {...a,reveal312:f,x:a.x+(1-f)*((a.x>256?570:-58)-a.x)};
- }).filter(Boolean);
+ }).filter(Boolean).concat(guests);
 }const t=photoSession19.age,bases=[['heron',135,610,0],['otter',275,510,6],['kingfisher',385,565,11],['dragonfly',110,380,16]];return bases.map(([id,x,y,offset])=>{const cycle=t,visible=true,pose=(t+offset)%12>8?1:0;if(id==='kingfisher'&&settings.ambient){const u=Math.min(1,Math.max(0,(t%5-3.85)/.9)),f=Math.sin(Math.PI*u);return {id,x:x-104*f,y:y-48*f+25*Math.sin(2*Math.PI*u),visible,pose:f>.1?1:pose};}
  if(id==='dragonfly'&&settings.ambient)return {id,...dart304(t,145,380),visible,pose};return {id,x:x+(id==='otter'?Math.sin(t*.3)*46:id==='dragonfly'?Math.sin(t*.6)*18:Math.sin(t*.2+offset)*3),y:y+(id==='otter'?Math.sin(t*.8)*3:id==='dragonfly'?Math.cos(t*.6)*12:0),pose,visible};}).map((a,i)=>{
  if(!i&&!reedState19().introDone)return a;
@@ -1812,6 +1886,8 @@ function subjects19(){if(!photoSession19)return [];if(photoSession19.field){
  return a;
  }).filter(Boolean);}
 function visitor312(g,a){
+ if(photoSession19?.cove316)return drawCove316(g,a);
+ if(wild316(a.id))return renderWild316(g,a);
  if(a.field){
  g.save();if(a.surface312){g.beginPath();g.rect(0,0,W,a.surface312);g.clip();}
  drawFieldWildlife126(g,photoSession19.field.island,a);g.restore();return;
@@ -1823,7 +1899,7 @@ function visitor312(g,a){
 function photoFocus19(){if(!photoSession19)return null;const p=photoSession19;return subjects19().filter(a=>(a.field?(a.reveal312??1)===1:(a.reveal312??1)>.85)&&Math.abs(a.x-p.aim.x)<58&&Math.abs(a.y-p.aim.y)<45).sort((a,b)=>Math.hypot(a.x-p.aim.x,a.y-p.aim.y)-Math.hypot(b.x-p.aim.x,b.y-p.aim.y))[0]||null;}
 function paintWildlife19(g,a,width=null){const r=wetRects19[a.id]?.[a.pose||0];if(!r||!wildSheet19.ready15)return;const w=width||{heron:62,otter:84,kingfisher:42,dragonfly:42}[a.id],h=w*r[3]/r[2];g.drawImage(wildSheet19,...r,a.x-w/2,a.y-h/2,w,h);}
 function snapshot19(g,photo,w=240,h=180){g.imageSmoothingEnabled=false;g.fillStyle='#589b9d';g.fillRect(0,0,w,h);const left=photo.aimX-80,top=photo.aimY-60;if(photoArt19.ready15)g.drawImage(photoArt19,left*2,top*2,320,240,0,0,w,h);g.save();g.translate(-left*w/160,-top*h/120);g.scale(w/160,h/120);if(photo.other312&&wetSpecies19.some(b=>b.id===photo.other312.id))paintWildlife19(g,photo.other312);paintWildlife19(g,{id:photo.species,x:photo.x,y:photo.y,pose:photo.pose});g.restore();}
-function takePhoto19(){const p=photoSession19;if(!p||p.field&&!liveFieldCamera126()||dialogue15||!$('modal').classList.contains('hidden')||p.age-p.lastShot<1)return false;const visible304=p.shot304&&p.age-p.shot304.age<=.14&&p.shot304.x===p.aim.x&&p.shot304.y===p.aim.y;const a=visible304?p.shot304.subject:photoFocus19();if(!a||p.still<1.2){$('photoHint19').textContent=photoDrag19?'Lift your finger to let the frame settle.':a?'Hold still a little longer.':'No clear subject in the frame yet.';return false;}p.lastShot=p.age;const quality=p.still>=3&&a.pose===1?2:1,photo={species:a.id,aimX:p.aim.x,aimY:p.aim.y,x:a.x,y:a.y,pose:a.pose,quality,day:calendar().day},s=reedState19(),extra=Object.hasOwn(birds179,a.id),album=p.field&&!extra?fieldPhotos126():s.photos,key=p.field&&!extra?p.field.island:a.id,old=album[key];let bonus312=false;
+function takePhoto19(){const p=photoSession19;if(p?.cove316)return false;if(!p||p.field&&!liveFieldCamera126()||dialogue15||!$('modal').classList.contains('hidden')||p.age-p.lastShot<1)return false;const visible304=p.shot304&&p.age-p.shot304.age<=.14&&p.shot304.x===p.aim.x&&p.shot304.y===p.aim.y;const a=visible304?p.shot304.subject:photoFocus19();if(a&&wild316(a.id))return false;if(!a||p.still<1.2){$('photoHint19').textContent=photoDrag19?'Lift your finger to let the frame settle.':a?'Hold still a little longer.':'No clear subject in the frame yet.';return false;}p.lastShot=p.age;const quality=p.still>=3&&a.pose===1?2:1,photo={species:a.id,aimX:p.aim.x,aimY:p.aim.y,x:a.x,y:a.y,pose:a.pose,quality,day:calendar().day},s=reedState19(),extra=Object.hasOwn(birds179,a.id),album=p.field&&!extra?fieldPhotos126():s.photos,key=p.field&&!extra?p.field.island:a.id,old=album[key];let bonus312=false;
  if(visible304&&p.shot304.other){
  photo.other312={...p.shot304.other};const pair=[a.id,photo.other312.id].sort().join('/');
  routine.pairs312??=[];if(!routine.pairs312.includes(pair)){routine.pairs312.push(pair);economy.coins+=5;bonus312=true;}}
@@ -1839,14 +1915,14 @@ function takePhoto19(){const p=photoSession19;if(!p||p.field&&!liveFieldCamera12
   };
  }
  $('photoAgain19').onclick=close;$('photoAlbumResult19').onclick=()=>openPhotoAlbum19();return true;}
-function tickPhoto19(dt){if(screen!=='photo19'||!photoSession19||photoSession19.field&&!liveFieldCamera126()||dialogue15||!$('modal').classList.contains('hidden'))return;photoSession19.age+=dt;if(!photoDrag19)photoSession19.still+=dt;const a=photoFocus19(),ready=a&&photoSession19.still>=1.2;const hint=$('photoHint19'),message=ready?'In focus · press the shutter':photoDrag19?(a?'Lift your finger to focus.':'Drag the frame over an animal.'):a?'Almost there…':photoSession19.field&&photoSession19.age>5&&photoSession19.age%11<4?({home:'A ripple near the shore…',pinewatch:'A flash of blue by the water…',reedhaven:'Something’s darting over the reeds…',emberstone:'Watch for a long, still neck…'})[island99()]:'Drag the frame over an animal, then lift your finger.';
+function tickPhoto19(dt){if(screen!=='photo19'||!photoSession19||photoSession19.field&&!liveFieldCamera126()||dialogue15||!$('modal').classList.contains('hidden'))return;photoSession19.age+=dt;if(!photoDrag19)photoSession19.still+=dt;const a=photoFocus19(),ready=a&&photoSession19.still>=1.2;const hint=$('photoHint19'),message=ready?'In focus · press the shutter':photoDrag19?(a?'Lift your finger to focus.':'Drag the frame over an animal.'):a?'Almost there…':photoSession19.night316?'Look for movement in the moonlight…':photoSession19.field&&photoSession19.age>5&&photoSession19.age%11<4?({cove316:'Something stirs beyond the rocks…',home:'A ripple near the shore…',pinewatch:'A flash of blue by the water…',reedhaven:'Something’s darting over the reeds…',emberstone:'Watch for a long, still neck…'})[photoSession19.field.island]:'Drag the frame over an animal, then lift your finger.';
  if(hint.textContent!==message)hint.textContent=message;
- $('photoShutter19').classList.toggle('ready19',!!ready);$('photoShutter19').setAttribute('aria-label',ready?'Photograph '+wetSpecies19.find(s=>s.id===a.id).name:'Take a photograph');}
+ $('photoShutter19').classList.toggle('ready19',!!ready);$('photoShutter19').setAttribute('aria-label',ready?'Photograph '+fieldSpecies126(a.id):'Take a photograph');}
 function drawPhoto19(t){
  if(photoSession19?.review312&&!$('modal').classList.contains('hidden'))return;
  const shutter=$('photoShutter19');shutter.disabled=!!dialogue15||(!photoSession19&&!reedState19().camera);
  if(!photoSession19){$('photoEuan19').disabled=false;$('photoHint19').textContent='Tap Euan to talk.'+(reedState19().camera?' Tap ◉ to watch wildlife.':'');shutter.setAttribute('aria-label','Watch wildlife');}
- const g=photoG19;g.imageSmoothingEnabled=false;if(photoSession19?.field)g.drawImage(fieldSites126[photoSession19.field.island].art(),0,0,W,H);else if(photoArt19.ready15)g.drawImage(photoArt19,0,0,W,H);else{g.fillStyle='#629e97';g.fillRect(0,0,W,H);}if(!photoSession19){g.fillStyle='#9c7e50';g.fillRect(0,450,W,318);for(let y=454;y<768;y+=24){g.fillStyle='#b99b64';g.fillRect(0,y,W,2);}character(g,160,585,profile.appearance,'right',0,2.7);drawNPC15(g,'euan',350,520,t);return;}if(settings.ambient&&!photoSession19.field){g.strokeStyle='#d9ecd35a';g.lineWidth=1;for(let i=0;i<8;i++){g.beginPath();g.ellipse(180+i*33,440+(i*43)%200+Math.sin(t+i)*2,10,2,0,0,Math.PI);g.stroke();}}const p=photoSession19;g.save();g.globalAlpha=Math.min(1,.3+p.still*.3);for(const a of subjects19())visitor312(g,a);g.restore();const focused=photoFocus19();
+ const g=photoG19;g.imageSmoothingEnabled=false;if(photoSession19?.cove316)g.drawImage(stuartIslandArt130,0,0,W,H);else if(photoSession19?.field)g.drawImage(fieldSites126[photoSession19.field.island].art(),0,0,W,H);else if(photoArt19.ready15)g.drawImage(photoArt19,0,0,W,H);else{g.fillStyle='#629e97';g.fillRect(0,0,W,H);}if(!photoSession19){g.fillStyle='#9c7e50';g.fillRect(0,450,W,318);for(let y=454;y<768;y+=24){g.fillStyle='#b99b64';g.fillRect(0,y,W,2);}character(g,160,585,profile.appearance,'right',0,2.7);drawNPC15(g,'euan',350,520,t);return;}if(settings.ambient&&!photoSession19.field){g.strokeStyle='#d9ecd35a';g.lineWidth=1;for(let i=0;i<8;i++){g.beginPath();g.ellipse(180+i*33,440+(i*43)%200+Math.sin(t+i)*2,10,2,0,0,Math.PI);g.stroke();}}const p=photoSession19;if(p.night316)wash316(g);g.save();g.globalAlpha=p.field?1:Math.min(1,.3+p.still*.3);for(const a of subjects19())visitor312(g,a);g.restore();const focused=photoFocus19();
  p.shot304=null;
  if(focused&&p.still>=1.2){
   if(!p.print304){p.print304=document.createElement('canvas');p.print304.width=160;p.print304.height=120;}
@@ -1873,12 +1949,12 @@ function review312(){
  function decide(keep){
  if(p!==photoSession19||screen!=='photo19'||serial!==modalSerial65||routine!==owner||slot!==KEY||!p.review312||document.hidden||$('modal').classList.contains('hidden'))return false;
  p.review312=false;close();
- if(keep)return takePhoto19();
+ if(keep)return p.cove316||wild316(shot.id)?keepCove316(p):takePhoto19();
  p.shot304=null;p.still=0;return true;
  }
  $('keep312').onclick=()=>decide(true);$('discard312').onclick=()=>decide(false);return true;
 }
-$('photoShutter19').onclick=review312;$('photoBack19').onclick=()=>{if(dialogue15)endDialogue15(false);close();photoSession19=null;photoLoan19=false;photoDrag19=false;show('game');persist();};$('photoAlbum19').onclick=()=>openPhotoAlbum19();$('photoEuan19').onclick=()=>{if(photoSession19?.field)return;photoSession19=null;talkEuan19();};
+$('photoShutter19').onclick=review312;$('photoBack19').onclick=()=>{if(photoSession19?.cove316)return leaveLens316();if(dialogue15)endDialogue15(false);close();photoSession19=null;photoLoan19=false;photoDrag19=false;show('game');persist();};$('photoAlbum19').onclick=()=>openPhotoAlbum19();$('photoEuan19').onclick=()=>{if(photoSession19?.field)return;photoSession19=null;talkEuan19();};
 function cataloguePhoto19(id){const points={heron:[135,610],otter:[275,510],kingfisher:[385,565],dragonfly:[110,380]},p=points[id]||points.heron;return {species:id,aimX:p[0],aimY:p[1],x:p[0],y:p[1],pose:1,quality:2,day:0};}
 supplyKeys.push('photoprint');itemNames.photoprint='Framed wildlife photograph';decorNames.photoprint='Framed wildlife photograph';
 const decorPhoto18=drawDecor;drawDecor=function(g){decorPhoto18(g);if(isPine13()||!routine.decor.photoprint||!reedState19().display)return;const [source,id]=reedState19().display.split(':'),photo=source==='own'?reedState19().photos[id]:cataloguePhoto19(id);if(!photo)return;g.save();g.fillStyle='#795a3c';g.fillRect(139,169,51,43);g.fillStyle='#f2e4bd';g.fillRect(142,172,45,37);g.translate(145,175);snapshot19(g,photo,39,31);g.restore();};
@@ -2476,6 +2552,7 @@ function landingStep213(){
  const logs=Math.max(0,cost.timber-materialCount('timber')),wood=Math.max(0,cost['find:wood']-materialCount('find:wood'));
  const counts='Timber '+(cost.timber-logs)+'/'+cost.timber+' · Driftwood '+(cost['find:wood']-wood)+'/'+cost['find:wood'];
  if(materialCount('repairkit'))return {next:'Give Nat the repair kit at your home dock.',where:'Dock → Ferry → Emberstone landing',counts:'Landing kit ready',hint:'Nat can take it straight from storage. Choose the crossing separately.',island:'home',activity:'ferry'};
+ if(logs&&wood&&pineWait273()&&island99()==='home')return {next:'Rake up driftwood on your beach. '+pineWait273(),where:islandLabel()+' · Beach',counts,hint:'Keep the timber whole for Nat.',island:'home',activity:'beach'};
  if(logs)return {next:pineWait273()||'Chop '+logs+' more piece'+(logs===1?'':'s')+' of timber for the landing.',where:'Pinewatch · Timber yard',counts,hint:'Keep the logs unsawn.'+(wood?' You’ll also need driftwood from your beach.':''),island:'pinewatch',activity:'yard42',yard:'yardChop97'};
  if(wood)return {next:'Rake up a piece of driftwood and put it in the bucket.',where:''+islandLabel()+' · Beach',counts,hint:'Already searched this sand? Choose New patch. The detector only finds metal.',island:'home',activity:'beach'};
  return {next:'Make the landing repair kit at home.',where:'Home → More → Make something',counts,hint:'You can use supplies from storage.',island:'home',activity:'home',craft:true};
@@ -4269,6 +4346,9 @@ function rotateHome59(){if(!homeEdit58||!directional59[homeEdit58.id])return fal
 placeHome58=function(){if(!homeEdit58?.candidate||!validHomePlacement58(homeEdit58.candidate))return false;const p=homeEdit58.candidate,layout=homeLayout58(),original=homeObject58(p.id),previous=layout[p.id];
  layout[p.id]={x:p.x,y:p.y,facing:p.facing||0};
  if(decorating65){lastMove256={owner:routine,slot:KEY,original,previous,placed:layout[p.id]};}
+ if(decorating65&&p.id==='bed'&&original&&(p.x!==original.x||p.y!==original.y)&&remember193('song')){
+  routine.unread318=true;notify('Something slipped out from under the bed. · Gran & Grandad');
+ }
  if(p.id==='chest'&&original&&(original.x!==p.x||original.y!==p.y)&&remember193('marks'))notify('My name, in Grandad’s writing. · Gran & Grandad');
  cancelHomeEdit58();homeTargets58();persist();if(decorating65)houseMessage('Placed. Undo will move it back.');return true;};
 const rotateButton59=document.createElement('button');rotateButton59.id='rotateHome59';rotateButton59.className='action';rotateButton59.textContent='↻ Rotate';rotateButton59.style.display='none';rotateButton59.onclick=rotateHome59;homeEditControls58.appendChild(rotateButton59);homeEditControls58.style.flexWrap='wrap';$('placeHome58').onclick=placeHome58;
@@ -4318,7 +4398,7 @@ const perchAnchor60={"x": 14, "y": 0};
 let photoBackdropCache60=null;
 function photoBackdrop60(){if(!photoArt19.ready15||!photoPerch60.ready15)return photoArt19;if(photoBackdropCache60)return photoBackdropCache60;const c=document.createElement('canvas');c.width=1024;c.height=1536;const g=c.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(photoArt19,0,0,1024,1536);g.drawImage(photoPerch60,(385-perchAnchor60.x*2)*2,(578-perchAnchor60.y*2)*2,256,96);photoBackdropCache60=c;return c;}
 const backgroundBefore60=background51;background51=function(im){return im===photoArt19?photoBackdrop60():backgroundBefore60(im);};
-snapshot19=function(g,photo,w=240,h=180){if(Object.hasOwn(fieldSites126,photo.island))return fieldSnapshot126(g,photo,w,h);g.imageSmoothingEnabled=false;g.fillStyle='#589b9d';g.fillRect(0,0,w,h);const left=photo.aimX-80,top=photo.aimY-60;if(photoArt19.ready15)g.drawImage(photoBackdrop60(),left*2,top*2,320,240,0,0,w,h);g.save();g.translate(-left*w/160,-top*h/120);g.scale(w/160,h/120);if(photo.other312&&wetSpecies19.some(b=>b.id===photo.other312.id))paintWildlife19(g,photo.other312);paintWildlife19(g,{id:photo.species,x:photo.x,y:photo.y,pose:photo.pose});g.restore();};
+snapshot19=function(g,photo,w=240,h=180){if(photo.island==='cove316')return print316(g,photo,w,h);if(Object.hasOwn(fieldSites126,photo.island))return fieldSnapshot126(g,photo,w,h);g.imageSmoothingEnabled=false;g.fillStyle='#589b9d';g.fillRect(0,0,w,h);const left=photo.aimX-80,top=photo.aimY-60;if(photoArt19.ready15)g.drawImage(photoBackdrop60(),left*2,top*2,320,240,0,0,w,h);g.save();g.translate(-left*w/160,-top*h/120);g.scale(w/160,h/120);if(photo.other312&&wetSpecies19.some(b=>b.id===photo.other312.id))paintWildlife19(g,photo.other312);paintWildlife19(g,{id:photo.species,x:photo.x,y:photo.y,pose:photo.pose});g.restore();};
 
 // Native woodland finds, complete connected creatures and one shared activity bucket.
 const woodlandArt61=sceneAsset15('assets/woodland-items-v61.png');
@@ -4568,12 +4648,12 @@ const putAway65=document.createElement('button');putAway65.id='putAway65';putAwa
 function stopDecor65(){clearMove256();furnitureDrag65=null;decorating65=false;cancelHomeEdit58();decorBar65.classList.add('hidden');$('house').classList.remove('decorating65');$('houseDecor').setAttribute('aria-pressed','false');}
 function syncSelection65(){const p=homeEdit58&&homeObject58(homeEdit58.id);putAway65.style.display=p&&!homeCore58[p.id]?'':'none';syncRotate59();}
 function beginDecor65(){if(screen!=='house'||sleeping||wakeAnimation||dialogue15)return false;close();cancelHomeEdit58();roomPath=[];roomTarget=null;decorating65=true;clearMove256();decorBar65.classList.remove('hidden');$('house').classList.add('decorating65');$('houseDecor').setAttribute('aria-pressed','true');houseMessage('Tap an item to arrange it.');return true;}
-openDecor=function(){return decorating65?stopDecor65():beginDecor65();};$('houseDecor').onclick=openDecor;$('doneDecor65').onclick=stopDecor65;
+openDecor=function(){return decorating65?finishDecor318():beginDecor65();};$('houseDecor').onclick=openDecor;$('doneDecor65').onclick=finishDecor318;
 const startEditBefore65=startHomeEdit58;startHomeEdit58=function(id){const ok=startEditBefore65(id);if(ok){syncSelection65();$('undo256').hidden=true;houseMessage(homeWall58.has(id)?'Tap a spot on the back wall.':directional59[id]?'Tap a square or drag. Rotate to turn.':'Tap a square or drag to move.');}return ok;};
 function chooseFurniture65(id){if(!homeObject58(id))return false;if(!decorating65&&!beginDecor65())return false;return startHomeEdit58(id);}
 function openStored65(){if(homeEdit58)cancelHomeEdit58();const items=Object.entries(decorNames).filter(([id])=>economy.owned[id]&&!routine.decor[id]);modal('Little things for home','<div class="stored-grid65">'+items.map(([id,name])=>'<button id="stored65-'+id+'">'+foodIcon(id)+'<span>'+htmlText(name)+'</span></button>').join('')+'</div>'+(!items.length?'<p class="mini-note">Your belongings are already in place. The shop and trader may bring something new.</p>':''),'STORED AWAY');$('modal').classList.add('stored65');for(const[id]of items)$('stored65-'+id).onclick=()=>{if(toggleDecor(id)){close();chooseFurniture65(id);}else houseMessage('Make a little room first.');};}
 $('storedHome65').onclick=openStored65;putAway65.onclick=()=>{const id=homeEdit58?.id;if(!id||homeCore58[id])return;if(!toggleDecor(id))return;clearMove256();cancelHomeEdit58();houseMessage('Tucked away. Tap another item.');};
-moreHome65.onclick=()=>{if(decorating65)stopDecor65();const actions=[...(homeObject58('wardrobe201')?[['wardrobe','Wardrobe',walkWardrobe201]]:[]),['decorate','Decorate',()=>beginDecor65()],['fridge','Fridge',()=>roomAction('fridge')],['kitchen','Kitchen & pantry',()=>roomAction('kitchen')],['chest','Storage chest',()=>roomAction('chest')],['bed','Rest',()=>roomAction('bed')]];if(reedState19().introDone||economy.owned.photoprint)actions.push(['photos','Wildlife album',()=>openPhotoAlbum19()]);if(craftingUnlocked53())actions.push(['craft','Make something',openCrafting]);if(gardenAvailable120())actions.push(['garden','Vegetable plots',openGarden120]);modal('At home','<div class="home-actions65">'+actions.map(([id,name])=>'<button id="home65-'+id+'">'+(id==='craft'?craftingSymbol():uiIcon(id==='kitchen'?'food':id))+'<span>'+name+'</span></button>').join('')+'</div>','A LITTLE PLACE OF YOUR OWN');$('modal').classList.add('home-menu65');for(const[id,,action]of actions)$('home65-'+id).onclick=()=>{close();action();};};
+moreHome65.onclick=()=>{if(decorating65)stopDecor65();const actions=[...(homeObject58('wardrobe201')?[['wardrobe','Wardrobe',walkWardrobe201]]:[]),['decorate','Decorate',()=>beginDecor65()],['fridge','Fridge',()=>roomAction('fridge')],['kitchen','Kitchen & pantry',()=>roomAction('kitchen')],['chest','Storage chest',()=>roomAction('chest')],['bed','Rest',()=>roomAction('bed')]];if(reedState19().introDone||economy.owned.photoprint)actions.push(['photos','Wildlife album',()=>openPhotoAlbum19()]);if(homecomingEnded163())actions.push(['visit317',routine.visit317?'Kitchen table':'Invite Stuart & Nat',visit317],['clubPrint','Clubhouse photograph',()=>openGatheringPhoto163(false)]);if(craftingUnlocked53())actions.push(['craft','Make something',openCrafting]);if(gardenAvailable120())actions.push(['garden','Vegetable plots',openGarden120]);modal('At home','<div class="home-actions65">'+actions.map(([id,name])=>'<button id="home65-'+id+'">'+(id==='craft'?craftingSymbol():uiIcon(id==='kitchen'?'food':id))+'<span>'+name+'</span></button>').join('')+'</div>','A LITTLE PLACE OF YOUR OWN');$('modal').classList.add('home-menu65');for(const[id,,action]of actions)$('home65-'+id).onclick=()=>{close();action();};};
 function furniturePoint65(e){const r=houseCanvas.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height};}
 function furnitureHit65(x,y){return homeObjects58().sort((a,b)=>(['mat','rug','runner201'].includes(a.id)?-1000:a.y)-(['mat','rug','runner201'].includes(b.id)?-1000:b.y)).reverse().find(p=>x>=p.x-p.w/2&&x<=p.x+p.w/2&&y>=p.y-p.h&&y<=p.y);}
 function previewFurniture65(x,y){if(!homeEdit58)return;const sx=88+Math.round((x-88)/24)*24,sy=264+Math.round((y-264)/24)*24;homeEdit58.candidate=homePlacement58(homeEdit58.id,sx,sy);homeEdit58.valid=validHomePlacement58(homeEdit58.candidate);$('placeHome58').disabled=!homeEdit58.valid;houseMessage(roomHint256());}
@@ -5752,12 +5832,17 @@ function landingWords309(){
  if(materialCount('repairkit'))return 'Then you’re all set. Give Nat the kit at your home dock. She can take it over on the ferry.';
  const step=landingStep213();
  if(step.activity==='yard42')return 'You’ll need three logs from the yard and a piece of driftwood. Keep the logs whole this time.';
+ if(step.activity==='beach'&&materialCount('timber')<3)return 'Look for driftwood on your beach while the pines grow back. We’ll need three whole logs as well.';
  if(step.activity==='beach')return 'You’ve got enough timber. A bit of driftwood would finish the job. Try raking the sand back home.';
  return 'You’ve got everything. Make the kit at home, then take it down to Nat at the dock.';
 }
 function arrivalWords309(land,id){
  if(land==='pinewatch'){
   if(id==='neighbours')return 'That orange roof must be the workshop. I’ll see who’s outside.';
+  if(id==='chop-lesson')return 'I’ll meet Jamie at the timber yard. He said he’d show me how to swing the axe.';
+  if(id==='saw-lesson')return materialCount('timber')||timber43().credit?'Ben’s turn to show me the saw. I’ll head to the yard.':'I’ll need a log before Ben can show me the saw. Back to the marked pines.';
+  if(id==='boards-give')return 'That’s enough boards. I’ll take them to the saw bench for the community order.';
+  if(id==='finish')return 'Everything’s in. I’ll head to the yard and finish the project with Jamie and Ben.';
   if(id==='gift')return 'I’d better get these fish to Jamie while they’re fresh.';
   if(id==='ben')return 'Jamie said I’d find Ben inside the workshop.';
   if(['fixings','wheel'].includes(id)&&project47().shopParts&&!project47().jamieDelivered&&project47().driveWheel&&!project47().benDelivered)return 'Rope for Jamie, wheel for Ben. I’ll take both round to the yard.';
@@ -5765,28 +5850,51 @@ function arrivalWords309(land,id){
   if(id==='wheel'&&project47().driveWheel)return 'I’ll take this wheel round to Ben at the yard.';
   if(id==='reed-boards125'||id==='boards164'){
    const need=2-timber43().boards;
+   if(need>0&&!timber43().credit&&!materialCount('timber')&&pineWait273())return pineWait273();
    if(need>0)return 'I’ll keep '+(need===1?'one board':'two boards')+' aside for '+(id==='boards164'?'Stuart’s steps.':'Euan’s boardwalk.');
   }
-  if(id==='ember'&&needsLanding177()&&landingStep213().activity==='yard42')return 'Whole logs for the landing kit. I’ll leave the saw alone this time.';
+  if(id==='ember'&&needsLanding177()&&landingStep213().activity==='yard42')return pineWait273()||'Whole logs for the landing kit. I’ll leave the saw alone this time.';
  }
  if(land==='reedhaven'){
   if(id==='reed')return routine.npcMet?.euan?'I’ll try the hide again. Maybe the heron’s back.':'Ben said the photographer works from the hide. I’ll start there.';
   if(id==='reed-water125')return waterwayState85().briefed?'I’ll see how the water’s running beside the hide.':'I should ask Euan what happened to that flooded path.';
   if(id==='reed-boards125'&&timber43().boards>=2)return 'Two boards, just as Euan asked. Now for the path to the field hut.';
   if(id==='reed-hut125')return 'I can get across to Euan’s hut now.';
+  if(id==='reed-boards125'&&timber43().boards===1)return 'One board won’t span that gap. I’ll need one more from Pinewatch.';
  }
  if(land==='emberstone'){
   if(id==='spring-cottage127')return springChapter127().restored?'I wonder if the water’s reached the cottage yet.':'I’ll call in at the cottage. I’ve a message from Euan.';
-  if(id==='spring-trace127'||id==='spring-work127')return 'I’ll follow that dry channel back up towards the springs.';
+  if(id==='spring-work127'){
+   const n=3-springChapter127().cleared.length;
+   return n===0?'Just the flat stone to fit. I’ll go back up to the spring.':n===1?'One loose stone left at the spring. I’ll give Mini a hand.':'I’ll meet Mini up at the spring. We’ve still got stones to shift.';
+  }
+  if(id==='spring-trace127')return 'I’ll follow that dry channel back up towards the springs.';
  }
  if(land==='home'){
+  if(id==='evening164')return 'I’ll open my journal and read what I wrote in the guestbook.';
+  if(id==='clubhouse164'&&gatheringPaused291())return 'I bookmarked our evening in my journal. I can pick it up here.';
   if(id==='fixings'){
    const q=mainQuest97();
-   if(q.crate314)return 'I’m short for Jamie’s supplies. I could leave a few things in the crate by my mailbox for Nat.';
+   if(q.crate314)return beachHint296()?'I’ll leave spare finds in the crate by my mailbox for Nat. Then I can look for doubloons on the beach.':'I’m short for Jamie’s supplies. I could leave a few things in the crate by my mailbox for Nat.';
    if(q.pending314)return 'Once Nat pays for the crate in the morning, I’ll have enough for Jamie’s supplies.';
    if(!project47().shopParts&&boatState('shop').active)return 'Katie’s here. I’ll pick up that rope and the fixings.';
   }
+  if(id==='wheel'&&!project47().driveWheel&&!project47().benDelivered&&countDoubloons43()<3){
+   const n=countDoubloons43();
+   if(blocked96('beach'))return 'I’ll clear the way to the beach so I can use the detector.';
+   return n===2?'One more doubloon for Ben’s wheel. I’ll try another patch of beach.':n===1?'Two more doubloons. I’ll take the detector back to the beach.':'I’ll take the detector and spade down to the beach. Three doubloons for Ben’s wheel.';
+  }
+  if(id==='landing164'&&coveInvited129()){
+   if(!coveProgress129().secured)return 'Stuart’s little boat should be down at the dock. We can check the landing together.';
+   if(!coveProgress129().briefed)return 'I’d better catch Nat at the dock and tell her what we found.';
+   if(!chartedLanding131())return landingState131().readings.length?'Nat and I still have some of the channel to check. I’ll meet her at the dock.':'I’ll meet Nat at the dock. We need to check the depth before she takes the ferry in.';
+   if(landingState131().repaired)return 'The steps are ready. Time to join Nat at the dock for the trial crossing.';
+  }
+  if(id==='steps164')return 'Two boards for the landing. I’ll take them over in Stuart’s skiff.';
+  if(id==='woodsWait164')return 'I’ll give Stuart until tomorrow. There’s time to do something else today.';
   if(id==='wheel'&&!project47().driveWheel&&countDoubloons43()>=3)return boatState('trader').active?'Three doubloons and the trader’s in. I’ll ask about Ben’s wheel.':'That’s enough doubloons. I’ll check when the trader’s due.';
+  if(id==='woods164'&&stuartFriend128().visits===2)return 'Sandwiches packed. Stuart said he’d bring the tea.';
+  if(id==='woods164'&&blocked96('woods'))return 'Mona mentioned the bench by the stream. I’ll need to clear that woodland path first.';
   if(id==='woods164')return stuartFriend128().visits?'I’ve time for a walk up to the bench.':'I’ll try the bench by the stream, just as Mona suggested.';
   if(id==='ember'&&needsLanding177()){
    const a=landingStep213().activity;
@@ -5815,8 +5923,12 @@ function shoreReminder300(){
  return time>=1140&&time<1320?'I’ll keep an eye out for '+animal+' while I’m here.':
   time<1140?'I might spot '+animal+' between seven and ten tonight.':'I’ll have to watch for '+animal+' another evening.';
 }
-function endTrip90(){const s=trip90;if(!currentTrip90())return cancelTrip90();Object.assign(player,s.end);trip90=null;crossing13=null;walking=false;path=[];target=null;arrived=null;$('crossing13').classList.add('hidden');$('crossing13').classList.remove('trip90');persist();updateChecklist(true);if(beachHint296()&&mainQuest97().id==='wheel')notify('I’ll try the detector down on the beach. I still need '+(3-countDoubloons43())+' doubloon'+(countDoubloons43()===2?'':'s')+'.');
- else notify(shoreReminder300()||arrivalThought309()||destinationName19(routine.activeIsland)+' · a little time ashore.');return true;}
+function landingThought321(){
+ const thought=arrivalThought309();
+ if(thought)return thought;
+ return shoreReminder300()||destinationName19(routine.activeIsland)+' · a little time ashore.';
+}
+function endTrip90(){const s=trip90;if(!currentTrip90())return cancelTrip90();Object.assign(player,s.end);trip90=null;crossing13=null;walking=false;path=[];target=null;arrived=null;$('crossing13').classList.add('hidden');$('crossing13').classList.remove('trip90');persist();updateChecklist(true);notify(landingThought321());return true;}
 function skipTrip90(){if(!currentTrip90())return cancelTrip90();if(trip90.stage==='sea')finishCrossing13();if(trip90?.stage==='landing')return endTrip90();return false;}$('skipCrossing13').onclick=skipTrip90;
 function paintTrip90(){if(!currentTrip90())return;const g=$('crossingCanvas90').getContext('2d');g.imageSmoothingEnabled=false;if(trip90.stage==='sea'){paintJourney68(g,clock);
  const n=nightLevel();
@@ -6127,7 +6239,7 @@ function mainQuest97(){const o=opening45(),s=pine46(),t=timber43(),p=project47()
  if(!s.benMet)return q('ben','Meet Jamie’s brother','Visit their orange-roofed hut and say hello.','Pinewatch workshop');
  const counts='Your logs: '+materialCount('timber')+' · Your boards: '+t.boards+' · Delivered: '+t.donated+'/10';
  if(!s.chopLearned)return q('chop-lesson','Learn to make boards','Visit the Timber yard and choose Chop logs.','Pinewatch Timber yard',counts,'The brothers have invited you. Lessons start at the workstations, whenever you are ready.');
- if(!s.sawLearned)return q('saw-lesson','Learn to make boards',materialCount('timber')?'Choose Saw boards for Ben’s lesson.':'Choose Chop logs and cut one marked mature pine.','Pinewatch Timber yard',counts,'Hold to raise the axe, then release to swing. Each pine gives two logs. The saw bench is in the same yard.');
+ if(!s.sawLearned)return q('saw-lesson','Learn to make boards',t.credit||materialCount('timber')?'Choose Saw boards for Ben’s lesson.':'Choose Chop logs and cut one marked mature pine.','Pinewatch Timber yard',counts,'Hold to raise the axe, then release to swing. Each pine gives two logs. The saw bench is in the same yard.');
  if(!p.briefed&&!p.complete)return q('brief','Timber for everyone','Review the community project with the brothers.','Timber yard > Project',counts,'Delivered boards remain credited. The project also needs fixings, rope and a brass wheel.');
  if(!p.complete){
   if(t.donated<10){const need=10-t.donated;if(t.boards>=need)return q('boards-give','Timber for everyone','Give '+need+' board'+(need===1?'':'s')+' to the community.','Timber yard > Saw boards',counts,'Boards remain yours until you confirm a delivery.');const trees=t.trees.filter(a=>calendar().day-a.day>=3);return q('boards-make','Timber for everyone',t.credit?'Finish sawing the loaded log.':materialCount('timber')?'Load a log at the saw bench.':trees.length?'Chop a marked pine for more logs.':'Let the marked pines regrow; return on '+dayLabel(Math.min(...t.trees.map(a=>a.day+3)))+'.','Pinewatch Timber yard',counts,'One log makes two boards. Alternate up and down. Drag the saw up and down in a steady rhythm.');}
@@ -6361,7 +6473,7 @@ const collectionRow100=journalSections77.find(q=>q[0]==='collection'),collection
 openFieldJournal13=function(){journalBrowsing77=false;const rows=journalSections77.filter(q=>q[0]!=='herbs'||hasNotes100());if(hasNotes100()){
  const n=surveyTotal299(),entry=['research100','Field notes',()=>n?'Euan · '+n+' coins ready':'Discoveries to share with Euan',()=>openResearch16()];
  if(n)rows.unshift(entry);else rows.push(entry);
-}modal('Your journal','<p class="mini-note">Collections, little discoveries and things to remember.</p><div class="journal-grid77">'+rows.map(([id,title,detail])=>'<button id="journal77-'+id+'" class="journal-card77"><b>'+htmlText(id==='herbs'?'Herbs & gatherings':title)+'</b><small>'+htmlText(id==='herbs'?herbCount50()+' sprigs gathered':id==='people'?'Neighbours you have met':detail())+'</small></button>').join('')+'</div>','ISLAND LIFE');for(const[id,_title,_detail,open]of rows)$('journal77-'+id).onclick=()=>{journalBrowsing77=true;open();};};$('journal').onclick=()=>openFieldJournal13();
+}modal('Your journal','<p class="mini-note">Collections, little discoveries and things to remember.</p><div class="journal-grid77">'+rows.map(([id,title,detail])=>'<button id="journal77-'+id+'" class="journal-card77">'+(id==='story322'?coast323():'')+'<b>'+htmlText(id==='herbs'?'Herbs & gatherings':title)+'</b><small>'+htmlText(id==='herbs'?herbCount50()+' sprigs gathered':id==='people'?'Neighbours you have met':detail())+'</small></button>').join('')+'</div>','ISLAND LIFE');for(const[id,_title,_detail,open]of rows)$('journal77-'+id).onclick=()=>{journalBrowsing77=true;open();};};$('journal').onclick=()=>openFieldJournal13();
 // Doorway feet belong to the foreground, even when a route briefly uses the threshold row.
 function occluded100(o,a){if(!o.occlude)return false;if(o.id==='brothers-workshop20'&&Math.abs(a.x-workshopDoor20.x)<58&&a.y>=workshopDoor20.y-22)return false;return a.y<o.base;}
 drawWorldPeople20=function(t){if(!atPine20())return;const actors=Object.values(residents20).filter(a=>a.space==='game').map(a=>({x:a.x,y:a.y,draw:()=>{ctx.save();ctx.translate(a.x,a.y);drawResident20(ctx,{...a,x:0,y:0},.43);ctx.restore();}}));actors.push({x:0,y:379,draw:()=>mapFence42(ctx)},{x:player.x,y:player.y,draw:()=>character(ctx,player.x,player.y,profile.appearance,player.dir,walking?t*13:0,1.1664)});actors.sort((a,b)=>a.y-b.y).forEach(a=>{a.draw();for(const o of objects)if(occluded100(o,a)){ctx.save();polyPath(o.occlude);ctx.clip();if(o.id==='brothers-workshop20')drawWorkshopExterior20(ctx);else ctx.drawImage(scratch,0,0);ctx.restore();}});};
@@ -6402,7 +6514,7 @@ const pages182={home:'island-v34',pinewatch:'pinewatch-v52',reedhaven:'reedhaven
 const isles182=Object.keys(pages182);
 function places182(id){
  const row=meadow181[id]||watch180[id]||birds179[id];
- if(row)return [row[1]];
+ if(row)return [row[1],...Object.keys(guests315).filter(k=>guests315[k]===id)];
  if(forestSpecies13.some(a=>a.id===id))return ['pinewatch'];
  if(wetSpecies19.some(a=>a.id===id))return [...new Set(['reedhaven',...isles182.filter(k=>fieldSites126[k].species===id)])];
  if(fishSpecies.some(a=>a.id===id))return isles182.filter(k=>Collection48.habitats[k].some(a=>a[0]===id));
@@ -6738,20 +6850,20 @@ function storyPlan114(){if(!profile)return null;const q=mainQuest97(),plan=(isla
  case 'neighbours':case 'gift':return plan('pinewatch','workshop20',q.id==='gift'?'Offer the fish to Jamie':'Meet your neighbour by the hut',{person:'jamie'});
  case 'ben':return plan('pinewatch','workshop20','Meet Ben inside the hut',{person:'ben'});
  case 'chop-lesson':return plan('pinewatch','yard42','Choose Chop logs at the Timber yard',{yard:'yardChop97'});
- case 'saw-lesson':return plan('pinewatch','yard42',materialCount('timber')?'Choose Saw boards for Ben’s lesson':'Chop a marked pine for a log',{yard:materialCount('timber')?'yardProject42':'yardChop97'});
+ case 'saw-lesson':return plan('pinewatch','yard42',timber43().credit||materialCount('timber')?'Choose Saw boards for Ben’s lesson':'Chop a marked pine for a log',{yard:timber43().credit||materialCount('timber')?'yardProject42':'yardChop97'});
  case 'brief':case 'finish':return plan('pinewatch','yard42',q.id==='finish'?'Finish the project together':'Review the community project',{yard:'projectButton47'});
  case 'boards-give':return plan('pinewatch','yard42','Deliver boards at the saw bench',{yard:'yardProject42'});
  case 'boards-make':return plan('pinewatch','yard42',q.next,{yard:timber43().credit||materialCount('timber')?'yardProject42':'yardChop97'});
  case 'fixings':if(q.crate314)return plan('home','mail99','Pack spare finds in the dock crate');if(q.pending314)return null;return project47().shopParts?plan('pinewatch','yard42','Give the fixings and rope to Jamie',{person:'jamie',yard:'projectButton47'}):plan('home','ferry','Visit the shop boat for fixings and rope',{boat:'shop'});
  case 'wheel':return project47().driveWheel?plan('pinewatch','yard42','Give the wheel to Ben',{person:'ben',yard:'projectButton47'}):countDoubloons43()>=3?plan('home','ferry','Trade three doubloons for the brass wheel',{boat:'trader'}):plan('home','beach','Detect and dig for three pirate doubloons');
  case 'reed':return plan('reedhaven','photo19',routine.npcMet?.euan?'Photograph a heron at the wildlife hide':'Meet the photographer at the wildlife hide');
- case 'ember':return plan(q.island,q.activity,q.next,{yard:q.yard,craft:q.craft});
+ case 'ember':return q.activity==='yard42'&&pineWait273()?null:plan(q.island,q.activity,q.next,{yard:q.yard,craft:q.craft});
  default:return null;
  }}
 function storyTarget114(p=storyPlan114()){if(!p)return null;const island=island99(),travel=island!==p.island,button=(id,label=p.label)=>({id,label});
  if(screen==='game'){
   if(p.pocket&&!travel)return button('globalPack');
-  if(travel)return button('activity99-ferry','Travel to '+({home:islandLabel(),pinewatch:'Pinewatch',reedhaven:'Reedhaven'}[p.island]||'the next island'));
+  if(travel)return button('activity99-ferry','Travel to '+({home:islandLabel(),pinewatch:'Pinewatch',reedhaven:'Reedhaven',emberstone:'Emberstone'}[p.island]||'the next island'));
   if(p.boat&&!boatState(p.boat).active)return button('travelToggle71','Check the '+(p.boat==='shop'?'shop':'trader')+' boat’s next visit');
   if(p.person&&bubblePeople100().some(a=>a.id===p.person))return button('talk100-'+p.person);
   return button('activity99-'+p.activity);
@@ -6764,7 +6876,15 @@ function storyTarget114(p=storyPlan114()){if(!p)return null;const island=island9
  if(screen==='photo19'&&!travel&&p.quest==='reed-water125')return button('photoEuan19',waterwayState85().briefed?'Ask Euan to return to the waterway':'Ask Euan about the blocked waterway');
  if(screen==='photo19'&&!travel&&p.activity==='photo19')return button(photoSession19?'photoShutter19':'photoEuan19',p.label);
  if(screen==='beach'&&!travel&&p.activity==='beach')return null;
- if(screen==='dock'&&(travel||p.activity==='ferry')){if((p.boat==='ferry'||p.activity==='ferry')&&!ferryAvailable15())return button('dockPhone45','Dock phone');const service=p.boat==='shop'?'pip':p.boat==='trader'?'mara':'nell';return button(p.boat&&!boatState(p.boat).active?'travelToggle71':document.getElementById('service36-'+service)?'service36-'+service:'dockPhone45',p.label);}
+ if(screen==='dock'&&(travel||p.activity==='ferry')){
+  if(!travel&&['shop','trader'].includes(p.boat)){
+   const service=p.boat==='shop'?'pip':'mara';
+   if(dockCrew26().includes(service))return button('service36-'+service,p.label);
+   return button('travelToggle71','Check the '+p.boat+' boat’s next visit');
+  }
+  if(!ferryAvailable15())return button('dockPhone45','Dock phone');
+  return button('service36-nell',travel?'Ask Nat about the crossing.':p.label);
+ }
  const exits={house:'houseExit',workshop20:'workshopBack20',pineyard42:'yardBack42',dock:'dockBack15',woods:'woodsBack15',beach:'beachExit',pools:'poolExit',fishing:'leaveFishing',photo19:'photoBack19'};return exits[screen]?button(exits[screen],'Return to the island for your next story step'):null;
 }
 const storyPoint114=document.createElement('button');storyPoint114.id='storyPoint114';storyPoint114.className='hidden';storyPoint114.textContent='!';$('app').appendChild(storyPoint114);let markedStory114=null,storyAria114=null,storyDecorated114='';
@@ -6941,6 +7061,99 @@ function tips244(){
  if(opening45().pineOpen)notes.push(['Catching the ferry','Check the timetable at the dock. If you call Nat for a pickup, she takes an hour to arrive and waits another hour.']);
  return notes;
 }
+// Rebuild the page from current progress. No stored copy of a quest or island name.
+// A tiny harbour printed across the top of the journal.
+function coast323(){
+ let art='';
+ const r=(x,y,w,h,c)=>{art+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="#'+c+'"/>';};
+ r(0,0,160,28,'abdedd');r(0,17,160,11,'38969f');r(0,17,160,1,'f5f1cb');
+ r(31,4,9,7,'ffe494');r(32,3,7,9,'ffe494');
+ for(const [x,y] of [[8,5],[55,9],[109,3]]){
+  r(x,y,16,2,'fffbdb');r(x+4,y-2,7,2,'fffbdb');
+ }
+ for(let i=0;i<34;i++)r(i*37%159,18+i*7%10,i%4+2,1,i%3?'78c9bd':'f9eec2');
+ for(const [x,y] of [[-8,14],[117,16],[135,13]]){
+  r(x,y+4,44,2,'f3cd80');r(x+3,y+2,38,2,'719548');r(x+6,y,31,2,'a3c65a');
+ }
+ for(const [x,y] of [[5,2],[14,5],[22,8],[126,8],[150,1],[156,4]]){
+  r(x,y+8,2,5,'72422a');
+  for(let n=0;n<3;n++){
+   r(x-2-n,y+3*n+2,6+2*n,3,'225248');r(x-1-n,y+3*n+1,4+2*n,3,'337a55');r(x-1,y+3*n,2,2,'92b84c');
+  }
+ }
+ r(131,10,14,8,'643935');r(132,11,12,6,'ffdc99');r(141,4,2,6,'643935');
+ for(let i=0;i<6;i++){r(128+i,10-i,20-2*i,1,'783535');r(130+i,9-i,16-2*i,1,'d46339');}
+ r(136,13,4,5,'703f2b');
+ for(const x of [133,141])r(x,12,2,3,homecomingEnded163()?'fff877':'376374');
+ r(106,16,26,2,'864229');r(106,15,26,1,'ecad60');
+ for(const x of [107,117,127])r(x,14,2,7,'603f30');
+ r(62,21,37,2,'f9ffdf');r(70,18,32,3,'273b49');r(72,21,27,2,'912f27');r(73,21,24,1,'ec5138');
+ r(71,18,29,1,'fff4c5');r(75,11,16,7,'493439');r(76,12,14,6,'fff5d1');
+ for(let x=77;x<=87;x+=5)r(x,13,3,3,'255574');
+ r(74,10,18,2,'23516c');r(78,6,4,4,'39374b');r(78,7,4,1,'eb5336');r(88,4,1,6,'78452c');r(84,4,4,2,'eb5336');
+ return '<svg class="coast323" aria-hidden="true" viewBox="0 0 160 28" shape-rendering="crispEdges">'+art+'</svg>';
+}
+function progress323(items){
+ if(!items.length)return '';
+ return '<section class="ledger323">'+items.map(text=>{
+  const m=text.match(/^(.*?) · (\d+)(?:\/| of )(\d+)(?: needed| doubloons)?$/);
+  const bar=m&&Number(m[3])?'<span class="track323" aria-hidden="true"><i style="width:'+Math.min(100,100*m[2]/m[3])+'%"></i></span>':'';
+  const done=/ · (Delivered to|Ready for)/.test(text)||!!(m&&Number(m[2])>=Number(m[3]));
+  return '<div class="row323'+(done?' ready323':'')+'">'+htmlText(text)+bar+'</div>';
+ }).join('')+'</section>';
+}
+
+function journey322(){
+ const q=mainQuest97(),p=project47(),o=opening45(),s=pine46(),t=timber43(),past=[],items=[];
+ const fmt=list=>list.map(text=>'<p>'+htmlText(text)+'</p>').join('');
+ if(o.houseSeen)past.push('I came back to '+islandLabel()+'. The house still feels like theirs.');
+ if(ownRod73())past.push('I made a rod of my own. Now I catch myself watching for ripples.');
+ if(s.giftGiven)past.push('I took two fish across to Pinewatch for the neighbours.');
+ if(p.complete)past.push('We got the timber yard running again. Ben can hear Jamie singing over the saw.');
+ if(reedState19().introDone)past.push('Euan showed me how to wait for the heron.');
+ if(waterwayState85().claimed)past.push('The water’s running past the hide again.');
+ if(reedChapter125().repaired)past.push('I fixed the boards on the way to the field hut.');
+ if(springChapter127().restored)past.push('Water from the spring reaches the cottage again.');
+ if(stuartFriend128().visits)past.push('The visitor in the woods was Stuart.');
+ if(stuartFriend128().visits>=2)past.push('It was Stuart who left the groceries for me.');
+ if(coveInvited129())past.push('Stuart told me about the storm and the ferry that couldn’t stop.');
+ if(stuartRoute132())past.push('Nat can bring the ferry alongside Stuart’s landing again.');
+ if(homecomingMemory162())past.push(gatheringMemories162[homecomingMemory162()].line);
+ if(routine.visit317?.posted)past.push('Our Friday invitation is up in the clubhouse.');
+ if(['rod-find','rod-beach','rod-craft'].includes(q.id))items.push('Rod materials · '+rodStory73().found.length+'/3');
+ if(['fish','gift'].includes(q.id))items.push('Fish set aside · '+o.fish.length+'/2');
+ if(p.briefed&&!p.complete){
+  items.push('Community boards delivered · '+t.donated+'/10','Spare boards · '+t.boards+' · Logs · '+materialCount('timber'));
+  if(t.credit)items.push('Boards left in the loaded log · '+t.credit);
+  items.push('Rope and fixings · '+(p.jamieDelivered?'Delivered to Jamie':p.shopParts?'Ready for Jamie':'Shop boat · 18 coins'),
+   'Brass wheel · '+(p.benDelivered?'Delivered to Ben':p.driveWheel?'Ready for Ben':'Trader boat · '+countDoubloons43()+' of 3 doubloons'));
+  if(!p.shopParts&&!p.jamieDelivered)items.push('Coins · '+economy.coins+' · In the sale crate · '+total268(routine.crate268?.items||[]));
+ }
+ if(['reed-boards125','boards164','steps164'].includes(q.id))items.push('Spare boards · '+t.boards+' of 2 needed','Logs · '+materialCount('timber')+' · Boards left in the saw · '+t.credit);
+ if(q.id==='spring-work127')items.push('Loose stones cleared · '+springChapter127().cleared.length+'/3');
+ if(q.id==='landing164'){
+  const c=coveProgress129();
+  if(!c.secured)items.push('Landing checks · '+c.checked.length+'/'+coveFinds129.length,...coveFinds129.filter(a=>c.checked.includes(a.id)).map(a=>a.name+' · '+a.note));
+  else if(c.briefed)items.push('Channel checks · '+landingState131().readings.length+'/'+landingReadings131.length,...landingReadings131.filter(a=>landingState131().readings.includes(a.id)).map(a=>a.name+' · '+a.depth));
+ }
+ const plan=storyPlan114(),travel=plan&&plan.island!==island99()&&!onStuartIsland130()&&!activeStuartHome135()&&!inClubhouse134();
+ const destination=travel&&({home:islandLabel(),pinewatch:'Pinewatch',reedhaven:'Reedhaven',emberstone:'Emberstone'})[plan.island];
+ const route=[q.where,destination?'Next crossing · '+destination:''].filter(Boolean);
+ modal('My island story','<section class="page323">'+coast323()+'<h3>'+htmlText(q.title)+'</h3>'+fmt([q.next])+
+  (route.length?'<div class="route323">'+route.map(x=>'<span>'+htmlText(x)+'</span>').join('')+'</div>':'')+'</section>'+
+  progress323(items)+
+  (homeJournal291()?coveButton129('continue322','Continue the gathering'):'')+
+  (closingHere163()?coveButton129('entry322','Read my guestbook entry'):'')+
+  (['landing164','steps164'].includes(q.id)&&canVisitCove129()&&!landingState131().repaired?coveButton129('cove322','Open my landing notes'):'')+
+  (q.hint?'<details class="field180"><summary>A little hint</summary>'+fmt([q.hint])+'</details>':'')+
+  (past.length?'<details class="field180 history323"><summary>How I got here</summary>'+fmt(past.reverse())+'</details>':'')+
+  coveButton129('journalBack322','Back to journal'),islandLabel());
+ if(homeJournal291())bindNeighbour143('continue322',homeJournal291,()=>openGathering162(routine.gathering212||0,true));
+ if(closingHere163())bindNeighbour143('entry322',closingHere163,()=>openGatheringMemory162(inClubhouse134()));
+ if(['landing164','steps164'].includes(q.id)&&canVisitCove129()&&!landingState131().repaired)bindNeighbour143('cove322',canVisitCove129,openCoveNotes129);
+ bindNeighbour143('journalBack322',()=>!!profile,openFieldJournal13);
+}
+
 function recap244(){
  modal('Things I’ve learnt',tips244().map(([title,tip])=>'<details class="field180"><summary>'+htmlText(title)+'</summary><p>'+htmlText(tip)+'</p></details>').join('')+'<button class="action" id="tipsBack244">Back to journal</button>','ISLAND LIFE');
  $('tipsBack244').onclick=()=>openFieldJournal13();
@@ -6956,7 +7169,7 @@ openFieldJournal13=function(){if(!profile)return false;journalBrowsing77=false;c
  if(hasNotes100()){
  const n=surveyTotal299(),entry=['research100','Field notes',()=>n?'Euan · '+n+' coins ready':'Discoveries to share with Euan',()=>openResearch16()];
  if(n)rows.unshift(entry);else rows.push(entry);
-}rows.push(['tips244','Things I’ve learnt',()=> 'How to use my kit & journal',recap244]);modal('Your journal','<p class="mini-note">Tap a card in Island collection to see which islands to revisit.</p><div class="journal-grid77">'+rows.map(([id,title,detail])=>'<button id="journal77-'+id+'" class="journal-card77"><b>'+htmlText(id==='herbs'?'Herbs & gatherings':title)+'</b><small>'+htmlText(id==='people'?'Neighbours you have met':detail())+'</small></button>').join('')+'</div>','ISLAND LIFE');const owner=routine,slot=KEY,serial=modalSerial65;for(const[id,,,open]of rows)$('journal77-'+id).onclick=()=>{if(owner===routine&&slot===KEY&&serial===modalSerial65&&!document.hidden&&!$('modal').classList.contains('hidden')){journalBrowsing77=true;open();}};return true;};$('journal').onclick=()=>openFieldJournal13();
+}rows.unshift(['story322','My island story',()=>mainQuest97().title,journey322]);rows.push(['tips244','Things I’ve learnt',()=> 'How to use my kit & journal',recap244]);modal('Your journal','<p class="mini-note">Tap a card in Island collection to see which islands to revisit.</p><div class="journal-grid77">'+rows.map(([id,title,detail])=>'<button id="journal77-'+id+'" class="journal-card77">'+(id==='story322'?coast323():'')+'<b>'+htmlText(id==='herbs'?'Herbs & gatherings':title)+'</b><small>'+htmlText(id==='people'?'Neighbours you have met':detail())+'</small></button>').join('')+'</div>','ISLAND LIFE');const owner=routine,slot=KEY,serial=modalSerial65;for(const[id,,,open]of rows)$('journal77-'+id).onclick=()=>{if(owner===routine&&slot===KEY&&serial===modalSerial65&&!document.hidden&&!$('modal').classList.contains('hidden')){journalBrowsing77=true;open();}};return true;};$('journal').onclick=()=>openFieldJournal13();
 // Session-only cues are attached to uncovered objects, never their hidden positions.
 const findCues116=new WeakMap();
 function trackedFind116(i){if(!i||i.collected)return false;if(i.type in buriedKinds96)return !ownRod73()&&helpRod88().tracked&&!rodStory73().found.includes(buriedKinds96[i.type]);return trackedRequests().some(r=>r.kind==='lost'&&i.type==='key'&&r.status==='finding');}
@@ -7670,7 +7883,7 @@ mainQuest97 = function() {
  const quest=questReedBefore125();
  if(quest.id!=='ember'||reedChapter125().finished) return quest;
  const state=reedChapter125(), cleared=waterwayState85().cleared.length, boards=timber43().boards;
- if(!waterwayRestored85()) return {id:'reed-water125',title:'Reopen the reed path',next:waterwayState85().briefed?'Follow the ripples and lift the loose wood onto the bank.':'Ask Euan about the blocked waterway.',where:'Reedhaven · Waterway beside the hide',counts:'Loose wood: '+cleared+'/3',hint:waterwayState85().briefed?'Return to the waterway beside the hide. Leave the rooted reeds in place.':'The flooded path leads to Euan’s field hut. You can help without buying a camera.'};
+ if(!waterwayRestored85()) return {id:'reed-water125',title:'Reopen the reed path',next:waterwayState85().briefed?'Drag the loose wood onto the dry bank at the top right.':'Ask Euan about the blocked waterway.',where:'Reedhaven · Waterway beside the hide',counts:'Loose wood: '+cleared+'/3',hint:waterwayState85().briefed?'The minnows need a way upstream. Leave the reeds rooted.':'The flooded path leads to Euan’s field hut. You can help without buying a camera.'};
  if(!state.repaired) return {id:'reed-boards125',title:'Reopen the reed path',next:boards<boardwalkCost125?boardGoal208(boards):'Fit two boards where the path to the field hut is broken.',where:boards<boardwalkCost125?'Pinewatch timber yard':'Reedhaven boardwalk',counts:'Spare boards: '+boards+'/'+boardwalkCost125,hint:'Previously donated boards stay with the community project.'};
  return {id:'reed-hut125',title:'Reopen the reed path',next:'Walk the repaired path and meet Euan at the field hut.',where:'Reedhaven field hut',counts:'Boardwalk repaired',hint:''};
 };
@@ -7681,6 +7894,7 @@ storyPlan114=function() {
  const q=mainQuest97();
  if(q.id==='reed-water125') return {quest:q.id,island:'reedhaven',activity:'photo19',label:q.next};
  if(q.id==='reed-boards125') {
+  if(timber43().boards<boardwalkCost125&&!materialCount('timber')&&!timber43().credit&&pineWait273())return null;
   if(timber43().boards<boardwalkCost125) return {quest:q.id,island:'pinewatch',activity:'yard42',yard:materialCount('timber')||timber43().credit?'yardProject42':'yardChop97',label:q.next};
   return {quest:q.id,island:'reedhaven',activity:'reedBridge125',label:'Mend the boardwalk to the field hut'};
  }
@@ -7736,14 +7950,14 @@ loadRoutine=function(data) {
 };
 
 function fieldSpecies126(id) {
- return wetSpecies19.find(species=>species.id===id).name;
+ return name316(id)||meadow181[id]?.[0]||watch180[id]?.[0]||wetSpecies19.find(species=>species.id===id).name;
 }
 
 function fieldSighting126() {
  const island=island99(),site=fieldSites126[island];
  if(!site||!reedState19().camera||!reedState19().introDone) return null;
  const {minute}=calendar();
- if(minute<420||minute>=1140) return null;
+ if(minute>=120&&minute<420)return null;
  return site;
 }
 
@@ -7767,16 +7981,44 @@ function refreshFieldTap126() {
 }
 
 const views310={home:['Otter shore','Puffin point'],pinewatch:['River bend','Robin glade'],reedhaven:['Dragonfly pool','Duck pond'],emberstone:['Heron bank','Wagtail trail']};
+function night316(){const m=calendar().minute;return m>=1140||m<120;}
+function wild316(id){return Object.hasOwn(meadow181,id)||Object.hasOwn(watch180,id);}
+function wildlife316(p){
+ const t=p.age+(p.clock316||0);
+ return (p.wild316||[]).map(a=>{
+  let {id,x,y}=a;
+  const move=motion184(),lift=id==='dolphin180'?(move?Math.max(0,Math.sin(t*.88)):.75):1;
+  if(move&&meadow181[id]){
+   const [dx,dy]=roam184(id,t),[sx,sy]=roam184(id,p.clock316);
+   x+=dx-sx;y+=dy-sy;
+  }else if(move){
+   const [,,cx]=Object.values(watch180).find(v=>v[1]===p.field.island);
+   x=Math.round(x+(cx-x)*Math.min(1,p.age/2)+5*Math.sin(p.age*.7));
+   y+=Math.round(2*Math.sin(p.age*1.8));
+  }
+  return {id,x,y,field:true,lift,pose:move?Math.floor(t*1.6)%2:0,reveal312:lift>.38&&x>=28&&x<=484?1:0};
+ });
+}
+function wash316(g){g.save();g.fillStyle='#10265385';g.fillRect(0,0,W,H);g.restore();}
+function renderWild316(g,a){
+ g.save();const sea=a.id==='dolphin180',lift=a.lift??1;
+ if(sea){g.beginPath();g.rect(a.x-32,a.y-36,64,42);g.clip();}
+ const y=a.y+(sea?Math.round(25-32*lift):0);
+ if(!specimen280(g,a.id,a.x,y,46,.24*a.pose,false))sprite179(g,a.id,a.x,y,48,a.pose);
+ g.restore();
+ if(sea){g.fillStyle='#cef3da';g.fillRect(a.x-19,a.y+5,13,2);g.fillRect(a.x+1,a.y+7,17,2);}
+}
 function openFieldCamera126(initial310=0) {
  const site=fieldSighting126();
  if(!site||!freeMap99()||keyScene101||wakeAnimation||crossing13) return false;
+ const visitors=practice302?[]:[landVisitor181(),visitor180()].filter(Boolean);
  path=[];target=null;arrived=null;walking=false;
  $('arrival').classList.add('hidden');
  show('photo19');
  photoLoan19=false;
  photoDrag19=false;
  photoSession19={
-  age:0,still:0,aim:{x:Math.max(82,Math.min(W-82,site.x-20)),y:Math.max(90,Math.min(H-72,site.y-16))},lastShot:-10,
+  night316:night316(),wild316:visitors,clock316:clock,age:0,still:0,aim:{x:Math.max(82,Math.min(W-82,site.x-20)),y:Math.max(90,Math.min(H-72,site.y-16))},lastShot:-10,
   field:{owner:routine,slot:KEY,island:island99()}
  };
  $('photo19').classList.add('field-camera126');
@@ -7803,12 +8045,13 @@ function openFieldCamera126(initial310=0) {
 
 function liveFieldCamera126() {
  const field=photoSession19?.field;
- return !!field&&field.owner===routine&&field.slot===KEY&&field.island===island99()&&screen==='photo19'&&
+ return !!field&&field.owner===routine&&field.slot===KEY&&(photoSession19.cove316?field.island==='cove316':field.island===island99())&&screen==='photo19'&&
   reedState19().camera&&reedState19().introDone&&!document.hidden&&!checklistOpen&&!keyScene101&&!sleeping&&!wakeAnimation;
 }
 
 function fieldSubjects126() {
  if(!liveFieldCamera126()) return [];
+ if(photoSession19.cove316)return visitors316(photoSession19);
  const site=fieldSites126[photoSession19.field.island];
  const pos=site.species==='dragonfly'&&settings.ambient?dart304(photoSession19.age,site.x,site.y,.8):site;return [{id:site.species,x:pos.x,y:pos.y,pose:Math.floor(photoSession19.age/4)%2,field:true}];
 }
@@ -7833,7 +8076,9 @@ function fieldSnapshot126(g,photo,w,h) {
  g.save();
  g.scale(w/160,h/120);
  g.translate(-left,-top);
- drawFieldWildlife126(g,photo.island,{id:photo.species,x:photo.x,y:photo.y,pose:photo.pose});
+ if(photo.night316)wash316(g);
+ if(wild316(photo.species))renderWild316(g,{...photo,id:photo.species});
+ else drawFieldWildlife126(g,photo.island,{id:photo.species,x:photo.x,y:photo.y,pose:photo.pose});
  g.restore();
 }
 
@@ -7873,7 +8118,7 @@ const markersBefore126=drawGroundMarkers;
 drawGroundMarkers=function(t) {
  markersBefore126(t);
  const site=fieldSighting126();
- if(site&&screen==='game') drawFieldWildlife126(ctx,island99(),{id:site.species,x:site.x,y:site.y,pose:0});
+ if(site&&screen==='game'&&!night316()) drawFieldWildlife126(ctx,island99(),{id:site.species,x:site.x,y:site.y,pose:0});
 };
 
 const journalBefore126=journalRows116;
@@ -8043,8 +8288,10 @@ function springSupper127() {
  const invitation=state.supper?'There’s always a place for you at our table.':'The water’s reached the basin. Come and have supper before Mini decides to test how fast it fills again.';
  const beetText=state.shared?'The little beetroot bed outside is coming along nicely.':state.beet?'You brought a home-grown beetroot. We can roast it while we talk.':'If you fancy bringing something another time, you can set aside a beetroot from your vegetable plots at home.';
  modal(title,npcSpeech('mona',invitation)+'<p>'+beetText+'</p>'+
+  (state.supper&&!visitorState80().seen?'<button class="action gold" id="askBoat315">Ask Mini about the little boat</button>':'')+
   (!state.supper?'<button class="action gold" id="sitSpring127">Sit down to supper</button>':'')+
   (state.beet&&!state.shared?'<button class="action" id="shareSpring127">Roast the beetroot together</button>':''),'EMBERSTONE');
+ if(state.supper&&!visitorState80().seen)bindSpring127('askBoat315','cottage27',()=>{close();startDialogue15('mini',[supperTalk214()[0][1]]);exchange170(supperTalk214());return true;});
  if(!state.supper)bindSpring127('sitSpring127','cottage27',()=>finishSpringSupper127(false));
  if(state.beet&&!state.shared)bindSpring127('shareSpring127','cottage27',()=>finishSpringSupper127(true));
  return true;
@@ -8058,10 +8305,11 @@ function finishSpringSupper127(share) {
  if(share){state.beet=false;state.shared=true;}
  persist();
  modal(share?'A bowl to share':'Supper at the cottage',
-  (firstSupper&&routine.print283?heronCard283()+'<p>Mini lays your photograph beside her plate.</p>'+npcSpeech('mini','I drew a line on the basin where his knees would be. The water’s up to it already!'):'')+
+  (firstSupper&&routine.print283?heronCard283()+'<p>Mini props your photograph against the salt pot.</p>'+npcSpeech('mini','I drew a line on the basin where his knees would be. The water’s up to it already!'):'')+
+  (firstSupper?'<p><b>'+htmlText(profile.name)+'</b> · I kept thinking I’d forgotten something on the walk back.</p>'+npcSpeech('mini','The bucket?')+'<p><b>'+htmlText(profile.name)+'</b> · Aye. I got halfway down the path before I realised we could leave it behind.</p>':'')+
   npcSpeech('mini',share?'A beetroot you grew yourself! Gran, save some room. I want to try planting one.':'Will you hear that? The water running and nobody carrying a bucket.')+
   npcSpeech('mona',share?'We can put a little bed beside the basin. You can see how it’s coming along next time you visit.':'I hear it, love. And I noticed you put my chair by the fire. Thank you.')+
-  '<button class="action gold" id="finishSpring127">Back to the cottage</button>','EMBERSTONE');
+  '<button class="action gold" id="finishSpring127">'+(firstSupper&&!visitorState80().seen?'Stay for a chat':'Back to the cottage')+'</button>','EMBERSTONE');
  if(firstSupper&&routine.print283)printHeron283(routine.print283);
  bindSpring127('finishSpring127','cottage27',()=>{
   close();
@@ -8198,7 +8446,7 @@ function openSupperMemory127() {
  const state=springChapter127();
  if(!state.supper)return false;
  modal('Supper at the cottage','<p>The basin was full again when I went back to the cottage. Mini was listening to the water run while Mona sliced the bread.</p>'+
-  (state.shared?'<p>We roasted a beetroot from my garden. Next time I came by, Mini had started a little patch of her own by the basin.</p>':'')+
+  (state.shared?'<p>We roasted a beetroot from my garden. Mini wanted to grow some by the basin.</p>':'')+
   '<details class="field180"'+(!visitorState80().seen?' open':'')+'><summary>The little boat</summary>'+
   supperTalk214().map(([id,line])=>'<p><b>'+htmlText(id==='self'?profile.name:NPCS[id].name)+'</b> · '+htmlText(line)+'</p>').join('')+'</details>'+
   '<button class="action" id="leaveSpringMemory127">Back to journal</button>','MEMORIES');
@@ -8329,8 +8577,8 @@ function stuartPassages128(){
  const scene=visitorScene80;
  if(scene.visit128===2)return [
   {who:'visitor',text:'I brought two mugs. Your gran always did, even when she said she wanted a bit of peace.'},
-  {who:'self',text:'Do you always carry tea into the woods on the off chance?'},
-  {who:'visitor',text:'Only since your gran made me row across the bay three times in a straight line. She said I could have a cup when I stopped going round in circles.'},
+  {who:'self',text:'Is that my mug? The one with the chip in the rim?'},
+  {who:'visitor',text:'Aye. Your gran said you’d know it by feel. She was right.'},
   {who:'self',text:'It was you who filled the fridge, wasn’t it?'},
   {who:'visitor',text:'Depends. Did the eggs survive?'},
   {who:'self',text:'They did. Thank you, Stuart. It made that first morning feel a lot less lonely.'},
@@ -8340,24 +8588,23 @@ function stuartPassages128(){
   ...(opening45().first284?[
    {who:'self',text:'There were two cups drying by the sink. Who came over with you?'},
    {who:'visitor',text:'Just me. Yours was the second. I’d poured it before I remembered Nat wasn’t bringing you till morning.'},
-   {who:'self',text:opening45().first284==='chest'?'I unpacked as soon as I got in. I think it was seeing those two cups.':'I hadn’t even unpacked and there you were, making me tea.'}
+   {who:'self',text:opening45().first284==='chest'?'I unpacked as soon as I got in. I think it was seeing those two cups.':'I hadn’t even unpacked and somebody had already saved me a seat.'}
   ]:[]),
-  {who:'self',text:'Fancy another cup here tomorrow?'},
-  {who:'visitor',text:'Depends. Is that an invitation?'},
-  {who:'self',text:'It is. I’ll bring something to eat.'},
-  ...(!opening45().first284?[{who:'self',text:'Well, it was lovely of you. You made me feel welcome.'}]:[]),
+  {who:'narrator',text:'You run your thumb along the little nick in the rim.'},
+  {who:'self',text:'I used to turn it round so Gran wouldn’t see the chip. I thought she’d chuck it out.'},
+  {who:'visitor',text:'She made me wrap that one in a tea towel for the crossing.'},
+  {who:'self',text:'I’m glad you kept it.'},
   {who:'narrator',text:'Stuart takes a sip of his tea.'},
   {who:'visitor',text:'You know, most folk would have just eaten the eggs.'},
-  {who:'self',text:'I saved a couple. You make a good neighbour, Stuart.'},
-  {who:'narrator',text:'Stuart smiles into his mug.'},
-  {who:'visitor',text:'Oh, thanks, '+profile.name+'!'},
+  {who:'self',text:'Well, I saved a couple. How about egg sandwiches tomorrow?'},
+  {who:'visitor',text:'Oh, thanks, '+profile.name+'! I’ll bring the tea.'},
   {who:'visitor',text:'Your grandad used to take two chairs down to our hall every Friday. One for him and one for whoever came in on their own.'},
   {who:'self',text:'So that’s where you got the two mugs from.'},
-  {who:'visitor',text:'Aye. Much easier to row with. I’ll bring the tea next time if you bring sandwiches.'}
+  {who:'visitor',text:'Aye. Much easier to row with.'}
  ];
  if(scene.visit128===3)return [
   {who:'self',text:'Egg sandwiches. I thought you’d like to know how they turned out.'},
-  {who:'visitor',text:'Gladly. Mind if I sit here a while? It’s quiet enough on my island. It’s nice to be somewhere I can talk to somebody.'},
+  {who:'visitor',text:'You cut them into triangles. Your gran reckoned you got more that way.'},
   ...(storiesById232[routine.firstStory232]?[{who:'visitor',text:storiesById232[routine.firstStory232].later}]:[]),
   {who:'visitor',text:'My wee boat fits in the sheltered cove at home. Nat’s ferry needs a proper landing. Ours hasn’t been safe since the storm.'},
   {who:'self',text:'What happened to Fridays at the hall?'},
@@ -8566,7 +8813,7 @@ function paintCove129(markers=true){
 }
 function coveLead310(){
  const state=coveProgress129();
- if(stuartRoute132())return 'There’s a scuff on the new step where Nat put her boot the day the ferry came back.';
+ if(stuartRoute132())return seenCove315().length===3?'Stuart looks through your notes on the cove. “I’ve lived here years and I still stop to watch that little fin.”':'There’s a scuff on the new step where Nat put her boot the day the ferry came back. Stuart points out to sea. “Have you spotted the fin yet?”';
  if(landingState131().repaired)return 'Stuart tests the step once more. “Let’s row back and ask Nat to bring the ferry round.”';
  if(!state.briefed)return '“Will you come and tell Nat about the ledge with me?” Stuart asks. “We’ll find her at your dock.”';
  if(!chartedLanding131())return '“Best head back to your dock,” Stuart says. “Nat needs to finish marking the deep water on her chart.”';
@@ -8603,7 +8850,7 @@ function openCove129(message='',focus=false){
  if(ready&&!state.secured)$('secureCove129').onclick=()=>{
   if(!live()||state.secured)return false;
   state.secured=true;persist();
-  return openCove129('You keep the line taut while Stuart makes it fast. He gives the skiff a shove and it swings clear of the ledge. “That’s where I’ll leave her from now on. Let’s row back and tell Nat about that ledge.”',true);
+  return openCove129('You keep the line taut while Stuart makes it fast. He gives the skiff a shove and it swings clear of the ledge. “That’s her safe. Keep an eye on the water while I coil the rope. Sometimes there’s a little fin just past the rocks. Then we’ll row back and tell Nat about that ledge.”',true);
  };
  $('leaveCove129').onclick=()=>{if(!live())return false;close();return true;};
  // The 2D canvas is normally ready before a player reaches the trip. Repaint on a late asset load.
@@ -8695,6 +8942,7 @@ show=function(id){
   close();
  }
  const result=beforeStuartShow130(id);
+ if(id==='stuartIsland130')$('camera316').hidden=!!stuartOuting130?.tour||!reedState19().camera||!reedState19().introDone;
  for(const room of stuartScreens134)$(room).classList.toggle('hidden',id!==room);
  return result;
 };
@@ -8787,10 +9035,139 @@ function bindStuartClose130(id){
  $(id).onclick=()=>{if((canSurvey130()||clubhouseFree134())&&serial===modalSerial65)close();};
 }
 
+// Shore visitors share the same calendar as the island they visit.
+const guests315={pinewatch:'seal180',emberstone:'seal180',home:'dolphin180'};
+const coveLife315=[
+ ['Oystercatcher','It turned a shell over twice with that long orange bill. Stuart reckons it has stronger opinions about lunch than he does.',[
+ '           kkkkk','          ksssskk','          kskrysk','          kskksskoooorr','          ksssskk','       kkkksssssk','     kksssddssssk','  kkksscccssddswk',' kddsswwwwdsswwck','kkkddsssskdwwwwk','   kkkkcwwwwcck','       kkpppkk','        r  r','        p  p','       rr  rr']],
+ ['Black guillemot','I could follow the white patch on its wing almost until it disappeared under the water. It came up a good way from where I was looking.',[
+ '          kkkk','         ksssdkk','         kswkskkk','         kdssskkkkk','        kkssssk','   kkkkkdsdsdsk','  kssdddddssssk',' kkdcwwwccdssdk','kkdswwwwcdssdk','kssddccddssdk',' kkddddddddk','   kkkkkkkk','   tcccttttwwtt']],
+ ['Harbour porpoise','A small triangular fin, then a soft puff. For a moment I thought Stuart had put the kettle on in the boat.',[
+ '           kk','          kdk','         kssk','       kksssdk','     kkssssssdkk','   kkssccccssssdkk','  kssccwwcccsssssdk',' kssccwwwwwccssskksk','ksccwwccccwwwccsssdk','kccwwwwwwwwwwwwccck','twwttccwwttwwwwtttt','   tt    tt   tt']]
+];
+// Camera visits borrow the outing, including its homeward boat, until the player returns.
+const ids316=['oyster316','guillemot316','porpoise316'];
+function name316(id){return coveLife315[ids316.indexOf(id)]?.[0];}
+function openLens316(test=false){
+ if(test?!practice302:!canSurvey130()||stuartOuting130.tour||scenePath15.length||sceneTarget15||!$('modal').classList.contains('hidden'))return false;
+ if(!reedState19().camera||!reedState19().introDone||!stuartIslandArt130.ready15)return false;
+ const trip={outing:stuartOuting130,actor:{...sceneActor15},start:clock,owner:routine,slot:KEY,test};
+ close();show('photo19');photoLoan19=false;photoDrag19=false;
+ photoSession19={age:0,lastShot:-10,still:0,aim:{x:256,y:395},cove316:trip,field:{owner:routine,slot:KEY,island:'cove316'}};
+ $('photo19').classList.add('field-camera126');$('view305').textContent='Stuart’s cove';
+ $('swap305').hidden=!test;$('photoEuan19').disabled=true;$('photoShutter19').disabled=false;
+ $('photoHint19').textContent='Watch the shoreline. Drag the frame, then lift your finger.';
+ if(test){
+  let i=-1;
+  const aim=()=>{
+   const p=photoSession19;if(p?.cove316!==trip||!liveFieldCamera126())return;
+   i=(i+1)%3;p.age=0;trip.start=2;p.still=0;p.shot304=null;p.lastShot=-10;
+   const a=sightings315(2)[i];
+   p.aim={x:Math.max(82,Math.min(430,a.x)),y:a.y};
+   $('view305').textContent=coveLife315[i][0];$('swap305').textContent='Next species';
+  };
+  $('swap305').onclick=aim;aim();
+ }else $('swap305').onclick=null;
+ return true;
+}
+$('camera316').onclick=()=>{if(scenePath15.length||sceneTarget15)return notify('Stop walking to steady the camera.');return openLens316();};
+function leaveLens316(){
+ const trip=photoSession19?.cove316;
+ if(!trip||trip.owner!==routine||trip.slot!==KEY||screen!=='photo19')return false;
+ close();photoSession19=null;photoDrag19=false;photoLoan19=false;
+ if(trip.test){show('game');return true;}
+ stuartOuting130=trip.outing;show('stuartIsland130');Object.assign(sceneActor15,trip.actor);
+ scenePath15=[];sceneTarget15=null;
+ resizeScene($('stuartIslandCanvas130'),$('stuartIslandWrap130'));paintStuartIsland130(clock);
+ return true;
+}
+function visitors316(p){
+ if(!liveFieldCamera126())return [];
+ return sightings315(p.cove316.start+p.age).map((a,i)=>({...a,id:ids316[i],field:true,pose:a.bob||0,reveal312:(a.lift??1)>.45?1:0}));
+}
+function drawCove316(g,a){
+ coveSprite315(g,ids316.indexOf(a.id),a.x,a.y,2,a.pose,a.lift);
+}
+function print316(g,p,w,h){
+ g.save();g.imageSmoothingEnabled=false;
+ g.beginPath();g.rect(0,0,w,h);g.clip();g.scale(w/160,h/120);
+ g.translate(80-p.aimX,60-p.aimY);
+ if(stuartIslandArt130.ready15)g.drawImage(stuartIslandArt130,0,0,W,H);
+ else{g.fillStyle='#216987';g.fillRect(0,0,W,H);}
+ drawCove316(g,{...p,id:p.species});g.restore();
+}
+function keepCove316(p){
+ const f=p.shot304,a=f?.subject;
+ if(!liveFieldCamera126()||!a||!(p.cove316?ids316.includes(a.id):wild316(a.id))||f.age!==p.age||p.lastShot===p.age)return false;
+ p.lastShot=p.age;
+ const photo={species:a.id,island:p.field.island,night316:!!p.night316,aimX:f.x,aimY:f.y,x:a.x,y:a.y,pose:a.pose,lift:a.lift??1,quality:p.still>=3?2:1,day:calendar().day};
+ record313(photo);const i=ids316.indexOf(a.id),seen=seenCove315();
+ if(p.cove316){if(!seen.includes(i))seen.push(i);}
+ else{noteCreature48(a.id);record266(a.id);}
+ persist();playFX('drop');p.shot304=null;
+ modal(fieldSpecies126(a.id),'<canvas class="photo-print19" id="photoResult19" width="320" height="240"></canvas><p>Saved in your wildlife album.'+(p.cove316?' Cove notes · '+seen.length+' / 3':' Discovery recorded.')+'</p>'+coveButton129('photoAgain19','Keep watching')+coveButton129('photoAlbumResult19','Album'),destinationName19(p.field.island));
+ const g=$('photoResult19').getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(p.print304,0,0,320,240);
+ bindNeighbour143('photoAgain19',liveFieldCamera126,close);
+ bindNeighbour143('photoAlbumResult19',liveFieldCamera126,()=>openPhotoAlbum19());
+ return true;
+}
+
+function sightings315(t){
+ const u=motion184()?t:4;
+ const wave=Math.sin(u*.9);
+ return [{x:387+Math.round(Math.sin(u*.6)*6),y:569,bob:Math.sin(3*u)>0?1:0},
+ {x:61+Math.round(Math.sin(u*.27)*21),y:614+Math.round(wave*3),bob:0},
+ {x:420+Math.round(Math.sin(u*.36)*36),y:688,bob:0,lift:motion184()?Math.max(0,Math.sin(u*.68)):.95}];
+}
+function coveSprite315(g,i,x,y,scale,bob=0,lift=1){
+ const inks={k:'#251e2b',s:'#35465b',d:'#1b2c40',w:'#fff6d9',c:'#9bb7c4',o:'#ff9c31',r:'#d44733',p:'#f4997f',y:'#ffe579',t:'#7cdae3'};
+ const rows=coveLife315[i][2];
+ g.save();g.translate(Math.round(x),Math.round(y));g.scale(scale,scale);
+ if(i){g.fillStyle='#b5eeec';g.fillRect(-11,5,7,1);g.fillRect(3,6,9,1);g.fillRect(-4,7,5,1);}
+ if(i===2){g.beginPath();g.rect(-16,-12,32,17);g.clip();g.translate(0,Math.round((1-lift)*12));}
+ rows.forEach((line,j)=>{for(let k=0;k<line.length;k++){
+  const colour=inks[line[k]];if(!colour)continue;
+  g.fillStyle=colour;g.fillRect(k-10,j-7+(j<11?bob:0),1,1);
+ }});
+ g.restore();
+}
+function seenCove315(){return stuartOuting130?.tour?(stuartOuting130.practice315||=[]):(routine.coveLife315||=[]);}
+function viewCove315(i=-1){
+ const seen=seenCove315();
+ const shots=ids316.map(id=>albumItems183().filter(a=>a.photo.species===id).length);
+ const cards=coveLife315.map(([name,words],j)=>seen.includes(j)?
+ '<section class="field180"><canvas width="144" height="96" id="coveArt315-'+j+'" style="display:block;margin:auto"></canvas><b>'+name+'</b><p>'+words+'</p>'+(shots[j]?coveButton129('shots316-'+j,'View photos · '+shots[j]):'')+'</section>':
+ '<p>◇ A sighting still to record</p>');
+ modal(i<0?'Stuart’s cove':coveLife315[i][0],(i<0?cards.join(''):cards[i])+coveButton129('closeCove315',i<0?'Back to journal':'Back to the cove'),'COVE NOTES · '+seen.length+' / 3');
+ for(const id of seen)if(i<0||i===id)coveSprite315($('coveArt315-'+id).getContext('2d'),id,72,45,5);
+ for(const id of seen)if(shots[id]&&(i<0||i===id))bindNeighbour143('shots316-'+id,()=>true,()=>sheet316(ids316[id]));
+ bindNeighbour143('closeCove315',()=>true,i<0?openFieldJournal13:close);
+}
+function observeCove315(x,y){
+ if(!canSurvey130()||!$('modal').classList.contains('hidden')||scenePath15.length||sceneTarget15)return false;
+ const i=sightings315(clock).findIndex(a=>(a.lift??1)>.15&&Math.hypot(x-a.x,y-a.y)<32);
+ if(i<0)return false;
+ const seen=seenCove315();
+ if(!seen.includes(i)){seen.push(i);if(!stuartOuting130.tour)persist();playFX('drop');}
+ viewCove315(i);return true;
+}
+const loadCove315=loadRoutine;
+loadRoutine=function(d){
+ loadCove315(d);
+ routine.coveLife315=Array.isArray(d?.coveLife315)?[...new Set(d.coveLife315.filter(v=>[0,1,2].includes(v)))]:[];
+};
+const journalCove315=journalRows116;
+journalRows116=function(){
+ const rows=journalCove315();
+ if(routine.coveLife315?.length||stuartRoute132())rows.push(['coveLife315','Stuart’s cove · Wildlife',()=>seenCove315().length+' / 3 sightings',()=>viewCove315()]);
+ return rows;
+};
+
 function paintStuartIsland130(t){
  const g=$('stuartIslandCanvas130').getContext('2d');
  g.imageSmoothingEnabled=false;
  g.drawImage(stuartIslandArt130,0,0,512,768);
+ sightings315(t).forEach((a,i)=>coveSprite315(g,i,a.x,a.y,2,a.bob,a.lift));
  if(landingState131().repaired)drawLandingBoards131(g,216,646,1);
  if(neighbourProjects151().lantern){
   drawHouseProp63(g,'lantern',233,633,10,20);
@@ -8806,6 +9183,7 @@ function paintStuartIsland130(t){
 $('stuartIslandCanvas130').addEventListener('pointerdown',e=>{
  if(!canSurvey130()||!$('modal').classList.contains('hidden')||e.button!==0)return;
  const rect=e.currentTarget.getBoundingClientRect(),x=(e.clientX-rect.left)/rect.width*512,y=(e.clientY-rect.top)/rect.height*768;
+ if(observeCove315(x,y))return;
  const mark=stuartIslandTargets130.find(p=>Math.hypot(x-p.x,y-p.y)<24||p.hit&&x>=p.hit[0]&&y>=p.hit[1]&&x<=p.hit[2]&&y<=p.hit[3]);
  if(mark)moveLocal15(mark.id);
  else if(localStand15(x,y)){sceneTarget15=null;scenePath15=localRoute15(x,y);}
@@ -9244,7 +9622,19 @@ function paintClubhouseObject134(g,p){
   g.fillRect(233,333,8,1);g.fillRect(247,335,8,1);
   supperBowls137(g);
  }
- if(p.id==='notice')room205(g,'notice',332,205);
+ if(p.id==='notice'){
+  room205(g,'notice',332,205);
+  if(routine.visit317?.posted){
+   g.save();g.translate(360,217);g.scale(2,2);
+   const r=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h);};
+   r(1,1,13,15,'#482634');r(0,0,13,15,'#ffefbf');r(5,-1,3,3,'#bb4740');
+   if(routine.visit317.plan==='tea'){
+    for(let i=0;i<8;i++)r(2,4+i,i+1,1,'#e2a345');
+    r(2,10,8,1,'#297769');r(2,12,9,1,'#87422a');
+   }else for(let i=0;i<5;i++)for(let j=0;j<5;j++)r(2+i*2,4+j*2,(i+j)%4?1:2,(i+j)%4?1:2,'#174747');
+   g.restore();
+  }
+ }
 }
 function paintClubhouse134(t){
  const g=$('clubhouseCanvas134').getContext('2d');
@@ -9545,12 +9935,15 @@ function talkClubhouseGuest136(){
  const guest=clubhouseVisitor136();
  if(!guest)return false;
  const built=welcomeBenchBuilt136();
+ const friday=routine.visit317?.posted?voice317(guest==='jamie'?'Jamie':'Nat',routine.visit317.plan==='tea'?
+  (guest==='jamie'?'Ben marked out the sandwiches with his ruler on Friday. I’ve never seen anyone take lunch so seriously.':'I put my name down for three triangles. Somebody’s written “one sandwich short of a square” underneath.'):
+  (guest==='jamie'?'I’m bringing a rubber next Friday. Ben does the crossword in capitals and he presses awfully hard.':'Six letters. A regular caller at the islands. I got Stuart to put that one in himself.')):'';
  const speech=guest==='jamie'?
   '<p>'+htmlText(built?'“That’ll hold,” Jamie says, giving the bench a tap. “I’ll tell Ben there’s a seat at the top of the hill now.”':
    '“Fine room, this,” Jamie says. “That last bit of path fairly gets the legs, though. A seat by the door would go down well.”')+'</p>':
   npcSpeech('nell',built?'That bench has already earned its keep. I had a cup of tea there while Stuart told me who’d fitted it.':
    'I make it up the hill in time for tea, most days. Leave a bit of room by the door if you put a bench in.');
- modal(guest==='jamie'?'Jamie’s visit':'Nat’s visit',speech+coveButton129('tea206',guest==='jamie'?'Did Ben come up with you?':'Tea before you sail?')+coveButton129('guestBack136','Back to the room'),'THE CLUBHOUSE');
+ modal(guest==='jamie'?'Jamie’s visit':'Nat’s visit',speech+friday+coveButton129('tea206',guest==='jamie'?'Did Ben come up with you?':'Tea before you sail?')+coveButton129('guestBack136','Back to the room'),'THE CLUBHOUSE');
  const live=clubhouseActionLive136();
  $('tea206').onclick=()=>{
   if(!live()||clubhouseVisitor136()!==guest)return false;
@@ -10123,10 +10516,43 @@ const follow297={
  mini:['What’s the second one for?','You’re meant to come with me. I thought you’d have guessed by now.','How did you work out what was growing?'],
  mona:['Does Mini usually stay for tea?','She’ll tell you she’s just passing. I put two bowls out anyway.','Did she ever make it up there?']
 };
+// A local conversation changes once the service is running and again after the gathering.
+function news321(id){
+ if(!knownFriend140(id))return null;
+ if(homecomingEnded163()){
+  const after={
+   nell:['How’s the Friday run?','Have you had a quiet crossing since the gathering?','Once. I thought everyone was asleep. Turns out they were trying to hear the end of a story from the back row.','Did you hear how it ended?','No. I had to go and park the boat.'],
+   jamie:['Is the hall table still level?','Did Ben ever stop checking that table?','Aye. He put his tea down and it stayed put.','Sounds promising.','Then he made me sit at the other end in case I was holding it down.'],
+   ben:['How did the table fare?','Has that long table survived us all?','There’s a wee ring where somebody set a hot mug down.','You could sand it out.','I could. First mark on the first night, though. I think I’ll leave it.'],
+   euan:['Who took your place behind the camera?','How did you get into our photograph so quickly?','I practised the run three times before anyone arrived.','And you still only just made it?','Someone pulled out a chair for me. I hadn’t allowed for that.'],
+   mini:['What would you change next time?','If we had everyone back at the hall, what would you do differently?','Put little cards on the chairs.','So everyone knows where to sit?','So we know whose coat is underneath us.'],
+   mona:['How much tea for a hall full of people?','How do you know how much tea to make for everyone?','I ask Mini to count the cups. Then I put another pot on.','For the late arrivals?','For the folk doing the washing up. They never get a hot cup the first time round.'],
+   stuart:['What did you do when everyone left?','Did you get home very late that night?','I went back in to turn off the lights. Somebody had left a scarf on a chair.','Do you know whose it is?','No. But I caught myself thinking, “I’ll ask them next week.” It’s been a while since I could say that.']
+  };
+  return after[id];
+ }
+ if(stuartRoute132()&&id==='nell')return ['How was the new landing?','Could you feel the difference coming alongside?','Aye. First time in ages I could get a line round the post without leaning halfway over the rail.','What’s your next delivery?',homecomingStage160()?'Cups. Stuart says he’s got plenty. I’ve seen what he calls plenty.':'Have a look at the clubhouse noticeboard. I’ve left something there for you.'];
+ if(stuartRoute132()&&id==='stuart')return ['Can you hear the ferry from here?','Did you hear Nat coming in?','I’d forgotten how loud that horn is. Rattled every spoon in the drawer.','Do you want me to ask her to give it a rest?','Don’t you dare.'];
+ if(project47().complete&&id==='ben')return ['How’s the new wheel?','Is that brass wheel earning its keep?','Come and listen.','I can barely hear it.','Exactly. I can hear Jamie singing again. Might loosen it a touch.'];
+ if(project47().complete&&id==='jamie')return ['Where are the boards going?','Who gets the first load out of the yard?','We keep a few back for repairs. One bad step and a whole path’s out of use.','Can I put some aside as well?','Aye. Anything you saw now is yours unless you offer it up.'];
+ if(reedChapter125().repaired&&id==='euan')return ['How’s the boardwalk holding up?','Have you been across the new boards with your camera?','Every morning. First day there was a perfect line of wet footprints right down the middle.','Did you find out whose?','Mine. I’d walked across to put the camera down.'];
+ if(springChapter127().restored&&id==='mini')return ['Is the water still running?','Have you checked the channel today?','I floated a leaf down it. It went so fast I had to run.','Did you catch it?','Gran did. In her washing.'];
+ if(springChapter127().restored&&id==='mona')return ['How’s the basin?','Does the basin fill up properly now?','Right to the lip. I still find myself picking up the bucket to go for water.','What do you do with it now?','I’ve planted mint in it. That should stop me.'];
+ return null;
+}
+function localChat321(id,here,back){
+ const lines=news321(id);
+ if(!lines||!here())return false;
+ const [title,...words]=lines;
+ modal(title,words.map((t,i)=>voice317(i%2?friends143[id].name:profile.name,t)).join('')+coveButton129('return321','Back to topics'),'NEIGHBOURS');
+ bindNeighbour143('return321',here,()=>showFriendTalk143(id,here,back));
+ return true;
+}
 function showFriendTalk143(id,here,back){
  if(!knownFriend140(id)||!here())return false;
  const friend=friends143[id],state=friendState143(id),pack=inventoryStock('pack');
  const available=Object.entries(friend.topics).filter(([key])=>id!=='nell'||!['visitor','tea'].includes(key)||key===routine.natMemory224).filter(([key])=>key!=='story'||friendStars140(id)>=3);
+ const news=news321(id);
  const canGift=state.heard.includes(favouriteTopics143[id])&&!state.gifted&&pack[friend.gift]>0;
  modal('A chat with '+friend.name,'<span hidden id="chat296"></span>'+
   (id==='euan'&&list281(true).length?coveButton129('share281','Show a favourite from my journal'):'')+
@@ -10136,8 +10562,10 @@ function showFriendTalk143(id,here,back){
   topics269(id).map(([key,[,,title]])=>coveButton129('post269-'+key,title)).join('')+
   later225(id).map(([from,[,,title]])=>coveButton129('later225-'+from,title)).join('')+
   (id==='nell'&&!routine.natMemory224?coveButton129('wellies224','Those yellow wellies…'):'')+
+  (news?coveButton129('local321',news[0]):'')+
   available.map(([key,[title]])=>coveButton129('friendTopic143-'+key,questions297[id]?.[key]||title)).join('')+
   (canGift?coveButton129('giveFriend143','Give '+foodTypes[friend.gift].name.toLowerCase()):''),'NEIGHBOURS');
+ if(news)bindNeighbour143('local321',here,()=>localChat321(id,here,back));
  if(id==='euan'&&list281(true).length)bindNeighbour143('share281',here,()=>share281(here,back));
  if(seatOffer226(id))bindNeighbour143('seat226',here,()=>seatChat226(id,here,back));
  if(fareTalk277(id))bindNeighbour143('cup277',()=>here()&&fareTalk277(id),()=>fareChat277(here,back));
@@ -10279,6 +10707,29 @@ function cottageStory203(topic){
  modal(fridge?'Six books and no breakfast':'Two chairs by the door',lines.map(([who,line])=>'<p><b>'+htmlText(who)+'</b><br>'+htmlText(line)+'</p>').join('')+coveButton129('back203','Back to Stuart'),'STUART’S HOUSE');
  bindNeighbour143('back203',stuartHomeFree135,talkStuartHome140);return true;
 }
+function knowsTune320(){return !!routine.family193?.includes('song');}
+function tuneHere320(){return stuartHomeFree135()&&knowsTune320();}
+const verses320={
+ whistle:['I’ll whistle the first bit.','That’s it. She’d whistle that through the serving hatch when he was taking too long to tune up.','I whistled the opening bars. Stuart came in a whole verse early.'],
+ beat:['Was it two taps on the table?','Two on the table, one on the side of her cup. He could hear it right across the hall.','Two taps on the table and one on a cup. Gran’s way of counting Grandad in.']
+};
+function tune320(){
+ if(!tuneHere320())return false;
+ const me=t=>voice317(profile.name,t),him=t=>voice317('Stuart',t),key=routine.tune320;
+ const intro=me('I found Grandad’s set list. He’s written “For my girl” beside the last one.')+
+ him('He’d say, “This is for the love of my life.” And your gran would stand up and take a bow before he’d even played a note.');
+ modal('One more verse',intro+(key?
+ me(verses320[key][0])+him(verses320[key][1])+narration216(verses320[key][2])+
+ me('Did they ever get through it without laughing?')+him('Once. Then she kissed him halfway through the last line and we had to finish it for him.'):
+ Object.entries(verses320).map(([id,[text]])=>coveButton129('verse320-'+id,text)).join(''))+
+ coveButton129('back320','Back to Stuart'),'AT THE KITCHEN TABLE');
+ if(!key)for(const id of Object.keys(verses320))bindNeighbour143('verse320-'+id,tuneHere320,()=>{
+  if(routine.tune320)return false;
+  routine.tune320=id;persist();return tune320();
+ });
+ bindNeighbour143('back320',tuneHere320,talkStuartHome140);
+ return true;
+}
 function talkStuartHome140(){
  if(!stuartHomeFree135())return false;
  modal('A word with Stuart','<p>'+htmlText(homecomingEnded163()?'“I hung Euan’s photograph where the afternoon light hits it,” Stuart says. “Your gran would have told us all to stand a bit straighter.”':'“It’s good to see you,” Stuart says. “I’ve got the kettle on, if you’re staying a while.”')+'</p>'+
@@ -10286,6 +10737,10 @@ function talkStuartHome140(){
   (canSit222()?coveButton129('sit222',calendar().hour<12?'Stay for breakfast':'Stay for tea'):'')+
   coveButton129('fridge203',stuartFriend128().tea215?'Your first morning here':'Who filled my fridge?')+coveButton129('hall203','Tell me about the hall')+
   coveButton129('stuartTalkBack140','Back to the room'),'STUART’S HOUSE');
+ if(tuneHere320()){
+  $('modalBody').insertAdjacentHTML('afterbegin',coveButton129('tune320',routine.tune320?'One more verse':'Ask about Grandad’s song'));
+  bindNeighbour143('tune320',tuneHere320,tune320);
+ }
  catchUp235();
  if(streamHome228())bindNeighbour143('story228',streamHome228,tell228);
  if(canSit222())bindNeighbour143('sit222',canSit222,openMorning222);
@@ -10509,8 +10964,9 @@ const saveDownloadSlots151=[
  {key:'archipelago-story-test-v45',id:'downloadStory151',label:'Download Story test save',filename:'Archipelago-Story-test-save.json'}
 ];
 function downloadSlot151(slot){
- if(slot.key===KEY&&profile)persist();
- const raw=localStorage.getItem(slot.key);
+ if(practice302)return false;
+ let raw;
+ try{raw=backup324(slot);}catch{notify("Could not prepare the backup. Keep the game open.");return false;}
  if(!raw)return false;
  const url=URL.createObjectURL(new Blob([raw],{type:'application/json'}));
  const link=document.createElement('a');
@@ -11074,7 +11530,7 @@ function openGathering162(beat,journal=false){
   narration216(welcome230(evening))+
   (evening.button266?narration216('Nat unfolds a drawing of a scallop shell. Beside it sits a little pile of pennies.')+line('nell','I can still hear her counting out the bus fare. There was always just enough left for us to share a bag of chips.'):'')+
   next('Take a seat'),
-  ()=>line('stuart','Your gran and grandad are in this one. There, by the window. Your gran used to tell me about the things you’d make at their kitchen table.')+
+  ()=>narration216('Stuart slides an old photograph across the table.')+line('stuart','Your gran and grandad are in this one. There, by the window. Your gran used to tell me about the things you’d make at their kitchen table.')+
   (stuartFriend128().tea215?
    line('self','Stuart! I’ve saved you a seat.')+
    line('stuart','Oh, thanks '+profile.name+'!')+
@@ -11094,6 +11550,7 @@ function openGathering162(beat,journal=false){
   (seat230(evening)?narration216(seat230(evening)):'')+
   (cargo278(evening)?narration216(cargo278(evening)):'')+
   (opening45().first284&&!routine.family193?.includes('sea')?'':line('self',routine.family193?.includes('sea')?'Gran used to leave the kitchen light on for anyone coming home late. I saw it in every window on the way over here.':'When I stepped off the ferry, I wanted a bit of peace and quiet. Look at me now, counting chairs to make sure everyone’s here.'))+
+  (stuartFriend128().visits>=2?narration216('Stuart turns the chipped side of your mug away from you. He does it without looking.'):'' )+
   next('Call everyone over for a photograph'),
   ()=>'<p>Euan props the camera on the shelf. He gets back to the table in time for the flash, though only just.</p>'+
   line('stuart','Put the new one next to the old one, will you? I think they’d have liked that.')+
@@ -11101,12 +11558,16 @@ function openGathering162(beat,journal=false){
   (routine.project47?.complete?line('jamie',evening.jamie===0?'I’ve saved you half the bench for the trip home. The gull’s agreed to take the armrest.':evening.jamie===1?'I told Ben about your cushion idea. He’s already measured the bench for curtains.':'Ben said that table was square when we left the yard. I caught him checking it again before he sat down.'):'')+
   (routine.springChapter127?.supper?line('mini',evening.mini===0?'Gran says the best bit of our map of '+islandLabel()+' is the path to the kettle. She thinks you’ve a gift for directions.':evening.mini===1?'Gran found the crab on our map of '+islandLabel()+'. She drew it a friend.':'Mona sent the good tea. She said there’d better be enough left in the pot for the last person in.'):'')+
   (routine.habitat161?.complete?line('euan',evening.photos?'I brought your pictures of the heron and the dragonfly. I thought we could hang them by the window.':'There was a heron at the culvert again this morning. I nearly missed the ferry watching it.'):'')+
+  (routine.print283&&springChapter127().supper?line('mini','I drew a picture on the back of your photograph. The heron and me, both on one leg.')+line('self','Which of you lasted longer?')+line('mini','Him. Gran had to hold me up.'):'')+
   narration216(paper230(evening))+
   (evening.gran267?narration216('The kettle whistles. By the time you turn round with the first two cups, there’s a queue halfway across the room.')+line('self','You were right, Gran.'):'')+
+  (evening.tune320?narration216(hallSong320(evening.tune320))+line('nell','Again!')+
+  line('self','That was Gran’s line.')+line('nell','I know. I used to sit right beside her.'):'')+
   next('Open the guestbook')
  ];
  const saved=homecomingMemory162();
  if(!saved&&beat>0&&beat<=3&&routine.gathering212!==beat){
+  if(beat===2&&!routine.look315)routine.look315={...profile.appearance};
   routine.gathering212=beat;
   persist();
  }
@@ -11214,7 +11675,7 @@ function openClosing163(){
   '<canvas class="ending-art163" id="closingCanvas163" width="320" height="236" role="img" aria-label="You watch Nat’s ferry from the home dock at dusk"></canvas>'+
   '<p>Nat lifts a hand as the ferry pulls away. Up the path, there’s a light in the window.</p>'+
   (ticket278(routine.evening230)?'<p>'+htmlText(ticket278(routine.evening230))+'</p>':'')+
-  '<p>“I’ll put the kettle on,” you say. There’s no one beside you to hear it yet.</p>'+
+  '<p>'+htmlText(({mugs:'You put the chipped mug beside the kettle and take a second one down from the shelf. This time, you know who it’s for.',table:'You carry a spare chair out to the step. There’s room beside it for another.',photo:'Euan has slipped a second print into your bag. On the envelope he’s written “For the wall at home”.',ferry:'The ferry sounds twice beyond the headland. You wave again, just in case Nat can still see you.'})[homecomingMemory162()])+'</p>'+
   coveButton129('closingCredits163','The next morning'),'A LIGHT IN EVERY WINDOW');
  closing163={owner:routine,slot:KEY,screen,serial:modalSerial65,age:0,last:null};
  paintClosing163(performance.now());
@@ -11233,7 +11694,7 @@ function openCredits163(){
   delete routine.bookmark274;
   routine.homecomingEnded163=true;
   close();show('game');persist();
-  notify('The clubhouse photograph is in your journal.');
+  notify('Photo saved in your journal. Open More at home to invite Stuart and Nat.');
   return true;
  });
  return true;
@@ -11251,7 +11712,7 @@ function paintGatheringPhoto163(c=$('gatheringPhoto163')){
  drawCrew26(g,'nell',234,323,0,{height:71});
  drawNPC15(g,'euan',330,342,0,83);
  for(const p of props.filter(p=>p.y>=305))paintClubhouseObject134(g,p);
- character(g,277,351,profile.appearance,'down',0,2.45);
+ character(g,277,351,routine.look315||profile.appearance,'down',0,2.45);
  if(routine.pattern233)stitch233(g,routine.pattern233,112,197,18,9,2);
  g.fillStyle='#efb57125';g.fillRect(96,195,320,180);
  g.restore();c.dataset.ready163='true';return true;
@@ -11263,9 +11724,15 @@ function openGatheringPhoto163(atClubhouse){
   '<article class="handwritten-letter"><p>'+htmlText(gatheringMemories162[homecomingMemory162()].line)+'</p></article>'+
   keepsake230()+
   (!morningsKept222().length?'<p>On the back, in Stuart’s handwriting:</p><p>'+invite222()+'</p>':'')+
-  coveButton129('closeGatheringPhoto163',atClubhouse?'Back to the clubhouse':'Back to the journal'),'A KEEPSAKE');
+  (routine.decor.group315?'<p class="mini-note">Your copy is hanging at home.</p>':screen==='house'?coveButton129('hangGroup315','Hang your copy at home'):'<p class="mini-note">Euan made you a copy. At home, open More → Clubhouse photograph to hang it.</p>')+
+  coveButton129('closeGatheringPhoto163',atClubhouse?'Back to the clubhouse':screen==='house'?'Back to the room':'Back to the journal'),'A KEEPSAKE');
  paintGatheringPhoto163();
- bindNeighbour143('closeGatheringPhoto163',homecomingEnded163,atClubhouse?openClubhouse133:openFieldJournal13);
+ if(screen==='house'&&!routine.decor.group315)bindNeighbour143('hangGroup315',()=>screen==='house'&&island99()==='home'&&homecomingEnded163()&&!routine.decor.group315,()=>{
+  if(!economy.owned.group315){economy.owned.group315=true;routine.chest.items.group315=1;}
+  if(!toggleDecor('group315')){persist();notify('Make a little space on the back wall first.');return false;}
+  close();return chooseFurniture65('group315');
+ });
+ bindNeighbour143('closeGatheringPhoto163',homecomingEnded163,atClubhouse?openClubhouse133:screen==='house'?close:openFieldJournal13);
  return true;
 }
 const beforeClosingMemory163=openGatheringMemory162;
@@ -11348,7 +11815,7 @@ function kitchenIntro288(n){
 function usual288(day){
  const kept=morningsKept222();
  return [
-  kept[1].choice===1?'Stuart folds the paper your way. “Six letters. Sails the seven seas.” You both say “friend” at once.':'You share the paper. Stuart folds it so the crossword lands on your side.',
+  kept[1].choice===1?'Stuart folds the paper your way. “Six letters. A pal.” You both say “friend” at once.':'You share the paper. Stuart folds it so the crossword lands on your side.',
   kept[0].choice===0?'Rain or shine, the chipped mug is waiting in the same spot.':'Stuart taps his mug against yours. “We’ve settled our differences.”',
   kept[2].choice===0?'“A wise man would have brought a coat,” Stuart says. You share his blanket on the step and watch the boats go by.':'“Can you hear me from all the way over there?” Stuart grins. You take your mugs out to the step.'
  ][day%3];
@@ -11437,7 +11904,7 @@ mainQuest97=function(){
  const q=beforeLateQuest164();
  if(q.id!=='explore')return q;
  const step=(id,title,next,where,activity,hint='')=>({id,title,next:next,where:where,activity,hint});
- if(homecomingEnded163())return step('explore','Back to island life','Explore at your own pace.','The islands','');
+ if(homecomingEnded163())return step('explore','Back to island life',!routine.visit317?'Explore at your own pace. You can invite Stuart and Nat over from More at home.':'Explore at your own pace.','The islands','');
  if(stuartRoute132()){
   if(homecomingMemory162())return step('evening164','A light in every window',routine.bookmark274!==undefined?resumeLabel274()+' from your guestbook entry.':'Read your guestbook entry to finish the evening.','Clubhouse guestbook or the journal on '+islandLabel(),'ferry');
   const beat=routine.gathering212;
@@ -11479,12 +11946,13 @@ storyPlan114=function(){
  const q=mainQuest97();
  if(!q.id.endsWith('164'))return beforeLatePlan164();
  if(!q.activity)return null;
+ if(q.id==='boards164'&&!materialCount('timber')&&!timber43().credit&&pineWait273())return null;
  return {quest:q.id,island:q.id==='boards164'?'pinewatch':'home',activity:q.activity,label:q.next,
   yard:q.id==='boards164'?(materialCount('timber')||timber43().credit?'yardProject42':'yardChop97'):undefined};
 };
 const beforeLateTarget164=storyTarget114;
 storyTarget114=function(p=storyPlan114()){
- if(p?.quest==='reed-water125'&&screen==='game'&&isReed19()&&waterwayState85().briefed&&waterwayAvailable85())return {id:'activity99-flow308',label:'Follow the ripples beside the hide.'};
+ if(p?.quest==='reed-water125'&&screen==='game'&&isReed19()&&waterwayState85().briefed&&waterwayAvailable85())return {id:'activity99-flow308',label:'Clear the branches beside the hide.'};
  if(p?.quest==='woods164'&&screen==='woods')return null;
  if(p?.quest==='woods164'&&screen==='game'&&island99()==='home'&&blocked96('woods'))return {id:'activity99-woods',label:'Clear the fallen branch on the woodland path.'};
  if(p?.quest==='evening164'){
@@ -11531,6 +11999,15 @@ finishLocal15=function(){
   sceneTarget15=null;return openGatheringPhoto163(true);
  }
  return beforePrintLocal164();
+};
+supplyKeys.push('group315');
+itemNames.group315=decorNames.group315='Clubhouse photograph';
+homeExtra58.group315={x:250,y:234,w:64,h:42,box:null};homeWall58.add('group315');
+const beforeGroup315=drawHomeObject58;
+drawHomeObject58=function(g,p){
+ if(p.id!=='group315')return beforeGroup315(g,p);
+ g.save();g.translate(p.x-32,p.y-42);g.scale(64/48,42/31);g.translate(-237,-201);
+ paintClubhousePrint164(g);g.restore();
 };
 const wallPrintCache164=new WeakMap();
 function paintClubhousePrint164(g){
@@ -11633,6 +12110,10 @@ openClubhouse133=function(...args){
  if(hallHere234()){
   $('modalBody').insertAdjacentHTML('afterbegin',coveButton129('book234','The clubhouse cookbook'));
   bindNeighbour143('book234',hallHere234,book234);
+  if(routine.visit317?.shared){
+   $('modalBody').insertAdjacentHTML('afterbegin',coveButton129('notice317',routine.visit317.posted?'Fridays at six · '+(routine.visit317.plan==='tea'?'Sandwiches':'Crosswords'):'Pin your Friday invitation'));
+   bindNeighbour143('notice317',hallHere234,notice317);
+  }
   const today=calendar().day;
   $('modalBody').insertAdjacentHTML('afterbegin',coveButton129('table235',(latest235()?.day===today?'Revisit · ':'Today · ')+table235[today%6][0]));
   bindNeighbour143('table235',hallHere234,()=>seat235(today));
@@ -12157,6 +12638,79 @@ for(const [id,name,land,min,max,profile,weight] of fish176){
  Fishing66.profiles[id]={...Fishing66.profiles[profile]};
  itemNames['fish:'+id]=name;
 }
+// Island-specific catches. These supplement existing sets so a completed research request remains complete.
+const coast315={
+ whiting315:['Whiting','home',19,42,'herring',10,10,'#456875','#89a8a5','#c3d2c0','#fff2ce','#d6b982','A dark little thumbprint sits just above the fin behind the gills.'],
+ corkwing315:['Corkwing wrasse','pinewatch',10,23,'pollock',20,15,'#184449','#24796b','#53af84','#f6d880','#ed8051','I’d recognise that little black spot at the base of the tail anywhere.'],
+ stickle315:['Three-spined stickleback','reedhaven',4,9,'goby',12,11,'#2d4954','#40818a','#8bc2ac','#ffe0a2','#ea6041','Three little spikes along the back. I nearly missed the last one.'],
+ dory315:['John Dory','emberstone',22,48,'saithe',15,21,'#594430','#94713a','#caa143','#f4e4a0','#ebac45','A dark spot with a golden ring, right in the middle of its side.']
+};
+for(const [id,[name,land,min,max,base,w,h,back,colour]] of Object.entries(coast315)){
+ const entry={id,name,min,max,colour,back};
+ fishSpecies.push(entry);newFish48.push(entry);itemNames['fish:'+id]=name;
+ Collection48.habitats[land].push([id,w]);Fishing66.profiles[id]={...Fishing66.profiles[base]};
+}
+// A shared indexed sprite for the catch, animated portrait, inventory and journal silhouette.
+const pixels315=new Map();
+function fishPixels315(id){
+ if(pixels315.has(id))return pixels315.get(id);
+ const [,,,,,,depth,back,mid,light,belly,accent]=coast315[id],ink='#2f2630';
+ const px=new Map(),dot=(x,y,c)=>px.set(Math.round(x)+96*Math.round(y),c);
+ const line=(x,y,u,v,c)=>{
+  const n=Math.max(1,Math.abs(u-x),Math.abs(v-y));
+  for(let j=0;j<=n;j++)dot(x+(u-x)*j/n,y+(v-y)*j/n,c);
+ };
+ const disc=(x,y,r,c)=>{for(let j=-r;j<=r;j++)for(let k=-r;k<=r;k++)if(j*j+k*k<=r*r+.4)dot(x+j,y+k,c);};
+ const dory=id==='dory315',wrasse=id==='corkwing315',stick=id==='stickle315';
+ const shape=x=>Math.round(2+depth*Math.pow(Math.max(0,Math.sin(Math.PI*Math.pow((x-17)/71,1.35))),dory?.63:.93));
+ for(let x=9;x<23;x++){
+  const r=Math.round(3+(23-x)*.62);
+  for(let k=-r;k<=r;k++)if(wrasse||dory||Math.abs(k)>13-x)dot(x,40+k,(x+k)%4===0?accent:Math.abs(k)>r-3?back:mid);
+ }
+ for(let x=27;x<72;x++){
+  const u=x-27,b=shape(x),r=stick?(u<24?0:Math.round(Math.sin((u-24)*.15)*5)):dory?Math.round((u>20?12:6)*(1-u%4/9)):Math.round(Math.abs(Math.sin(u*(wrasse?.07:.213)))*6);
+  if(r>0)line(x,40-b,x,40-b-r,x%3?mid:accent);
+  if(x<50&&r>0)line(x,40+b,x,40+b+Math.ceil(r*.65),x%3?back:accent);
+ }
+ if(stick)for(const x of [50,58,66])line(x,40-shape(x),x-3,32-shape(x),back);
+ for(let x=17;x<=88;x++){
+  const h=shape(x);
+  for(let y=-h;y<=h;y++){
+   const k=y/h,f=(x*37+y*61+8000)%17;
+   let c=k<-.63?back:k<-.22?mid:k<.4?light:belly;
+   if(f<3&&k>-.6&&k<.38)c=f===0?belly:mid;
+   if(y===Math.round(1.4*Math.sin(x*.09)))c=belly;
+   if(wrasse&&Math.round(y+2*Math.sin(.4*x+y*.15))%6===0)c=accent;
+   if(stick&&x>51&&x<81&&k>.28)c=k<.62?'#c13e31':accent;
+   dot(x,40+y,c);
+  }
+ }
+ if(dory){disc(49,39,8,belly);disc(49,39,6,ink);disc(47,37,2,back);}
+ if(wrasse)disc(23,39,3,ink);
+ for(let j=0;j<6;j++)line(64,42+j,52+j,49-j,j%2?mid:back);
+ if(!stick)for(let j=-6;j<8;j++)dot(68+Math.round(j*j/14),40+j,back);
+ if(id==='whiting315')disc(64,39,2,ink);
+ disc(77,36,4,back);disc(77,36,3,stick?'#70dce6':belly);disc(77,36,2,ink);dot(78,35,'#ffffff');
+ line(81,43,88,41,ink);
+ const outline=new Map();
+ for(const p of px.keys())for(const d of [-1,1,-96,96])if(!px.has(p+d))outline.set(p+d,ink);
+ const data=[...outline,...px].sort((a,b)=>a[0]-b[0]),runs=[];
+ for(const [n,c] of data){
+  const last=runs.at(-1),x=n%96,y=Math.floor(n/96);
+  if(last&&last[3]===c&&last[1]===y&&last[0]+last[2]===x)last[2]++;
+  else runs.push([x,y,1,c]);
+ }
+ pixels315.set(id,runs);return runs;
+}
+function icon315(id,hidden){
+ const paths=new Map();
+ for(const [x,y,n,c] of fishPixels315(id)){
+  const k=hidden?'#544531':c;
+  paths.set(k,(paths.get(k)||'')+'M'+x+' '+y+'h'+n+'v1h-'+n+'z');
+ }
+ return '<svg class="item-art creature-art48" viewBox="0 0 96 80" shape-rendering="crispEdges" aria-hidden="true">'+[...paths].map(([c,d])=>'<path fill="'+c+'" d="'+d+'"/>').join('')+'</svg>';
+}
+
 const artKeys176='oil water carrot bait egg bread potato cabbage beetroot fruit salt pepper smokedPaprika food meal toast boiled hash soup fish sandwich salad scramble mash mess broth stew friedEgg borscht rolls chips greens'.split(' ');
 const dishes176=[
  ['butteredToast','Crisp toast',{bread:1,oil:1},36,0,'toast'],
@@ -12400,6 +12954,7 @@ renderCooking38=function(){
   if(plan.ok&&plan.recipe.mishap){status.textContent='Uses the ingredients for a small snack.';$('cookStart38').textContent='Risk it';}
  }else if(cooking38.phase==='ready'&&cooking38.result.mishap)status.textContent='Well, it’s a snack! Added to your backpack.';
 };
+researchHabitats16.push({id:'local315',name:'Four local fish',ids:Object.keys(coast315),coins:80});
 researchHabitats16.push({id:'four-waters',name:'Four island waters',ids:fish176.map(a=>a[0]),coins:95});
 function cookbook176(readyOnly=false){
  const state=cooking38,owner=routine,slot=KEY;
@@ -12638,6 +13193,7 @@ const watch180={
 for(const [id,[name]] of Object.entries(watch180))poolSpecies.push({id,name,speed:0,colour:'#638392',min:0,max:0});
 researchHabitats16.push({id:'shore180',name:'Watching the shoreline',ids:Object.keys(watch180),coins:75});
 const facts180={
+ ...Object.fromEntries(Object.entries(coast315).map(([id,v])=>[id,v.at(-1)])),
  seal180:'Those long whiskers pick up tiny movements in the water left by swimming fish.',
  dolphin180:'It sends out clicks and listens to the echoes to locate prey, even in murky water.',
  swan180:'Despite its name, a mute swan can hiss. Its wings make a rhythmic whistling sound in flight.',
@@ -12689,10 +13245,12 @@ function visitor180(){
  if(!freeMap99()||keyScene101||wakeAnimation||crossing13||!layout.w)return null;
  const {minute,day}=calendar(),pair=Object.entries(watch180).find(([,a])=>a[1]===island99());
  if(!pair||minute<420||minute>=1215)return null;
- const [id,[name,land,x,y]]=pair,phase=(minute+day*15)%90;
+ const [local,[,land,x,y]]=pair,phase=(minute+day*15)%90;
+ const id=guests315[land]&&Math.floor((minute+day*15)/90)%3===0?guests315[land]:local,name=watch180[id][0];
  if(phase>=60)return null;
+ const edge=Math.min(1,(phase+1)/6,(60-phase)/6),entry=motion184()?edge*edge*(3-2*edge):1;
  const px=x+(motion184()?Math.round(7*Math.sin(clock*.65)):0);
- return {id,land,name,x:px,y};
+ return {id,land,name,x:px+Math.round(((x<256?-45:557)-px)*(1-entry)),y};
 }
 const meadow181={
  rabbit181:['European rabbit','home',228,191,'By the trees west of the shack','A rabbit can turn its ears in different directions to listen for danger.'],
@@ -12802,6 +13360,8 @@ function same313(a,b){
  return a&&b&&['species','island','day','pose','quality','aimX','aimY','x','y'].every(k=>a[k]===b[k]);
 }
 function valid313(p){
+ if(p&&wild316(p.species))return validPhoto19(p,p.species)&&places182(p.species).includes(p.island)&&Number.isFinite(p.lift)&&p.lift>=0&&p.lift<=1;
+ if(p?.island==='cove316')return ids316.includes(p.species)&&validPhoto19(p,p.species)&&Number.isFinite(p.lift)&&p.lift>=0&&p.lift<=1;
  return p&&wetSpecies19.some(a=>a.id===p.species)&&validPhoto19(p,p.species)&&(!p.island||Object.hasOwn(fieldSites126,p.island));
 }
 function record313(photo){
@@ -12865,6 +13425,22 @@ function capture183(photo){
 const restore313=load;
 load=function(d){
  restore313(d);
+ if(homecomingMemory162()||routine.gathering212>=2){
+  const look=d.routine?.look315;
+  routine.look315={...profile.appearance};
+  if(look&&typeof look==='object'){
+   for(const key of Object.keys(routine.look315)){
+    const v=look[key];
+    if(typeof v===typeof routine.look315[key]&&(['string','boolean'].includes(typeof v)||Number.isInteger(v)&&v>=0&&v<64))routine.look315[key]=v;
+   }
+   normaliseLook(routine.look315);
+  }
+ }
+ if(homecomingEnded163()&&d.economy?.owned?.group315){
+  economy.owned.group315=true;routine.decor.group315=d.routine?.decor?.group315===true;
+  economy.stock.group315=!routine.decor.group315&&d.economy.stock?.group315?1:0;
+  routine.chest.items.group315=routine.decor.group315||economy.stock.group315?0:1;
+ }
  for(const [i,id] of frames313.entries()){
   if(!studio183().frames?.[i])continue;
   routine.decor[id]=!!d.routine?.decor?.[id];economy.owned[id]=true;
@@ -12897,27 +13473,66 @@ drawHomeObject58=function(g,p){
  g.fillStyle='#fff0c8';g.fillRect(4,4,43,35);g.translate(6,7);
  g.beginPath();g.rect(0,0,39,29);g.clip();snapshot19(g,photo,39,29);g.restore();
 };
-function openPhotoAlbum19(shop=false,page=0){
+function sheet316(group='all',page=0){
+ const all=albumItems183(),lands=[...new Set(all.map(a=>a.photo.island||'reedhaven'))];
+ const matches=all.map((a,i)=>({...a,i})).filter(a=>group==='all'||(group==='stars'?a.photo.star316:ids316.includes(group)?a.photo.species===group:(a.photo.island||'reedhaven')===group));
+ const pages=Math.max(1,Math.ceil(matches.length/6));
+ page=Math.max(0,Math.min(page,pages-1));
+ const shown=matches.slice(page*6,page*6+6);
+ const options=[['all','All photographs'],['stars','★ Favourites'],...lands.map(k=>[k,destinationName19(k)])];
+ if(ids316.includes(group))options.push([group,name316(group)]);
+ const menu='<select id="filter316" aria-label="Filter photographs">'+options.map(([v,label])=>'<option value="'+v+'" '+(v===group?'selected':'')+'>'+htmlText(label)+'</option>').join('')+'</select>';
+ const cells=shown.map(({photo:p,i})=>'<button id="openShot316-'+i+'"><canvas width="160" height="120" id="thumb316-'+i+'"></canvas><b>'+(p.star316?'★ ':'')+htmlText(fieldSpecies126(p.species))+'</b><small>Day '+(p.day+1)+'</small></button>').join('');
+ modal('Wildlife album','<div class="sheet316">'+menu+'<div class="prints316">'+cells+'</div>'+
+ (!shown.length?'<p>Open a photograph and tap the star to keep it here.</p>':'')+
+ (pages>1?'<div class="turn316"><button id="previous316" aria-label="Previous page" '+(!page?'disabled':'')+'>‹</button><span>'+(page+1)+' / '+pages+'</span><button id="next316" aria-label="Next page" '+(page+1>=pages?'disabled':'')+'>›</button></div>':'')+
+ coveButton129('done316','Close album')+'</div>',matches.length+' PHOTOGRAPHS');
+ const slot=KEY,owner=routine,serial=modalSerial65,place=screen;
+ const live=()=>KEY===slot&&owner===routine&&modalSerial65===serial&&place===screen&&!document.hidden&&!$('modal').classList.contains('hidden');
+ $('filter316').onchange=e=>{if(live()&&options.some(([k])=>k===e.target.value))sheet316(e.target.value);};
+ for(const {photo,i} of shown){
+  snapshot19($('thumb316-'+i).getContext('2d'),photo,160,120);
+  bindNeighbour143('openShot316-'+i,live,()=>openPhotoAlbum19(false,i,group,page));
+ }
+ if(page>0)bindNeighbour143('previous316',live,()=>sheet316(group,page-1));
+ if(page+1<pages)bindNeighbour143('next316',live,()=>sheet316(group,page+1));
+ bindNeighbour143('done316',live,close);
+}
+
+function openPhotoAlbum19(shop=false,page=0,filter316='all',page316=null){
  const rows=albumItems183(shop),st=studio183(),owner=routine,slot=KEY,place=screen;
  const i=rows.length?(page+rows.length)%rows.length:0,row=rows[i],p=row?.photo;
+ const within=rows.map((a,k)=>[a.photo,k]).filter(([v])=>shop||filter316==='all'||(filter316==='stars'?v.star316:ids316.includes(filter316)?v.species===filter316:(v.island||'reedhaven')===filter316)).map(([,k])=>k);
  const frames=st.frames||[st.selected,null,null],slotIndex=row?frames.indexOf(row.key):-1;
  const frameId=frames313[slotIndex],copy=row&&st.copies[row.key],active=!!copy&&slotIndex>=0;
  const same=same313(copy,p);
  const task=st.task,id=offer183(),atHome=place==='house'&&island99()==='home'&&!decorating65;
  const label=copy?(same?'Use this print':'Update print'):'Frame · '+(shop?20:8)+' coins';
  const taskBox=id?'<section class="field180"><b>Euan’s request · 30 coins</b><p>'+htmlText(task?.ready?'That’s the one! May I keep a copy?':'Could you take a fresh photo of the '+fieldSpecies126(id).toLowerCase()+' on '+destinationName19(birds179[id][1])+'?')+'</p>'+(task&&!task.ready?'<small>Field camera · No deadline</small>':'<button class="action" id="job183">'+(task?'Share a copy':'Accept request')+'</button>')+'</section>':'';
- const picture=row?'<div class="viewer183"><button id="prev183" aria-label="Previous photograph">‹</button><canvas id="shot183" width="240" height="180"></canvas><button id="next183" aria-label="Next photograph">›</button></div><b>'+htmlText(fieldSpecies126(p.species))+' · '+(i+1)+' / '+rows.length+'</b><small>'+htmlText(shop?'By Euan':destinationName19(p.island||'reedhaven')+' · Day '+(p.day+1)+' · '+(p.quality===2?'Special moment':'Observation'))+'</small>'+
+ const picture=row?'<div class="viewer183"><button id="prev183" aria-label="Previous photograph">‹</button><canvas id="shot183" width="240" height="180"></canvas><button id="next183" aria-label="Next photograph">›</button></div><b>'+htmlText(fieldSpecies126(p.species))+' · '+(within.indexOf(i)+1)+' / '+within.length+'</b><small>'+htmlText(shop?'By Euan':destinationName19(p.island||'reedhaven')+' · Day '+(p.day+1)+' · '+(p.quality===2?'Special moment':'Observation'))+'</small>'+
  (active&&same?'':('<button id="frame183" class="action gold">'+label+'</button>'))+
  (active?(routine.decor[frameId]?'<small>On your shack wall · Frame '+(slotIndex+1)+'</small>':atHome?'<button id="hang183" class="action">Hang in the shack</button>':'<small>At home: Decorate → Stored away</small>'):''):'<p>No photographs yet.</p>';
- modal(shop?'Euan’s prints':'Wildlife album','<div class="album183">'+picture+'<button id="switch183" class="action">'+(shop?'My photographs':'Euan’s prints')+'</button>'+taskBox+'<button id="albumClose19" class="action">Back</button></div>',economy.coins+' COINS');
+ modal(shop?'Euan’s prints':'Wildlife album','<div class="album183">'+(!shop&&row?'<div class="tools316"><button id="browse316">'+(page316===null?'Browse photos':'Back to grid')+'</button><button id="star316" aria-label="Favourite photograph" aria-pressed="'+!!p.star316+'">'+(p.star316?'★':'☆')+'</button></div>':'')+picture+'<button id="switch183" class="action">'+(shop?'My photographs':'Euan’s prints')+'</button>'+taskBox+'<button id="albumClose19" class="action">Back</button></div>',economy.coins+' COINS');
  const serial=modalSerial65;
  const bind=(key,fn)=>{const button=$(key);if(button)button.onclick=()=>owner===routine&&slot===KEY&&place===screen&&serial===modalSerial65&&!document.hidden&&!checklistOpen&&!dialogue15&&!$('modal').classList.contains('hidden')&&fn();};
  if(row){
+  if(!shop){
+   bind('browse316',()=>sheet316(filter316,page316??Math.floor(i/6)));
+   bind('star316',()=>{
+    if(!st.roll)st.roll=rows.slice().reverse();
+    p.star316=!p.star316;persist();if(filter316==='stars'&&!p.star316)return sheet316('stars',page316||0);openPhotoAlbum19(false,i,filter316,page316);
+   });
+  }
   snapshot19($('shot183').getContext('2d'),p,240,180);
-  bind('prev183',()=>openPhotoAlbum19(shop,i-1));bind('next183',()=>openPhotoAlbum19(shop,i+1));
+  const cycle=step=>{
+   if(!within.length)return sheet316(filter316);
+   const k=(within.indexOf(i)+step+within.length)%within.length;
+   return openPhotoAlbum19(shop,within[k],filter316,page316===null?null:Math.floor(k/6));
+  };
+  bind('prev183',()=>cycle(-1));bind('next183',()=>cycle(1));
   bind('frame183',()=>{
    const free=active?slotIndex:frames.findIndex(k=>!k);
-   const use=j=>mount183(row,j)&&openPhotoAlbum19(shop,i);
+   const use=j=>mount183(row,j)&&openPhotoAlbum19(shop,i,filter316,page316);
    if(free>=0)return use(free);
    modal('Choose a frame','<p>All three frames are in use. The previous print stays in your album and you can reuse it for free.</p>'+frames.map((key,j)=>'<button class="action swapPrint313" id="replace313-'+j+'"><canvas width="96" height="72" id="thumb313-'+j+'"></canvas>Frame '+(j+1)+' · '+htmlText(fieldSpecies126(st.copies[key].species))+'</button>').join('')+'<button class="action" id="cancel313">Cancel</button>',label);
    const token=modalSerial65;
@@ -12926,7 +13541,7 @@ function openPhotoAlbum19(shop=false,page=0){
     snapshot19($('thumb313-'+j).getContext('2d'),st.copies[key],96,72);
     $('replace313-'+j).onclick=safe(()=>use(j));
    });
-   $('cancel313').onclick=safe(()=>openPhotoAlbum19(shop,i));
+   $('cancel313').onclick=safe(()=>openPhotoAlbum19(shop,i,filter316,page316));
   });
   bind('hang183',()=>{if(!atHome||!active||routine.decor[frameId])return false;if(!toggleDecor(frameId))return notify('Make some space on the wall first.');close();chooseFurniture65(frameId);});
  }
@@ -12936,7 +13551,7 @@ function openPhotoAlbum19(shop=false,page=0){
   if(!task)st.task={id,ready:false};
   else if(task.ready){st.done.push(id);st.task=null;st.next=calendar().day+2;economy.coins+=30;playFX('drop');notify('Euan sent 30 coins. You keep the original.');}
   else return false;
-  persist();openPhotoAlbum19(shop,i);
+  persist();openPhotoAlbum19(shop,i,filter316,page316);
  });
 }
 
@@ -13933,7 +14548,24 @@ drawGroundMarkers=function(t){
 };
 
 // Ordinary moments at home. These entries never advance shrine or quest state.
+function note318(){
+ return '<article class="handwritten-letter"><p>“Still the prettiest girl on all the islands.”</p><p style="color:#356857">“You need your eyes tested, love.”</p><p>“Had them tested Tuesday. Still you.”</p></article>';
+}
+function finishDecor318(){
+ const found=decorating65&&screen==='house'&&routine.unread318&&routine.family193?.includes('song');
+ stopDecor65();
+ if(!found)return;
+ delete routine.unread318;persist();
+ modal('Under the bed',narration216('A folded note slips out from under the bed frame. It’s written on the back of a set list. Grandad’s circled the last song and written “For my girl” beside it.')+coveButton129('turn318','Unfold the note')+coveButton129('later318','Keep it in my journal'),'A LITTLE FIND');
+ const here=()=>screen==='house'&&routine.family193?.includes('song');
+ bindNeighbour143('later318',here,close);
+ bindNeighbour143('turn318',here,()=>{
+  modal('Still you',note318()+narration216(family193.song[1])+coveButton129('keep318','Keep in Gran & Grandad'),'IN TWO DIFFERENT HANDS');
+  bindNeighbour143('keep318',here,close);
+ });
+}
 const family193={
+ song:['Still you','I can still hear the first few chords on Grandad’s guitar. He’d always finish the night at the hall with Gran’s favourite song. He’d turn his chair to face Gran, even if it meant the rest of us got his back. She’d blow him a kiss and shout “Again!”'],
  marks:['In my wellies','Behind the chest, little pencil marks up the door frame. My name, every summer. The last two are the same height.','Grandad’s fishing certificate had slipped down the back. Second place in the island match.','On the back he’d written “Measure again tomorrow. Let the bairn keep the wellies on.”'],
  hinge:['A quiet repair','The cupboard used to squeak. Now there’s a little leather washer under the hinge.','Whoever put the groceries away fixed it. I wonder how long they spent looking for a screwdriver.'],
  promise:['A promise kept','Stuart promised Gran he’d look in on the place. He’d come over after helping Nat. I’ve invited him back for tea.'],
@@ -13968,7 +14600,9 @@ function tableStory211(){
 const loadBefore193=loadRoutine;
 loadRoutine=function(data){
  loadBefore193(data);
+ delete routine.tune320;
  routine.family193=[...new Set((Array.isArray(data?.family193)?data.family193:[]).filter(id=>Object.hasOwn(family193,id)))];
+ if(knowsTune320()&&typeof data?.tune320==='string'&&Object.hasOwn(verses320,data.tune320))routine.tune320=data.tune320;
 };
 function remember193(id){
  if(!profile||intro||island99()!=='home'||!Object.hasOwn(family193,id))return false;
@@ -13990,6 +14624,7 @@ journalRows116=function(){
  if(homecomingStage160())rows.unshift(['gran267','Gran’s letter',()=>routine.gran267?'Put the kettle on':'An envelope tucked behind Nat’s invitation',()=>openGran267(false)]);
  if(entries.length||opening45().first284)rows.push(['family193','Gran & Grandad',()=> 'Little things I remember',()=>{
   const cards=entries.slice().reverse().map(id=>{
+   if(id==='song')return '<details class="field180"><summary>Still you</summary><p>On Grandad’s set list, beside the last song, he’s written “For my girl”. On the back, two different hands.</p>'+note318()+narration216(family193.song[1])+(routine.tune320?narration216(verses320[routine.tune320][2]):'')+'</details>';
    const [title,...words]=family193[id];
    return '<details class="field180"><summary>'+title+'</summary>'+words.map(line=>'<p>'+line+'</p>').join('')+'</details>';
   }).join('');
@@ -14409,7 +15044,7 @@ function cargo278(s){
 }
 function snapshot230(){
  const guest=id=>routine.guests229?.[id]?.choice??null;
- return {fare278:routine.fares277?.choice??null,cargo278:routine.wager270?.done?routine.wager270.pick:null,jamie:guest('jamie'),mini:guest('mini'),stuart:guest('stuart'),
+ return {tune320:routine.tune320||null,fare278:routine.fares277?.choice??null,cargo278:routine.wager270?.done?routine.wager270.pick:null,jamie:guest('jamie'),mini:guest('mini'),stuart:guest('stuart'),
   leaf:routine.stream228?.told?routine.stream228.leaf:null,
   gran267:!!routine.gran267,button266:routine.letters266?.nell?.state==='done',nat:routine.natMemory224||null,photos:!!routine.habitat161?.paid210};
 }
@@ -14452,10 +15087,14 @@ function beneath230(n){
  })[key];
  return farewell195[n][1];
 }
+function hallSong320(id){
+ if(!id)return '';
+ return (id==='beat'?'You tap twice on the table and once on your cup.':'You whistle the first few notes. Stuart waits for your nod this time.')+' Someone starts singing at the far end of the table. By the last line, the whole room has joined in.';
+}
 function keepsake230(){
  const s=routine.evening230;
  if(!s)return '';
- const notes=[welcome230(s),seat230(s),cargo278(s),paper230(s),ticket278(s)].filter(Boolean);
+ const notes=[welcome230(s),seat230(s),cargo278(s),paper230(s),ticket278(s),hallSong320(s.tune320)].filter(Boolean);
  return '<details class="field180"><summary>Things I want to remember</summary>'+
  notes.map(text=>'<p>'+htmlText(text)+'</p>').join('')+
  '<p><b>'+htmlText(profile.name)+' · '+htmlText(islandLabel())+'</b></p><p>'+htmlText(beneath230(2))+'</p></details>';
@@ -14603,6 +15242,88 @@ function page234(k,here){
   }));
  });
 }
+// An invitation home. Older completed saves can start from the same kitchen menu.
+const priorLoad317=loadRoutine;
+loadRoutine=function(data){
+ priorLoad317(data);
+ delete routine.visit317;
+ const v=data?.visit317;
+ if(homecomingEnded163()&&v&&['tea','paper'].includes(v.plan)){
+  routine.visit317={plan:v.plan,shared:v.shared===true,posted:v.shared===true&&v.posted===true};
+ }
+};
+function kitchen317(){return screen==='house'&&island99()==='home'&&homecomingEnded163()&&!decorating65;}
+function voice317(name,text){return '<p><b>'+htmlText(name)+'</b> · '+htmlText(text)+'</p>';}
+function visit317(){
+ if(!kitchen317())return false;
+ const v=routine.visit317,me=t=>voice317(profile.name,t),him=t=>voice317('Stuart',t);
+ if(!v){
+  const memory={
+   table:'You pull a chair round to the other side of the table. It looks better there.',
+   photo:'You turn Euan’s photograph over. There’s just enough room on the back for a note.',
+   ferry:'The ferry whistle carries right into the kitchen. You find yourself smiling.',
+   mugs:'You turn the little chip in your mug away from the edge of the table.'
+  }[homecomingMemory162()];
+  modal('My turn',narration216(memory)+(routine.gran267?me('“Somebody will be along shortly.” I could give them a nudge, Gran.'):'')+
+   '<article class="handwritten-letter"><p>Stuart,</p><p>Next time you’re over on '+htmlText(islandLabel())+', come round to mine. Bring Nat if she’s got a minute between boats.</p></article>'+
+   coveButton129('tea317','I’ll cut the sandwiches into triangles.')+coveButton129('paper317','Bring the paper. I’ve got a pencil.')+
+   coveButton129('later317','Leave it for now'),'A NOTE FOR THE FERRY');
+  for(const plan of ['tea','paper'])bindNeighbour143(plan+'317',kitchen317,()=>{
+   if(routine.visit317)return false;
+   routine.visit317={plan,shared:false,posted:false};persist();updateChecklist(true);return visit317();
+  });
+ }else{
+  const tea=v.plan==='tea';
+  const start=narration216('Some time later, two knocks at the kitchen door are followed by a third, much lower down.')+
+   voice317('Nat','That last one was my knee. Can somebody take this tray?')+
+   (routine.promise282==='tea'?him('I’ve brought my tea towel. I remember how many cups there were last time.'):
+    routine.promise282==='paper'?him('I found that crossword from the hall. “Home” in ink and everything else in pencil.'):'');
+  const scene=tea?me('I made twelve. Help yourselves.')+voice317('Nat','Stuart told me you’d made three sandwiches.')+
+   him('It’s the way Gran cut them. Watch.')+narration216('He slides four triangles together into a square. Nat takes one.')+
+   voice317('Nat','Doesn’t work, Stuart. There’s a bit missing.'):
+   him('Five letters. “A regular caller at the islands.”')+me('Ferry.')+
+   voice317('Nat','I’d put “Stuart”.')+him('That’s six.')+voice317('Nat','Aye, well. You’re here more often than I am.');
+  modal('A knock at the door',v.shared?start+scene+ending317(tea):start+scene+coveButton129('stay317','Stay at the table'),
+   islandLabel());
+  if(!v.shared)bindNeighbour143('stay317',kitchen317,()=>{
+   if(routine.visit317!==v||v.shared)return false;
+   v.shared=true;persist();updateChecklist(true);
+   modal('Before the next boat',ending317(tea)+coveButton129('later317','Back to the kitchen'),'AT HOME');
+   bindNeighbour143('later317',kitchen317,close);return true;
+  });
+ }
+ if(!v)bindNeighbour143('later317',kitchen317,close);
+ return true;
+}
+function ending317(tea){
+ return narration216('Nat slips out to catch her sailing. Stuart stays to dry the cups.')+
+ voice317('Stuart','I used to stand at that hall window and count the boats that went past.')+
+ voice317(profile.name,'And now?')+voice317('Stuart','Missed two today. Didn’t even hear them.')+
+ narration216(routine.visit317.posted?'The invitation is up in the clubhouse.':(tea?'On the back of the sandwich list':'In the margin of the crossword')+', you write a note to pin up on the clubhouse noticeboard.');
+}
+function notice317(){
+ const v=routine.visit317;
+ if(!hallHere234()||!v?.shared)return false;
+ const tea=v.plan==='tea';
+ modal('Our next Friday','<article class="handwritten-letter"><p>Fridays at six · Everyone welcome</p><p>'+
+ (tea?'Bring a sandwich to share. We’ll cut it into four when you get here.':'Bring a crossword, even if you’ve only got one clue left.')+
+ '</p><p>'+htmlText(profile.name)+' · '+htmlText(islandLabel())+'</p></article>'+
+ (v.posted?narration216(tea?'Someone has drawn a little triangle beside every name. Under Nat’s there are three.':'Three different hands have filled in the puzzle underneath. Someone’s written “Save the short ones” in the margin.')+
+ voice317('Stuart',tea?'Ben’s made us a bigger table. We’re still a chair short.':'I came early to unlock the door. Jamie was already inside sharpening pencils.'):
+ coveButton129('pin317','Pin it beside the guestbook'))+coveButton129('back317','Back to the noticeboard'),'THE COMMUNITY CENTRE');
+ if(!v.posted)bindNeighbour143('pin317',hallHere234,()=>{
+  if(v!==routine.visit317||v.posted)return false;
+  v.posted=true;persist();updateChecklist(true);return notice317();
+ });
+ bindNeighbour143('back317',hallHere234,openClubhouse133);return true;
+}
+const previousTasks317=sideQuests97;
+sideQuests97=function(){
+ const rows=previousTasks317(),v=routine.visit317;
+ if(homecomingEnded163()&&!v?.posted)rows.push({id:'visit317',title:'My turn',where:v?.shared?'Stuart’s island · Clubhouse':islandLabel()+' · House',next:v?.shared?'Pin your Friday invitation on the noticeboard.':v?'Open More and return to the kitchen table.':'Open More at home to invite Stuart and Nat over.',counts:v?.shared?'2/3':v?'1/3':'0/3',hint:'Optional. No deadline or ingredients needed.'});
+ return rows;
+};
+
 const tasks234=sideQuests97;
 sideQuests97=function(){
  const rows=tasks234(),b=routine.book234;
@@ -14683,6 +15404,7 @@ function crop280(id){
  return i<0?null:[i%8*96,Math.floor(i/8)*80,96,80];
 }
 function icon280(id,hidden=false){
+ if(Object.hasOwn(coast315,id))return icon315(id,hidden);
  const r=crop280(id);
  if(!r)return '';
  return '<svg class="item-art creature-art48'+(hidden?' silhouette48':'')+'" viewBox="'+r.join(' ')+'" overflow="hidden" style="image-rendering:pixelated" aria-hidden="true"><image href="assets/field-guide-v280.png" width="768" height="320"/></svg>';
@@ -14694,6 +15416,11 @@ bookIcon101=(s,known)=>icon280(s.id,!known)||oldBook280(s,known);
 const tiles280=new Map();
 function tile280(id){
  if(tiles280.has(id))return tiles280.get(id);
+ if(Object.hasOwn(coast315,id)){
+  const c=document.createElement('canvas');c.width=96;c.height=80;const g=c.getContext('2d');
+  for(const [x,y,n,col] of fishPixels315(id)){g.fillStyle=col;g.fillRect(x,y,n,1);}
+  tiles280.set(id,c);return c;
+ }
  const r=crop280(id);
  if(!r)return Creatures52.rects[id]?art52()?.tile(id):null;
  if(!guide280.ready15)return null;
@@ -14739,7 +15466,7 @@ function specimen280(g,id,x,y,size,t=0,animate=true){
 }
 const oldDraw280=drawFish;
 drawFish=function(g,x,y,f,s=1){
- if(s>=2&&specimen280(g,f.id,x,y,38*s,clock))return;
+ if((s>=2||Object.hasOwn(coast315,f.id))&&specimen280(g,f.id,x,y,38*s,clock))return;
  oldDraw280(g,x,y,f,s);
 };
 const poolDraw280=drawCreature;
@@ -14941,9 +15668,9 @@ function share281(here,back){
 art.onload=()=>{scratch.width=W;scratch.height=H;const g=scratch.getContext('2d',{willReadFrequently:true});g.imageSmoothingEnabled=false;g.drawImage(art,0,0,W,H);pixels=g.getImageData(0,0,W,H).data;buildGrid();makeFoam();buildSeaLayers();buildCoastalDetail();try{const data=localStorage.getItem(KEY);if(data)load(JSON.parse(data));}catch(e){console.warn('Saved game unavailable:',e.message);}if(settings.ambient)prepareWaterFrames(scratch,seaMask,0);ready=true;$('loading').classList.add('hidden');show('menu');if(!return302())openStudio162();renderLabels();requestAnimationFrame(frame);};
 art.onerror=()=>{$('loadDetail').textContent='The island image could not load. Check assets/island.png was uploaded.';};art.src='assets/island-v34.png';
 document.addEventListener('visibilitychange',()=>{if(document.hidden){reeling=false;persist();}});window.addEventListener('pagehide',persist);window.addEventListener('blur',()=>{reeling=false;});
-if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js?v=0.314.0').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js?v=0.325.0').catch(()=>{});
 // The displayed build is set by the executing code, never by a potentially newer HTML shell.
-const BUILD_VERSION='0.314.0';
+const BUILD_VERSION='0.325.0';
 window.archipelagoBuild=BUILD_VERSION;
 $('buildVersion').textContent='Archipelago · v'+BUILD_VERSION;
 $('checkUpdates').onclick=async()=>{const b=$('checkUpdates');b.disabled=true;b.textContent='Checking…';try{const r=await fetch('./version.json?check='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('Update check unavailable');const v=await r.json();if(!/^\d+\.\d+\.\d+$/.test(v.version))throw Error('Invalid version');const registration=await navigator.serviceWorker?.getRegistration?.();if(registration)await registration.update();if(v.version!==BUILD_VERSION){const u=new URL('./',location.href);u.searchParams.set('update',v.version);u.searchParams.set('refresh',Date.now());location.replace(u.href);return;}b.textContent='You’re up to date';$('buildVersion').textContent='Archipelago · v'+BUILD_VERSION+' · up to date';}catch(e){b.textContent='Could not check · try again';}finally{b.disabled=false;}};
@@ -15605,9 +16332,26 @@ function fieldTest310(land,index){
 }
 const field304=Object.keys(fieldSites126).map(k=>fieldTest310(k,0));
 const birds310=Object.keys(fieldSites126).map(k=>fieldTest310(k,1));
-const available303=[...games302,...holes303,...field304,...birds310,...fishing310];
+const testVisitors316=isles182.map(k=>['visitors-'+k,islands310[k],k,()=>{
+ economy.time=60;routine.collapseAt=nextCollapse();updateLifeUI();
+ if(openFieldCamera126()===false)return false;
+ const p=photoSession19,rows=Object.entries({...meadow181,...watch180}).filter(([id])=>places182(id).includes(k));
+ let i=0;
+ function select(){
+  if(photoSession19!==p||p.review312)return;
+  const [id,[name,home,x,y]]=rows[i];
+  const [, ,cx,cy]=Object.values(watch180).find(v=>v[1]===k);
+  const a={id,x:home===k?x:cx,y:home===k?y:cy};
+  economy.time=dusk181.has(id)?780:60;routine.collapseAt=nextCollapse();updateLifeUI();
+  Object.assign(p,{solo316:true,night316:dusk181.has(id),wild316:[a],aim:{x:a.x,y:a.y},clock316:2,age:0,still:0,lastShot:-10,shot304:null});
+  $('view305').textContent=name;$('swap305').textContent='Next visitor';
+  i=(i+1)%rows.length;
+ }
+ $('swap305').onclick=select;select();return true;
+}]);
+const available303=[...testVisitors316,['coveCamera316','Stuart’s cove','home',()=>openLens316(true)],...games302,...holes303,...field304,...birds310,...fishing310];
 function waiting303(id,land){
- return (id==='stream'&&!artReady29)||({pinewatch:!pineReady13,reedhaven:!reedReady19,emberstone:!emberReady27})[land];
+ return (id==='coveCamera316'&&!stuartIslandArt130.ready15)||(id==='stream'&&!artReady29)||({pinewatch:!pineReady13,reedhaven:!reedReady19,emberstone:!emberReady27})[land];
 }
 function launch302(id){
  const game=available303.find(g=>g[0]===id);
@@ -15638,6 +16382,8 @@ function launch302(id){
 const groups303=[
  ['Fishing',['fish',...fishing310.map(a=>a[0])]],
  ['Photography',[...field304.flatMap(([id,,k])=>[id,'bird-'+k]),'photo']],
+ ['Island visitors',testVisitors316.map(a=>a[0])],
+ ['Cove photography',['coveCamera316']],
  ['On the shore',['rod','sand','metal','pools','cleanPools','pots','haul','clean','pier']],
  ['At home',['cook','garden','hens']],
  ['Pinewatch',['forage','axe','saw']],

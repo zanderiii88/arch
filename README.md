@@ -1,3 +1,88 @@
+# Archipelago 0.325.0 - Check your save
+
+Cumulative from 0.314.0. Merge into the existing project root and keep other files.
+
+Settings > Backups now previews a selected save before replacing the active slot. Check the character, island and coins. Download the current save first if needed. Practice mode cannot import. Test with node qa/run-310.cjs . qa/restore-325.js.
+
+# Archipelago 0.324.0 - Safe crossing
+
+Cumulative from 0.314.0. Merge into the project root and retain other files.
+
+Settings exports the open game directly, even if the browser could not update storage. The other slot is read separately. A failed save leaves a warning in Settings until a successful write. Practice sessions remain isolated. Test with node qa/run-310.cjs . qa/backup-324.js.
+
+# Archipelago 0.323.0 - Harbour journal
+
+Cumulative from 0.314.0. Merge into your existing game root and keep all other files.
+
+The illustrated My island story card opens an objective panel with a distinct destination strip. The harbour windows light up after the credits. The journal shows progress bars for tracked quantities and checks for ready supplies. Resume actions appear above optional hints and earlier memories. Try node qa/run-310.cjs . qa/harbour-323.js for a simulated browser check. Verify wrapping and scrolling on a phone.
+
+# Archipelago 0.322.0 - My island story
+
+Cumulative from 0.314.0. Copy into the project root, keeping other files.
+
+- Open Journal > My island story for a current objective, progress and a collapsible history. Completed story moments only. The page updates from existing saves.
+- Open landing notes at the home dock or continue an interrupted gathering from the home overworld. Revisit the guestbook before the credits.
+- Dock markers distinguish local trading boats from ferry travel. Emberstone is named on travel directions. A partly sawn log counts towards the saw lesson.
+- Simulated browser tests include qa/story-322.js and qa/bookmark-322.js.
+
+# Archipelago 0.321.0 - Around the islands
+
+Cumulative update from 0.314.0. Copy into the existing project, preserving all other files.
+
+- Open Stay for a chat after repairs to hear local reactions from Jamie, Ben, Mini, Mona, Euan, Nat and Stuart. After the credits each has a different conversation. No new quest requirements.
+- On arrival, a fresh main story thought takes priority over optional mail. Once heard, that thought leaves room for other reminders. New lines cover timber lessons, deliveries, doubloons in the bag and chest, the skiff, channel readings and ferry trial.
+- Run node qa/run-310.cjs . qa/news-321.js for the simulated browser checks.
+
+# Archipelago 0.320.0 - One more verse
+
+Cumulative from 0.314.0. Copy over the existing project root and keep all other files.
+
+- The family journal keeps the set list dedication even if you put the note away immediately. Both grandparents remain undescribed visually.
+- After discovering the note, ask Stuart at his house about the song. Both responses add a written memory. Talk before the gathering begins for a callback in the hall and the keepsake. The chat also works after the credits without changing past events.
+- No quest, reward, deadline or new illustration. Run node qa/run-310.cjs . qa/verse-320.js for the new simulated browser checks.
+
+# Archipelago 0.319.0 - Still you
+
+Cumulative update from 0.314.0. Copy over the existing project and retain other files. The optional family keepsake is now entirely written. Existing discoveries remain in Gran & Grandad in the journal. The old 0.318.0 illustration is no longer loaded or cached.
+
+# Archipelago 0.317.0 - Our next Friday
+
+Cumulative update for 0.314.0, 0.315.0 or 0.316.0. Copy over the existing project root and retain all other files. Reopen after deployment. Earlier notes follow for reference.
+
+- After the credits open More in your house to invite Stuart and Nat. Existing completed games can do this too. No supplies, fare for your guests or deadline. The visit is a written scene with a time cut and does not advance the game clock.
+- The kitchen scene recalls your guestbook entry, Gran’s letter if read and your promise in the woods. Choose sandwiches or a crossword. The optional checklist follows you back to Stuart’s clubhouse.
+- Pin your invitation on the clubhouse noticeboard. Look for a new illustrated slip and talk to Nat or Jamie on their visits. The invitation is a permanent story keepsake, not a scheduled event.
+- Corrected the shared crossword clue in Stuart’s kitchen.
+- Run node qa/run-310.cjs . qa/visit-317.js for the new simulated browser checks. Phone layout and animations still need a device check.
+
+# Archipelago 0.316.0 - Through the lens
+
+Copy these files over the existing 0.314.0 or 0.315.0 project, keeping all other files. Refresh after deploying. The 0.315.0 changes below are included.
+
+- Once you have the camera and have completed the introductory heron photograph, look for the camera at Stuart’s cove. Watch for an oystercatcher, a black guillemot and a porpoise.
+- Open the overworld camera while a visitor is in sight. Eight land species and four coastal species can now be photographed. Try returning after 19:00.
+- Browse photos in pages of six, filter by island and star favourites. Keep or discard a shot before choosing a photo for a frame.
+- Developer tests include Island visitors and Cove photography. Next visitor cycles through local subjects in practice only.
+- Automated tests use the simulated browser. Run node qa/run-310.cjs . qa/camera-316.js and node qa/run-310.cjs . qa/night-316.js. Check touch controls and animation timing on a phone.
+
+# Archipelago 0.315.0 - Island wildlife and homecoming
+
+Apply over the uploaded 0.314.0 checkpoint. Copy the included files into the existing project root and keep everything else. This is an incremental update. Close older tabs and reopen the game after deploying so the service worker can refresh.
+
+## Island life
+
+- Home waters have whiting, Pinewatch has corkwing wrasse, Reedhaven has three-spined stickleback and Emberstone has John Dory. Each has its own sprite, catch record and field note. John Dory uses the same rod and bait requirements as saithe.
+- Euan's optional Four local fish survey pays 80 coins once. Find the fish and share the journal with Euan. Releasing a fish preserves its discovery. Prior surveys are unchanged.
+- Seals now also visit Pinewatch and Emberstone. Dolphins sometimes visit the home coast. Wildlife ranges in the collection reflect these visits. Unvisited island names stay hidden in survey hints.
+- On Stuart’s island tap the oystercatcher, black guillemot or surfacing harbour porpoise to record a sighting. These three have their own cove notes in the journal. They are observations, separate from the camera and fishing. The developer walking tour keeps its own temporary sightings.
+
+## Story and keepsakes
+
+- Revised boardwalk and timber guidance, partial spring visits and landing kit steps. The beach can be useful while Pinewatch regrows.
+- Revisit the cottage basin after supper to hear the boat clue again before meeting the visitor. Revised the tea and sandwich conversations and added callbacks at the gathering.
+- The guestbook choice changes the closing scene. After the credits choose More → Clubhouse photograph at home to hang a free copy. It has its own wall slot, independent of wildlife prints. A new gathering records your appearance for the photograph. Older saves without that record use your available appearance.
+- Automated checks use the simulated browser in qa/run-310.cjs. Run node qa/run-310.cjs . qa/waters-315.js and node qa/run-310.cjs . qa/keepsake-315.js. Verify mobile touch targets, character placement and animation timing on a phone.
+
 # Archipelago 0.314.0 - Timber and trade
 
 Cumulative update for v0.296.0 through v0.313.0. Extract over the existing game and keep all other assets.

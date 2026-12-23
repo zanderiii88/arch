@@ -1,0 +1,46 @@
+(()=>{
+ buildGrid();ready=true;load(fixture);close();show('game');intro=null;profile.name='Rowan';profile.islandName='Fern & Finch';
+ const click=id=>$(id).click(),body=()=>$('modalBody').innerHTML;
+ visitorState80().seen=true;
+ stuartFriend128().visits=3;
+ coveProgress129().checked=coveFinds129.map(f=>f.id);
+ Object.assign(coveProgress129(),{secured:true,briefed:true});
+ Object.assign(landingState131(),{readings:landingReadings131.map(r=>r.id),repaired:true});
+ routine.stuartRoute132=true;
+ Object.assign(pine46(),{jamieMet:true,benMet:true,chopLearned:true,sawLearned:true});
+ Object.assign(project47(),{briefed:true,shopParts:true,driveWheel:true,jamieDelivered:true,benDelivered:true,complete:true,celebrationSeen:true});
+ Object.assign(timber43(),{donated:10,guide:true,boards:3});
+ herbState50().deliveries=1;
+ Object.assign(springChapter127(),{started:true,traced:true,cleared:[...channelStones127],restored:true,supper:true,shared:true});
+ Object.assign(reedState19(),{introDone:true,camera:true,routeDelivered:1});
+ Object.assign(reedChapter125(),{repaired:true,finished:true});
+ waterwayState85().claimed=true;
+ emberState27().routeDelivered=1;
+ routeProject().delivered=2;
+ opening45().pineOpen=true;
+ routine.homecoming160='accepted';stuartFriend128().tea215=true;
+ const hall=()=>{close();stuartOuting130={owner:routine,slot:KEY,arrival132:'ferry'};show('stuartClubhouse134');};
+ pineReady13=reedReady19=emberReady27=true;
+ const task=()=>sideQuests97().find(q=>q.id==='visit317');
+ const reload=()=>{close();load(JSON.parse(localStorage.getItem(KEY)));close();show('house');};
+ show('house');assert.ok(!visit317()&&!task());
+ routine.homecomingMemory162='table';routine.homecomingEnded163=true;
+ persist();const base=localStorage.getItem(KEY);
+ for(const plan of ['tea','paper']){
+  load(JSON.parse(base));close();show('house');assert.equal(task().counts,'0/3');
+  routine.promise282=plan;routine.gran267=true;
+  moreHome65.onclick();click('home65-visit317');assert.ok(body().includes('Fern &amp; Finch'));
+  click('later317');assert.ok(!routine.visit317);
+  visit317();const old=$('tea317').onclick;click(plan+'317');assert.ok(!old());
+  assert.equal(task().counts,'1/3');reload();visit317();
+  assert.ok(body().includes(plan==='tea'?'tea towel':'pencil'));
+  const stay=$('stay317').onclick;stay();assert.ok(!stay());reload();
+  assert.equal(task().counts,'2/3');assert.equal(routine.visit317.plan,plan);
+  hall();openClubhouse133();click('notice317');assert.ok(body().includes(plan==='tea'?'sandwich':'crossword'));
+  const pin=$('pin317').onclick;pin();assert.ok(!pin());reload();
+  assert.ok(!task()&&routine.visit317.posted&&homecomingEnded163());
+  hall();openClubhouse133();click('notice317');assert.ok(body().includes(plan==='tea'?'bigger table':'sharpening pencils'));
+  close();paintClubhouse134(0);talkClubhouseGuest136();assert.ok(body().includes(plan==='tea'?'sandwich':'crossword')||body().includes(plan==='tea'?'triangle':'regular caller'));
+ }
+ console.log('Old saves, callbacks, two plans, delayed visits, duplicate actions, hall and reload passed');
+})();

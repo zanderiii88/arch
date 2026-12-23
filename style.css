@@ -1514,3 +1514,39 @@ details.field180 summary{cursor:pointer;font-size:20px;color:#24584b;padding:7px
 
 #modal .swapPrint313{display:flex;align-items:center;justify-content:flex-start;gap:12px;text-align:left;padding:7px 10px}
 .swapPrint313 canvas{width:27%;max-width:96px;height:auto;image-rendering:pixelated;border:3px solid #834827;box-shadow:0 2px #57311e;outline:2px solid #ffe7b1;outline-offset:-5px}
+
+#camera316[hidden]{display:none!important}
+#app #camera316{font-size:16px;padding:6px 10px;min-height:42px;border:2px solid #966235;border-radius:16px;background:#fee6a6;color:#513423}
+#stuartIsland130 .game-head h2{font-size:clamp(14px,4.5vw,21px)}
+.sheet316 select,.tools316 button,.turn316 button,.prints316 button{box-sizing:border-box;min-width:0;min-height:44px;border:2px solid #966235;border-radius:14px;color:#503521;font:inherit;background:#ffedc4;padding:5px 9px}
+.sheet316 select{width:100%;font-size:18px}
+.prints316{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+#modal .prints316 button{display:grid;place-content:start;gap:2px;margin:0;width:100%;box-shadow:0 3px #97643c;font-size:16px;line-height:1.1;padding:6px;overflow-wrap:anywhere}
+.prints316 canvas{width:100%;height:auto;image-rendering:pixelated;border-radius:8px}
+.prints316 small{font-size:14px;color:#396752}
+.tools316,.turn316{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#modal .turn316 button,#modal #star316{width:48px;font-size:26px;line-height:1;margin:0}
+#modal #browse316{flex:1;font-size:18px;margin:0}
+#modal #star316[aria-pressed=true]{background:#f5c353}
+
+/* Island journal */
+#app #modalBody #journal77-story322{grid-column:1/-1;display:block;text-align:left;padding:0;overflow:hidden;background:#fff0cc}
+.coast323{display:block;width:100%;height:auto}
+#app #journal77-story322 b,#app #journal77-story322 small{display:block;margin:0;padding:5px 12px 0;overflow-wrap:anywhere}
+#app #journal77-story322 small{padding:1px 12px 8px;font-size:15px}
+#app #journal77-story322 b:after{content:'›';float:right;color:#286859}
+#app .page323{overflow-wrap:anywhere;border:2px solid #886039;border-radius:13px;background:#ffefc7;overflow:hidden;margin:0 0 10px}
+#app #modalBody .page323 h3{font-size:21px;line-height:1.12;padding:9px 12px 0;margin:0;color:#265944}
+#app #modalBody .page323 p{font-size:17px;line-height:1.25;margin:6px 12px 10px}
+#app .route323{background:#346957;color:#fff4cf;padding:8px 12px;font-size:16px;line-height:1.25}
+#app .route323 span{display:block}
+#app .ledger323{border:1px solid #c8a36c;border-radius:12px;background:#fff7dd;padding:2px 10px;margin-bottom:10px}
+#app .row323{font-size:16px;line-height:1.2;padding:7px 0;overflow-wrap:anywhere}
+.row323+.row323{border-top:1px dashed #cfb882}
+.ready323{color:#265944;font-weight:bold}
+.ready323:before{content:'✓ ';color:#297355}
+.track323{display:block;height:9px;border-radius:6px;overflow:hidden;background:#e8ce97;margin-top:4px;box-shadow:inset 0 1px #ac805d}
+.track323 i{display:block;height:100%;background:#489474;border-top:2px solid #81bc80}
+#app .history323 p{padding-left:11px;border-left:3px solid #d6a45a;overflow-wrap:anywhere}
+#app #modalBody .journal-card77{min-width:0;overflow-wrap:anywhere}
+@media(max-height:550px){#app .page323 .coast323{display:none}}

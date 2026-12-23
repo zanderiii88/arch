@@ -1,0 +1,22 @@
+(()=>{
+ buildGrid();ready=true;load(fixture);close();show('game');intro=null;profile.name='Rowan';profile.islandName='Fern & Finch';
+ const click=id=>$(id).click(),body=()=>$('modalBody').innerHTML;
+ const read=()=>{openFieldJournal13();click('journal77-story322');return body();};
+ assert.ok(!/Stuart|Reedhaven|Emberstone/.test(read()));click('journalBack322');assert.ok(body().includes('journal77-story322'));close();
+ const crew=dockCrew26,readyFerry=ferryAvailable15;
+ show('dock');dockCrew26=()=>['pip','mara'];ferryAvailable15=()=>false;
+ const plan={quest:'wheel',activity:'ferry',boat:'trader',island:'home',label:'trade'};
+ assert.equal(storyTarget114(plan).id,'service36-mara');plan.boat='shop';assert.equal(storyTarget114(plan).id,'service36-pip');
+ dockCrew26=()=>[];assert.equal(storyTarget114(plan).id,'travelToggle71');
+ plan.island='pinewatch';assert.equal(storyTarget114(plan).id,'dockPhone45');ferryAvailable15=()=>true;assert.equal(storyTarget114(plan).id,'service36-nell');
+ dockCrew26=crew;ferryAvailable15=readyFerry;show('game');
+ Object.assign(opening45(),{started:true,houseSeen:true,pineOpen:true,newsRead:true});
+ discovery116().kit=true;rodStory73().ready=true;
+ Object.assign(pine46(),{jamieMet:true,benMet:true,giftGiven:true,chopLearned:true,sawLearned:true});
+ project47().briefed=true;Object.assign(timber43(),{donated:4,credit:1,boards:2});
+ assert.match(read(),/coast323/);assert.match(body(),/width:40%/);assert.match(body(),/history323/);assert.match(body(),/4\/10/);assert.match(body(),/Fern &amp; Finch/);assert.match(body(),/loaded log · 1/);
+ close();persist();load(JSON.parse(localStorage.getItem(KEY)));close();show('game');
+ Object.assign(project47(),{briefed:true,shopParts:true,driveWheel:true,jamieDelivered:true,benDelivered:true,complete:true});
+ assert.ok(!read().includes('Community boards delivered'));assert.ok(body().includes('timber yard running'));
+ console.log('Journal and service routing passed');
+})();
