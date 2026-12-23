@@ -2,14 +2,15 @@
 (function(root){'use strict';
 const hair=[['#171523','#322c40','#514557','#827082'],['#673a26','#b27b39','#e3b65b','#ffe69d'],['#422b23','#68412d','#925c3c','#b97e50'],['#582d26','#8e402d','#bc6038','#e08d52']],tops=[['#422b25','#68442f','#865b3e','#a87950'],['#602b30','#94434a','#b9615b','#d58473'],['#283e58','#3e607f','#5c84a0','#81a8bd']],bottoms=[['#8d7351','#bea374','#dfc697','#f5dfb4'],['#443128','#684c37','#8c694b','#b28d62'],['#25262b','#393a40','#55545a','#727078']];
 const cache=new WeakMap();
+const sunset327=['#61305b','#a44269','#ed724b','#ffd571'];
 function norm(a={}){return {...extra175(a),hairStyle45:[0,1,2,3,4,5].includes(a.hairStyle45)?a.hairStyle45:0,hairColour45:[0,1,2,3].includes(a.hairColour45)?a.hairColour45:2,topColour45:[0,1,2].includes(a.topColour45)?a.topColour45:0,bottomColour45:[0,1,2].includes(a.bottomColour45)?a.bottomColour45:0};}
-function key(a){const n=norm(a);return Object.values(n).join(':')+':'+(a.bottom||0);}
+function key(a){const n=norm(a);return (a.sunset327?'sunset:':'')+Object.values(n).join(':')+':'+(a.bottom||0);}
 function polygon(g,points,fill){g.fillStyle=fill;const ys=points.map(p=>p[1]);for(let y=Math.floor(Math.min(...ys)/2)*2;y<Math.max(...ys);y+=2){const spans=[];for(let i=0,j=points.length-1;i<points.length;j=i++){const a=points[j],b=points[i];if((a[1]>y+1)!==(b[1]>y+1))spans.push(a[0]+(y+1-a[1])*(b[0]-a[0])/(b[1]-a[1]));}spans.sort((a,b)=>a-b);for(let i=0;i+1<spans.length;i+=2)g.fillRect(Math.round(spans[i]/2)*2,y,Math.max(2,Math.round((spans[i+1]-spans[i])/2)*2),2);}}
 function dye(source,a={},context={}){
  const n={...norm(a),hairStyle45:0},signature=key(a)+':'+(context.kind||'actions')+':'+(context.frame||0);let entries=cache.get(source);if(!entries){entries=new Map();cache.set(source,entries)}if(entries.has(signature))return entries.get(signature);
  const c=document.createElement('canvas');c.width=source.width;c.height=source.height;const g=c.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(source,0,0);
  const tool=context.kind==='tool',walk=context.kind==='walk',dx=tool?(context.tool==="saw"?6:8):walk?2:0,dy=tool?-4:walk?-(context.frame%2)*2-4:0,face=[[96+dx,63+dy],[114+dx,48+dy],[128+dx,58+dy],[133+dx,82+dy],[121+dx,94+dy],[98+dx,99+dy],[80+dx,87+dy],[69+dx,73+dy]],inside=(x,y)=>{let v=false;for(let i=0,j=face.length-1;i<face.length;j=i++){const A=face[i],B=face[j];if((A[1]>y)!==(B[1]>y)&&x<(B[0]-A[0])*(y-A[1])/(B[1]-A[1])+A[0])v=!v}return v};
- const im=g.getImageData(0,0,c.width,c.height),data=im.data,original=new Uint8ClampedArray(im.data),limbMask=new Uint8Array(c.width*c.height),hex=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)),hp=hair[n.hairColour45].map(hex),tp=tops[n.topColour45].map(hex),bp=bottoms[n.bottomColour45].map(hex),trousers=a.bottom===2;
+ const im=g.getImageData(0,0,c.width,c.height),data=im.data,original=new Uint8ClampedArray(im.data),limbMask=new Uint8Array(c.width*c.height),hex=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)),hp=hair[n.hairColour45].map(hex),tp=(a.sunset327?sunset327:tops[n.topColour45]).map(hex),bp=bottoms[n.bottomColour45].map(hex),trousers=a.bottom===2;
  for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++){
   const i=(y*c.width+x)*4;if(!data[i+3])continue;const R=data[i],G=data[i+1],B=data[i+2],brown=R>G*1.14&&G>B*1.07,shade=Math.max(0,Math.min(3,Math.floor((R-40)/40)));let p=null;
   // Tools have their own head bounds; no face pixels or hands are in the hair mask.
@@ -92,7 +93,7 @@ function apply(source,a={},q={}){
  const h=hair[n.hairColour45],s=skins175[n.skin],ink='#291721',cut=n.hairStyle45,b=n.beard175,f=n.face175;
  const materials=material279(raw,w,H,a,q),skin=i=>materials[i>>2]===1;
  const rgb279=p=>p.map(v=>[1,3,5].map(i=>parseInt(v.slice(i,i+2),16)));
- const cloth=rgb279(bottoms[n.bottomColour45]),shirt=rgb279(tops[n.topColour45]);
+ const cloth=rgb279(bottoms[n.bottomColour45]),shirt=rgb279((a.sunset327?sunset327:tops[n.topColour45]));
  const tone=s.map(v=>[1,3,5].map(i=>parseInt(v.slice(i,i+2),16)));
  const fore=[];
  const ref=idle175;
@@ -108,7 +109,7 @@ function apply(source,a={},q={}){
    d.set(cloth[Math.max(0,Math.min(3,Math.floor(shade)))],i);
   }else if(m===3)d.set(shirt[Math.max(0,Math.min(3,Math.floor((raw[i]-40)/40)))],i);
   else if(m===4)d.set(raw.subarray(i,i+3),i);
-  if(!skin(i)&&n.plain175&&x>=90+dx&&x<114+dx&&y>=100+dy&&y<114+dy&&raw[i]>165&&raw[i+1]>110&&raw[i]-raw[i+2]>65&&(!tool||!skin(i)))d.set(tops[n.topColour45][1].slice(1).match(/../g).map(t=>parseInt(t,16)),i);
+  if(!skin(i)&&n.plain175&&x>=90+dx&&x<114+dx&&y>=100+dy&&y<114+dy&&raw[i]>165&&raw[i+1]>110&&raw[i]-raw[i+2]>65&&(!tool||!skin(i)))d.set((a.sunset327?sunset327:tops[n.topColour45])[1].slice(1).match(/../g).map(t=>parseInt(t,16)),i);
   if(!cut||v<24||v>=100||u<44||u>146)continue;
   if(v>=96&&u>=72&&u<=122)continue;
   const k=(192*v+u)*4;

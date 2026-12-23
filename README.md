@@ -1,3 +1,32 @@
+# Archipelago 0.327.0 - The Island of Memories
+
+Merge this cumulative update into the existing 0.314.0 or later project. Preserve other assets. This is an update, not a standalone game.
+
+- For practice, open Options from the title and tap the version inside Options five times.
+- Grow strawberries, raspberries and blueberries in any garden bed. Harvest to add recipes to the cookbook.
+- Watch the closing credits for Stuart Bothwell, music credits and a dedication to Hannah. Touching the list pauses automatic scrolling. Continue island life also works with reduced motion.
+- In the journal, The complete collection counts 73 discoveries across six groups. Keep playing after the story. Read Euan’s mail after completing the records, then use the golden ticket on the home dock. The free return trip opens a separate illustrated scene. Revisit for the journal, sunset bench, outfit or letter. The golden rod can be selected again from the rod menu.
+- Review the personal letter in game.js before gifting. Search for “Hannah, I wanted”. No personal photo is required.
+
+## Phone checks
+
+Check the version, test a berry bed across a reload and confirm the bottom of the credits, dock ticket and island buttons fit the screen. Automated checks use a simulated browser.
+
+## Earlier builds
+
+# Archipelago 0.326.0 - Life by the water
+
+Cumulative from 0.314.0. Merge into the existing project root, preserving other files. Developer testing remains enabled.
+
+## Changes and phone checks
+
+- After Euan unlocks the camera, try the top bar on the island, between casts and while foraging. Tap a subject, switch to 2x, take a photo and compare the saved composition with the frame. Zoom magnifies the aiming view only. Tap the camera again to return.
+- Watch for passing birds and the revised oystercatcher. Look for smaller visitors in close-up scenes.
+- Clear the woodland path and visit the patch behind the shack. Try a different seed in each empty bed. Save and reopen, check crops and return to the island. The house shortcut still leads back indoors.
+- At Reedhaven roll the log right, pull the three sticks up and saw across the notch, starting right. Check that each section stays clear and fish swim beneath the surface.
+
+## Previous builds
+
 # Archipelago 0.325.0 - Check your save
 
 Cumulative from 0.314.0. Merge into the existing project root and keep other files.
